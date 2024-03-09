@@ -1,0 +1,8 @@
+model Nationality {
+  id      Int      @id @default(autoincrement()) @db.UnsignedInt
+  name    String   @unique @db.VarChar(60)
+  drivers Driver[]
+
+  @@index([name])
+  @@map("nationalities")
+}

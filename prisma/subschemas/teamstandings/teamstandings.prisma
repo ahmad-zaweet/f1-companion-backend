@@ -1,0 +1,10 @@
+model TeamStandings {
+  team   Team    @relation(fields: [teamID], references: [id])
+  teamID Int     @map("team_id") @db.UnsignedInt
+  points Decimal @db.Decimal(8, 2)
+  season Int     @db.Year
+
+  @@id([teamID, season])
+  @@index([season])
+  @@map("teams_standings")
+}

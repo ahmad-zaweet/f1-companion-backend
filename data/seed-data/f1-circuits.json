@@ -1,0 +1,580 @@
+{
+  "circuits": [
+    {
+      "id": 1,
+      "name": "Albert Park Circuit",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/1.png",
+      "firstGrandPrix": 1996,
+      "laps": 58,
+      "length": 5.303,
+      "raceDistance": 307.574,
+      "lapRecord": {
+        "time": "1:24.125",
+        "driver": "Michael Schumacher",
+        "year": "2004"
+      },
+      "capacity": 80000,
+      "opened": 1953,
+      "owner": null,
+      "competitionID": 1
+    },
+    {
+      "id": 2,
+      "name": "Bahrain International Circuit",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/2.png",
+      "firstGrandPrix": 2004,
+      "laps": 57,
+      "length": 5.412,
+      "raceDistance": 308.238,
+      "lapRecord": {
+        "time": "1:31.447",
+        "driver": "Pedro de la Rosa",
+        "year": "2005"
+      },
+      "capacity": 70000,
+      "opened": 2004,
+      "owner": null,
+      "competitionID": 2
+    },
+    {
+      "id": 3,
+      "name": "Hanoi Street Circuit",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/3.png",
+      "firstGrandPrix": 2020,
+      "laps": 55,
+      "length": 5.607,
+      "raceDistance": 308.715,
+      "lapRecord": {
+        "time": null,
+        "driver": null,
+        "year": null
+      },
+      "capacity": null,
+      "opened": null,
+      "owner": null,
+      "competitionID": 3
+    },
+    {
+      "id": 4,
+      "name": "Shanghai International Circuit",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/4.png",
+      "firstGrandPrix": 2004,
+      "laps": 56,
+      "length": 5.451,
+      "raceDistance": 305.066,
+      "lapRecord": {
+        "time": "1:32.238",
+        "driver": "Michael Schumacher",
+        "year": "2004"
+      },
+      "capacity": 200000,
+      "opened": 2004,
+      "owner": "Shanghai Jiushi Group",
+      "competitionID": 4
+    },
+    {
+      "id": 5,
+      "name": "Circuit Zandvoort",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/5.png",
+      "firstGrandPrix": 1952,
+      "laps": 72,
+      "length": 4.259,
+      "raceDistance": 306.587,
+      "lapRecord": {
+        "time": "1:11.097",
+        "driver": "Lewis Hamilton",
+        "year": "2021"
+      },
+      "capacity": 105000,
+      "opened": 1939,
+      "owner": "Chapman Andretti",
+      "competitionID": 5
+    },
+    {
+      "id": 6,
+      "name": "Circuit de Barcelona-Catalunya",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/6.png",
+      "firstGrandPrix": 1991,
+      "laps": 66,
+      "length": 4.655,
+      "raceDistance": 308.424,
+      "lapRecord": {
+        "time": "1:18.149",
+        "driver": "Max Verstappen",
+        "year": "2021"
+      },
+      "capacity": 140700,
+      "opened": 1991,
+      "owner": null,
+      "competitionID": 6
+    },
+    {
+      "id": 7,
+      "name": "Circuit de Monaco",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/7.png",
+      "firstGrandPrix": 1950,
+      "laps": 78,
+      "length": 3.337,
+      "raceDistance": 260.286,
+      "lapRecord": {
+        "time": "1:12.909",
+        "driver": "Lewis Hamilton",
+        "year": "2021"
+      },
+      "capacity": 37000,
+      "opened": 1950,
+      "owner": null,
+      "competitionID": 7
+    },
+    {
+      "id": 8,
+      "name": "Baku City Circuit",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/8.png",
+      "firstGrandPrix": 2016,
+      "laps": 51,
+      "length": 6.003,
+      "raceDistance": 306.049,
+      "lapRecord": {
+        "time": "1:43.009",
+        "driver": "Charles Leclerc",
+        "year": "2019"
+      },
+      "capacity": 18500,
+      "opened": null,
+      "owner": null,
+      "competitionID": 8
+    },
+    {
+      "id": 9,
+      "name": "Circuit Gilles-Villeneuve",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/9.png",
+      "firstGrandPrix": 1978,
+      "laps": 70,
+      "length": 4.361,
+      "raceDistance": 305.27,
+      "lapRecord": {
+        "time": "1:13.078",
+        "driver": "Valtteri Bottas",
+        "year": "2019"
+      },
+      "capacity": 100000,
+      "opened": 1978,
+      "owner": "City of Montreal",
+      "competitionID": 9
+    },
+    {
+      "id": 10,
+      "name": "Circuit Paul Ricard",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/10.png",
+      "firstGrandPrix": 1971,
+      "laps": 53,
+      "length": 5.842,
+      "raceDistance": 309.69,
+      "lapRecord": {
+        "time": "1:32.740",
+        "driver": "Sebastian Vettel",
+        "year": "2019"
+      },
+      "capacity": 90000,
+      "opened": null,
+      "owner": null,
+      "competitionID": 10
+    },
+    {
+      "id": 11,
+      "name": "Red Bull Ring",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/11.png",
+      "firstGrandPrix": 1970,
+      "laps": 71,
+      "length": 4.326,
+      "raceDistance": 306.452,
+      "lapRecord": {
+        "time": "1:05.619",
+        "driver": "Carlos Sainz",
+        "year": "2020"
+      },
+      "capacity": 40000,
+      "opened": 1978,
+      "owner": null,
+      "competitionID": 11
+    },
+    {
+      "id": 12,
+      "name": "Silverstone Circuit",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/12.png",
+      "firstGrandPrix": 1950,
+      "laps": 52,
+      "length": 5.891,
+      "raceDistance": 306.198,
+      "lapRecord": {
+        "time": "1:27.097",
+        "driver": "Max Verstappen",
+        "year": "2020"
+      },
+      "capacity": 150000,
+      "opened": 1950,
+      "owner": "British Racing Drivers' Club",
+      "competitionID": 12
+    },
+    {
+      "id": 13,
+      "name": "Hockenheimring",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/13.png",
+      "firstGrandPrix": 1970,
+      "laps": 67,
+      "length": 4.574,
+      "raceDistance": 306.458,
+      "lapRecord": {
+        "time": "1:13.780",
+        "driver": "Kimi Räikkönen",
+        "year": "2004"
+      },
+      "capacity": 120000,
+      "opened": 1932,
+      "owner": null,
+      "competitionID": 13
+    },
+    {
+      "id": 14,
+      "name": "Hungaroring",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/14.png",
+      "firstGrandPrix": 1986,
+      "laps": 70,
+      "length": 4.381,
+      "raceDistance": 306.63,
+      "lapRecord": {
+        "time": "1:16.627",
+        "driver": "Lewis Hamilton",
+        "year": "2020"
+      },
+      "capacity": 70000,
+      "opened": 1986,
+      "owner": null,
+      "competitionID": 14
+    },
+    {
+      "id": 15,
+      "name": "Circuit de Spa-Francorchamps",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/15.png",
+      "firstGrandPrix": 1950,
+      "laps": 44,
+      "length": 7.004,
+      "raceDistance": 308.052,
+      "lapRecord": {
+        "time": "1:46.286",
+        "driver": "Valtteri Bottas",
+        "year": "2018"
+      },
+      "capacity": 70000,
+      "opened": 1950,
+      "owner": null,
+      "competitionID": 15
+    },
+    {
+      "id": 16,
+      "name": "Autodromo Nazionale Monza",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/16.png",
+      "firstGrandPrix": 1950,
+      "laps": 53,
+      "length": 5.793,
+      "raceDistance": 306.72,
+      "lapRecord": {
+        "time": "1:21.046",
+        "driver": "Rubens Barrichello",
+        "year": "2004"
+      },
+      "capacity": 113860,
+      "opened": 1922,
+      "owner": "Comune di Monza & Milano",
+      "competitionID": 16
+    },
+    {
+      "id": 17,
+      "name": "Marina Bay Street Circuit",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/17.png",
+      "firstGrandPrix": 2008,
+      "laps": 61,
+      "length": 5.073,
+      "raceDistance": 308.706,
+      "lapRecord": {
+        "time": "1:41.905",
+        "driver": "Kevin Magnussen",
+        "year": "2018"
+      },
+      "capacity": 90000,
+      "opened": 2008,
+      "owner": null,
+      "competitionID": 17
+    },
+    {
+      "id": 18,
+      "name": "Sochi Autodrom",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/18.png",
+      "firstGrandPrix": 2014,
+      "laps": 53,
+      "length": 5.872,
+      "raceDistance": 309.745,
+      "lapRecord": {
+        "time": "1:35.761",
+        "driver": "Lewis Hamilton",
+        "year": "2019"
+      },
+      "capacity": 55000,
+      "opened": 2014,
+      "owner": null,
+      "competitionID": 18
+    },
+    {
+      "id": 19,
+      "name": "Suzuka International Racing Course",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/19.png",
+      "firstGrandPrix": 1987,
+      "laps": 53,
+      "length": 5.807,
+      "raceDistance": 307.471,
+      "lapRecord": {
+        "time": "1:30.983",
+        "driver": "Lewis Hamilton",
+        "year": "2019"
+      },
+      "capacity": 155000,
+      "opened": 1987,
+      "owner": "Honda Motor Co",
+      "competitionID": 19
+    },
+    {
+      "id": 20,
+      "name": "Circuit of The Americas",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/20.png",
+      "firstGrandPrix": 2012,
+      "laps": 56,
+      "length": 5.516,
+      "raceDistance": 308.405,
+      "lapRecord": {
+        "time": "1:36.169",
+        "driver": "Charles Leclerc",
+        "year": "2019"
+      },
+      "capacity": 120000,
+      "opened": 2012,
+      "owner": "Circuit of the Americas LLC",
+      "competitionID": 20
+    },
+    {
+      "id": 21,
+      "name": "Autódromo Hermanos Rodríguez",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/21.png",
+      "firstGrandPrix": 1963,
+      "laps": 71,
+      "length": 4.304,
+      "raceDistance": 305.354,
+      "lapRecord": {
+        "time": "1:17.774",
+        "driver": "Valtteri Bottas",
+        "year": "2021"
+      },
+      "capacity": 110000,
+      "opened": 1963,
+      "owner": null,
+      "competitionID": 21
+    },
+    {
+      "id": 22,
+      "name": "Autódromo José Carlos Pace",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/22.png",
+      "firstGrandPrix": 1973,
+      "laps": 71,
+      "length": 4.309,
+      "raceDistance": 305.909,
+      "lapRecord": {
+        "time": "1:10.540",
+        "driver": "Valtteri Bottas",
+        "year": "2018"
+      },
+      "capacity": 60000,
+      "opened": 1973,
+      "owner": null,
+      "competitionID": 22
+    },
+    {
+      "id": 23,
+      "name": "Yas Marina Circuit",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/23.png",
+      "firstGrandPrix": 2009,
+      "laps": 58,
+      "length": 5.554,
+      "raceDistance": 306.183,
+      "lapRecord": {
+        "time": null,
+        "driver": null,
+        "year": null
+      },
+      "capacity": 60000,
+      "opened": 2009,
+      "owner": "Government of Abu Dhabi",
+      "competitionID": 23
+    },
+    {
+      "id": 24,
+      "name": "Autódromo Internacional do Algarve",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/24.png",
+      "firstGrandPrix": 2020,
+      "laps": 66,
+      "length": 4.653,
+      "raceDistance": 306.826,
+      "lapRecord": {
+        "time": "1:18.750",
+        "driver": "Lewis Hamilton",
+        "year": "2020"
+      },
+      "capacity": null,
+      "opened": null,
+      "owner": null,
+      "competitionID": 24
+    },
+    {
+      "id": 25,
+      "name": "Mugello",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/25.png",
+      "firstGrandPrix": 2020,
+      "laps": 59,
+      "length": 5.245,
+      "raceDistance": 309.497,
+      "lapRecord": {
+        "time": "1:18.833",
+        "driver": "Lewis Hamilton",
+        "year": "2020"
+      },
+      "capacity": null,
+      "opened": null,
+      "owner": null,
+      "competitionID": 27
+    },
+    {
+      "id": 26,
+      "name": "Nürburgring",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/26.png",
+      "firstGrandPrix": 1951,
+      "laps": 60,
+      "length": 5.148,
+      "raceDistance": 308.617,
+      "lapRecord": {
+        "time": "1:28.139",
+        "driver": "Max Verstappen",
+        "year": "2020"
+      },
+      "capacity": null,
+      "opened": null,
+      "owner": null,
+      "competitionID": 28
+    },
+    {
+      "id": 27,
+      "name": "Autodromo Enzo e Dino Ferrari",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/27.png",
+      "firstGrandPrix": 1980,
+      "laps": 63,
+      "length": 4.933,
+      "raceDistance": 309.049,
+      "lapRecord": {
+        "time": "1:15.484",
+        "driver": "Lewis Hamilton",
+        "year": "2020"
+      },
+      "capacity": null,
+      "opened": 1980,
+      "owner": null,
+      "competitionID": 29
+    },
+    {
+      "id": 28,
+      "name": "Intercity Istanbul Park",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/28.png",
+      "firstGrandPrix": 2005,
+      "laps": 58,
+      "length": 5.338,
+      "raceDistance": 309.396,
+      "lapRecord": {
+        "time": "1:24.770",
+        "driver": "Juan Pablo Montoya",
+        "year": "2005"
+      },
+      "capacity": 125000,
+      "opened": 2005,
+      "owner": null,
+      "competitionID": 30
+    },
+    {
+      "id": 29,
+      "name": "Jeddah Corniche Circuit",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/29.png",
+      "firstGrandPrix": 2021,
+      "laps": 50,
+      "length": 6.174,
+      "raceDistance": 308.45,
+      "lapRecord": {
+        "time": null,
+        "driver": null,
+        "year": null
+      },
+      "capacity": null,
+      "opened": null,
+      "owner": null,
+      "competitionID": 32
+    },
+    {
+      "id": 30,
+      "name": "Losail International Circuit",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/30.png",
+      "firstGrandPrix": 2021,
+      "laps": 57,
+      "length": 5.38,
+      "raceDistance": 306.66,
+      "lapRecord": {
+        "time": "1:23.196",
+        "driver": "Max Verstappen",
+        "year": "2021"
+      },
+      "capacity": null,
+      "opened": null,
+      "owner": null,
+      "competitionID": 33
+    },
+    {
+      "id": 31,
+      "name": "Miami International Autodrome",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/31.png",
+      "firstGrandPrix": 2022,
+      "laps": 57,
+      "length": 5.41,
+      "raceDistance": 308.37,
+      "lapRecord": {
+        "time": null,
+        "driver": null,
+        "year": null
+      },
+      "capacity": null,
+      "opened": 2022,
+      "owner": null,
+      "competitionID": 34
+    },
+    {
+      "id": 32,
+      "name": "Las Vegas",
+      "image": "https://media-4.api-sports.io/formula-1/circuits/32.png",
+      "firstGrandPrix": 2023,
+      "laps": 50,
+      "length": 6.12,
+      "raceDistance": 305.88,
+      "lapRecord": {
+        "time": null,
+        "driver": null,
+        "year": null
+      },
+      "capacity": null,
+      "opened": 2023,
+      "owner": null,
+      "competitionID": 35
+    }
+  ]
+}

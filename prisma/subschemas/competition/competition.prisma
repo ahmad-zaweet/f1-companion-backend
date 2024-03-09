@@ -1,0 +1,10 @@
+model Competition {
+  id      Int      @id @db.UnsignedInt
+  name    String   @unique
+  country String?
+  city    String?  @default("")
+  circuit Circuit?
+
+  @@index([name])
+  @@map("competitions")
+}

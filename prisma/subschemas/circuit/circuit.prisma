@@ -1,0 +1,18 @@
+model Circuit {
+  id             Int         @id @db.UnsignedInt
+  name           String      @unique
+  image          String?
+  competition    Competition @relation(fields: [competitionID], references: [id])
+  competitionID  Int         @unique @map("competition_id") @db.UnsignedInt
+  firstGrandPrix Int         @map("first_grand_prix") @db.Year
+  laps           Int
+  length         Decimal     @db.Decimal(6, 3)
+  raceDistance   Decimal     @map("race_distance") @db.Decimal(8, 3)
+  lapRecord      Json        @map("lap_record")
+  capacity       Int?        @db.UnsignedInt
+  opened         Int?        @db.Year
+  owner          String?
+
+  @@index([name])
+  @@map("circuits")
+}

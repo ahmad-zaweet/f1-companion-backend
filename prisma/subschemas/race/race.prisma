@@ -1,0 +1,40 @@
+enum Type {
+  RACE
+  FIRST_QUALIFYING
+  SECOND_QUALIFYING
+  THIRD_QUALIFYING
+  SPRINT
+  FIRST_SPRINT_SHOOTOUT
+  SECOND_SPRINT_SHOOTOUT
+  THIRD_SPRINT_SHOOTOUT
+  FIRST_FREE_PRACTICE
+  SECOND_FREE_PRACTICE
+  THIRD_FREE_PRACTICE
+}
+
+enum Status {
+  LIVE
+  COMPLETED
+  CANCELLED
+  POSTPONED
+  SCHEDULED
+}
+
+model Race {
+  id            Int             @id @db.UnsignedInt
+  competition   Competition     @relation(fields: [competitionID], references: [id], onDelete: Cascade)
+  competitionID Int             @map("competition_id") @db.UnsignedInt
+  circuit       Circuit         @relation(fields: [circuitID], references: [id], onDelete: Cascade)
+  circuitID     Int             @map("circuit_id") @db.UnsignedInt
+  season        Int             @db.Year
+  type          Type
+  laps          Json?
+  fastestLap    RaceFastestLap?
+  distance      Decimal?        @db.Decimal(8, 3)
+  date          DateTime
+  weather       String?
+  status        Status
+
+  @@index([season])
+  @@map("races")
+}

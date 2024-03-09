@@ -1,0 +1,23 @@
+model Driver {
+  id                  Int                 @id @db.UnsignedInt
+  name                String              @unique
+  abbreviation        String              @map("abbr") @db.VarChar(4)
+  image               String?
+  nationalityID       Int                 @map("nationality_id") @db.UnsignedInt
+  nationality         Nationality         @relation(fields: [nationalityID], references: [id])
+  countryID           Int                 @map("country_id") @db.UnsignedInt
+  country             Country             @relation(fields: [countryID], references: [id])
+  birthdate           DateTime            @db.Date
+  birthplace          String
+  number              Int                 @unique @db.UnsignedSmallInt
+  grandsPrixEntered   Int                 @map("grands_prix_entered") @db.UnsignedSmallInt
+  worldChampionships  Int                 @map("world_championships") @db.UnsignedSmallInt
+  podiums             Int                 @db.UnsignedSmallInt
+  highestRaceFinish   Json                @map("highest_race_finish")
+  highestGridPosition Int                 @map("highest_grid_position") @db.UnsignedTinyInt
+  careerPoints        Decimal             @map("career_points") @db.Decimal(8, 3)
+  teams               TeamDriversLineup[]
+
+  @@index([abbreviation, number])
+  @@map("drivers")
+}

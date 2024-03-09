@@ -1,0 +1,11 @@
+model TeamDriversLineup {
+  driver   Driver @relation(fields: [driverID], references: [id])
+  driverID Int    @map("driver_id") @db.UnsignedInt
+  team     Team   @relation(fields: [teamID], references: [id])
+  teamID   Int    @map("team_id") @db.UnsignedInt
+  season   Int    @db.Year
+
+  @@id([driverID, teamID])
+  @@index([season])
+  @@map("teams_driver_lineups")
+}

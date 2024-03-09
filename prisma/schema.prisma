@@ -1,0 +1,230 @@
+//🧩Don't Edit this file.✨Generated in Sat Mar 09 2024 12:20:23 GMT+0300 (GMT+03:00)✨
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Circuit {
+  id             Int         @id @db.UnsignedInt
+  name           String      @unique
+  image          String?
+  competition    Competition @relation(fields: [competitionID], references: [id])
+  competitionID  Int         @unique @map("competition_id") @db.UnsignedInt
+  firstGrandPrix Int         @map("first_grand_prix") @db.Year
+  laps           Int
+  length         Decimal     @db.Decimal(6, 3)
+  raceDistance   Decimal     @map("race_distance") @db.Decimal(8, 3)
+  lapRecord      Json        @map("lap_record")
+  capacity       Int?        @db.UnsignedInt
+  opened         Int?        @db.Year
+  owner          String?
+  Race           Race[]
+
+  @@index([name])
+  @@map("circuits")
+}
+
+model Competition {
+  id      Int      @id @db.UnsignedInt
+  name    String   @unique
+  country String?
+  city    String?  @default("")
+  circuit Circuit?
+  Race    Race[]
+
+  @@index([name])
+  @@map("competitions")
+}
+
+model Country {
+  id      Int      @id @default(autoincrement()) @db.UnsignedInt
+  name    String   @unique @db.VarChar(60)
+  code    String   @unique @db.VarChar(4)
+  drivers Driver[]
+
+  @@index([code, name])
+  @@map("countries")
+}
+
+model Driver {
+  id                  Int                 @id @db.UnsignedInt
+  name                String              @unique
+  abbreviation        String              @map("abbr") @db.VarChar(4)
+  image               String?
+  nationalityID       Int                 @map("nationality_id") @db.UnsignedInt
+  nationality         Nationality         @relation(fields: [nationalityID], references: [id])
+  countryID           Int                 @map("country_id") @db.UnsignedInt
+  country             Country             @relation(fields: [countryID], references: [id])
+  birthdate           DateTime            @db.Date
+  birthplace          String
+  number              Int                 @unique @db.UnsignedSmallInt
+  grandsPrixEntered   Int                 @map("grands_prix_entered") @db.UnsignedSmallInt
+  worldChampionships  Int                 @map("world_championships") @db.UnsignedSmallInt
+  podiums             Int                 @db.UnsignedSmallInt
+  highestRaceFinish   Json                @map("highest_race_finish")
+  highestGridPosition Int                 @map("highest_grid_position") @db.UnsignedTinyInt
+  careerPoints        Decimal             @map("career_points") @db.Decimal(8, 3)
+  teams               TeamDriversLineup[]
+  DriverStandings     DriverStandings[]
+  RaceFastestLap      RaceFastestLap[]
+
+  @@index([abbreviation, number])
+  @@map("drivers")
+}
+
+model DriverStandings {
+  driver   Driver   @relation(fields: [driverID], references: [id])
+  driverID Int      @map("driver_id") @db.UnsignedInt
+  team     Team     @relation(fields: [teamID], references: [id])
+  teamID   Int      @map("team_id") @db.UnsignedInt
+  season   Int      @db.UnsignedInt
+  points   Decimal? @db.Decimal(8, 2)
+  wins     Int      @db.UnsignedInt
+  behind   Decimal? @db.Decimal(8, 2)
+  position Int      @db.UnsignedInt
+
+  @@id([driverID, season])
+  @@unique([driverID, season, position])
+  @@index([season])
+  @@map("drivers_standings")
+}
+
+model Nationality {
+  id      Int      @id @default(autoincrement()) @db.UnsignedInt
+  name    String   @unique @db.VarChar(60)
+  drivers Driver[]
+
+  @@index([name])
+  @@map("nationalities")
+}
+
+enum Type {
+  RACE
+  FIRST_QUALIFYING
+  SECOND_QUALIFYING
+  THIRD_QUALIFYING
+  SPRINT
+  FIRST_SPRINT_SHOOTOUT
+  SECOND_SPRINT_SHOOTOUT
+  THIRD_SPRINT_SHOOTOUT
+  FIRST_FREE_PRACTICE
+  SECOND_FREE_PRACTICE
+  THIRD_FREE_PRACTICE
+}
+
+enum Status {
+  LIVE
+  COMPLETED
+  CANCELLED
+  POSTPONED
+  SCHEDULED
+}
+
+model Race {
+  id            Int             @id @db.UnsignedInt
+  competition   Competition     @relation(fields: [competitionID], references: [id], onDelete: Cascade)
+  competitionID Int             @map("competition_id") @db.UnsignedInt
+  circuit       Circuit         @relation(fields: [circuitID], references: [id], onDelete: Cascade)
+  circuitID     Int             @map("circuit_id") @db.UnsignedInt
+  season        Int             @db.Year
+  type          Type
+  laps          Json?
+  fastestLap    RaceFastestLap?
+  distance      Decimal?        @db.Decimal(8, 3)
+  date          DateTime
+  weather       String?
+  status        Status
+
+  @@index([season])
+  @@map("races")
+}
+
+model RaceFastestLap {
+  race     Race   @relation(fields: [raceID], references: [id], onDelete: Cascade)
+  raceID   Int    @unique @map("race_id") @db.UnsignedInt
+  driver   Driver @relation(fields: [driverID], references: [id], onDelete: Cascade)
+  driverID Int    @map("driver_id") @db.UnsignedInt
+  time     String @db.VarChar(10)
+
+  @@id([raceID, driverID])
+  @@map("races_fastest_laps")
+}
+
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String   @db.MediumText
+  expiresAt DateTime
+
+  @@map("users_sessions")
+}
+
+model Team {
+  id                 Int                 @id @db.UnsignedInt
+  name               String              @unique
+  logo               String?
+  base               String
+  firstTeamEntry     Int                 @map("first_team_entry") @db.Year
+  worldChampionships Int                 @map("world_championships")
+  highestRaceFinish  Json                @map("highest_race_finish")
+  polePositions      Int                 @map("pole_positions")
+  fastestLaps        Int                 @map("fastest_laps")
+  president          String
+  director           String
+  technicalManager   String              @map("technical_manager")
+  chassis            String
+  engine             String
+  tyres              String
+  DriverStandings    DriverStandings[]
+  TeamDriversLineup  TeamDriversLineup[]
+  TeamStandings      TeamStandings[]
+
+  @@index([name])
+  @@map("teams")
+}
+
+model TeamDriversLineup {
+  driver   Driver @relation(fields: [driverID], references: [id])
+  driverID Int    @map("driver_id") @db.UnsignedInt
+  team     Team   @relation(fields: [teamID], references: [id])
+  teamID   Int    @map("team_id") @db.UnsignedInt
+  season   Int    @db.Year
+
+  @@id([driverID, teamID])
+  @@index([season])
+  @@map("teams_driver_lineups")
+}
+
+model TeamStandings {
+  team   Team    @relation(fields: [teamID], references: [id])
+  teamID Int     @map("team_id") @db.UnsignedInt
+  points Decimal @db.Decimal(8, 2)
+  season Int     @db.Year
+
+  @@id([teamID, season])
+  @@index([season])
+  @@map("teams_standings")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+  name      String?
+  role      Role     @default(USER)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([username])
+  @@map("users")
+}
+
+enum Role {
+  ADMIN
+  USER
+}

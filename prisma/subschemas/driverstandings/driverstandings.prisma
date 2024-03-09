@@ -1,0 +1,16 @@
+model DriverStandings {
+  driver   Driver   @relation(fields: [driverID], references: [id])
+  driverID Int      @map("driver_id") @db.UnsignedInt
+  team     Team     @relation(fields: [teamID], references: [id])
+  teamID   Int      @map("team_id") @db.UnsignedInt
+  season   Int      @db.UnsignedInt
+  points   Decimal? @db.Decimal(8, 2)
+  wins     Int      @db.UnsignedInt
+  behind   Decimal? @db.Decimal(8, 2)
+  position Int      @db.UnsignedInt
+
+  @@id([driverID, season])
+  @@unique([driverID, season, position])
+  @@index([season])
+  @@map("drivers_standings")
+}

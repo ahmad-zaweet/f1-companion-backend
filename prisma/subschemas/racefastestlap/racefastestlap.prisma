@@ -1,0 +1,10 @@
+model RaceFastestLap {
+  race     Race   @relation(fields: [raceID], references: [id], onDelete: Cascade)
+  raceID   Int    @unique @map("race_id") @db.UnsignedInt
+  driver   Driver @relation(fields: [driverID], references: [id], onDelete: Cascade)
+  driverID Int    @map("driver_id") @db.UnsignedInt
+  time     String @db.VarChar(10)
+
+  @@id([raceID, driverID])
+  @@map("races_fastest_laps")
+}

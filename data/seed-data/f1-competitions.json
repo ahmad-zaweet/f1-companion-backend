@@ -1,0 +1,214 @@
+{
+  "competitions": [
+    {
+      "id": 1,
+      "name": "Australia Grand Prix",
+      "country": "Australia",
+      "city": "Melbourne"
+    },
+    {
+      "id": 2,
+      "name": "Bahrain Grand Prix",
+      "country": "Bahrain",
+      "city": "Sakhir"
+    },
+    {
+      "id": 3,
+      "name": "Vietnam Grand Prix",
+      "country": "Vietnam",
+      "city": "Hanoï"
+    },
+    {
+      "id": 4,
+      "name": "China Grand Prix",
+      "country": "China",
+      "city": "Shanghai"
+    },
+    {
+      "id": 5,
+      "name": "Netherlands Grand Prix",
+      "country": "Netherlands",
+      "city": "Zandvoort"
+    },
+    {
+      "id": 6,
+      "name": "Spain Grand Prix",
+      "country": "Spain",
+      "city": "Catalunya"
+    },
+    {
+      "id": 7,
+      "name": "Monaco Grand Prix",
+      "country": "Monaco",
+      "city": "Monte Carlo"
+    },
+    {
+      "id": 8,
+      "name": "Azerbaijan Grand Prix",
+      "country": "Azerbaijan",
+      "city": "Baku"
+    },
+    {
+      "id": 9,
+      "name": "Canada Grand Prix",
+      "country": "Canada",
+      "city": "Montréal"
+    },
+    {
+      "id": 10,
+      "name": "France Grand Prix",
+      "country": "France",
+      "city": "Le Castellet"
+    },
+    {
+      "id": 11,
+      "name": "Austria Grand Prix",
+      "country": "Austria",
+      "city": "Spielberg"
+    },
+    {
+      "id": 12,
+      "name": "Great Britain Grand Prix",
+      "country": "Great Britain",
+      "city": "Silverstone"
+    },
+    {
+      "id": 13,
+      "name": "Germany Grand Prix",
+      "country": "Germany",
+      "city": "Hockenheim"
+    },
+    {
+      "id": 14,
+      "name": "Hungary Grand Prix",
+      "country": "Hungary",
+      "city": "Mogyoród"
+    },
+    {
+      "id": 15,
+      "name": "Belgium Grand Prix",
+      "country": "Belgium",
+      "city": "Spa-Francorchamps"
+    },
+    {
+      "id": 16,
+      "name": "Italy Grand Prix",
+      "country": "Italy",
+      "city": "Monza"
+    },
+    {
+      "id": 17,
+      "name": "Singapore Grand Prix",
+      "country": "Singapore",
+      "city": "Singapore"
+    },
+    {
+      "id": 18,
+      "name": "Russia Grand Prix",
+      "country": "Russia",
+      "city": "Sochi"
+    },
+    {
+      "id": 19,
+      "name": "Japan Grand Prix",
+      "country": "Japan",
+      "city": "Suzuka"
+    },
+    {
+      "id": 20,
+      "name": "USA Grand Prix",
+      "country": "USA",
+      "city": "Austin"
+    },
+    {
+      "id": 21,
+      "name": "Mexico Grand Prix",
+      "country": "Mexico",
+      "city": "Mexico"
+    },
+    {
+      "id": 22,
+      "name": "Brazil Grand Prix",
+      "country": "Brazil",
+      "city": "São Paulo"
+    },
+    {
+      "id": 23,
+      "name": "Abu Dhabi Grand Prix",
+      "country": "Abu Dhabi",
+      "city": "Yas Island"
+    },
+    {
+      "id": 24,
+      "name": "Portugal Grand Prix",
+      "country": "Portugal",
+      "city": "Algarve"
+    },
+    {
+      "id": 25,
+      "name": "Steiermark Grand Prix",
+      "country": "Austria",
+      "city": "Spielberg"
+    },
+    {
+      "id": 26,
+      "name": "Formula 1 70th Anniversary Grand Prix",
+      "country": "Great Britain",
+      "city": "Silverstone"
+    },
+    {
+      "id": 27,
+      "name": "Toscana Grand Prix",
+      "country": "Italy",
+      "city": "Mugello"
+    },
+    {
+      "id": 28,
+      "name": "Eifel Grand Prix",
+      "country": "Germany",
+      "city": ""
+    },
+    {
+      "id": 29,
+      "name": "Emilia Romagna Grand Prix",
+      "country": "Italy",
+      "city": "Imola"
+    },
+    {
+      "id": 30,
+      "name": "Turkey Grand Prix",
+      "country": "Turkey",
+      "city": "Istanbul"
+    },
+    {
+      "id": 31,
+      "name": "Sakhir Grand Prix",
+      "country": "Bahrain",
+      "city": "Sakhir"
+    },
+    {
+      "id": 32,
+      "name": "Saudi Arabia Grand Prix",
+      "country": "Saudi Arabia ",
+      "city": "Djeddah"
+    },
+    {
+      "id": 33,
+      "name": "Qatar Grand Prix",
+      "country": "Qatar",
+      "city": "Losail"
+    },
+    {
+      "id": 34,
+      "name": "Miami Grand Prix",
+      "country": "USA",
+      "city": "Miami"
+    },
+    {
+      "id": 35,
+      "name": "Las Vegas Grand Prix",
+      "country": "USA",
+      "city": "Las Vegas"
+    }
+  ]
+}

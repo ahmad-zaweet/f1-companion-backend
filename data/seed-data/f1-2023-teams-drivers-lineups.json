@@ -1,0 +1,749 @@
+{
+  "teamsDriverLineups": [
+    {
+      "teamID": 1,
+      "season": 2023,
+      "driverID": 25
+    },
+    {
+      "teamID": 1,
+      "season": 2022,
+      "driverID": 25
+    },
+    {
+      "teamID": 1,
+      "season": 2021,
+      "driverID": 25
+    },
+    {
+      "teamID": 1,
+      "season": 2020,
+      "driverID": 25
+    },
+    {
+      "teamID": 1,
+      "season": 2019,
+      "driverID": 25
+    },
+    {
+      "teamID": 1,
+      "season": 2018,
+      "driverID": 25
+    },
+    {
+      "teamID": 1,
+      "season": 2017,
+      "driverID": 25
+    },
+    {
+      "teamID": 1,
+      "season": 2016,
+      "driverID": 25
+    },
+    {
+      "teamID": 7,
+      "season": 2015,
+      "driverID": 25
+    },
+    {
+      "teamID": 1,
+      "season": 2023,
+      "driverID": 10
+    },
+    {
+      "teamID": 1,
+      "season": 2022,
+      "driverID": 10
+    },
+    {
+      "teamID": 1,
+      "season": 2021,
+      "driverID": 10
+    },
+    {
+      "teamID": 17,
+      "season": 2020,
+      "driverID": 10
+    },
+    {
+      "teamID": 17,
+      "season": 2019,
+      "driverID": 10
+    },
+    {
+      "teamID": 4,
+      "season": 2018,
+      "driverID": 10
+    },
+    {
+      "teamID": 4,
+      "season": 2017,
+      "driverID": 10
+    },
+    {
+      "teamID": 4,
+      "season": 2016,
+      "driverID": 10
+    },
+    {
+      "teamID": 4,
+      "season": 2015,
+      "driverID": 10
+    },
+    {
+      "teamID": 4,
+      "season": 2014,
+      "driverID": 10
+    },
+    {
+      "teamID": 2,
+      "season": 2013,
+      "driverID": 10
+    },
+    {
+      "teamID": 8,
+      "season": 2012,
+      "driverID": 10
+    },
+    {
+      "teamID": 8,
+      "season": 2011,
+      "driverID": 10
+    },
+    {
+      "teamID": 5,
+      "season": 2023,
+      "driverID": 20
+    },
+    {
+      "teamID": 5,
+      "season": 2022,
+      "driverID": 20
+    },
+    {
+      "teamID": 5,
+      "season": 2021,
+      "driverID": 20
+    },
+    {
+      "teamID": 5,
+      "season": 2020,
+      "driverID": 20
+    },
+    {
+      "teamID": 5,
+      "season": 2019,
+      "driverID": 20
+    },
+    {
+      "teamID": 5,
+      "season": 2018,
+      "driverID": 20
+    },
+    {
+      "teamID": 5,
+      "season": 2017,
+      "driverID": 20
+    },
+    {
+      "teamID": 5,
+      "season": 2016,
+      "driverID": 20
+    },
+    {
+      "teamID": 5,
+      "season": 2015,
+      "driverID": 20
+    },
+    {
+      "teamID": 5,
+      "season": 2014,
+      "driverID": 20
+    },
+    {
+      "teamID": 5,
+      "season": 2013,
+      "driverID": 20
+    },
+    {
+      "teamID": 2,
+      "season": 2012,
+      "driverID": 20
+    },
+    {
+      "teamID": 2,
+      "season": 2011,
+      "driverID": 20
+    },
+    {
+      "teamID": 17,
+      "season": 2023,
+      "driverID": 4
+    },
+    {
+      "teamID": 13,
+      "season": 2022,
+      "driverID": 4
+    },
+    {
+      "teamID": 13,
+      "season": 2021,
+      "driverID": 4
+    },
+    {
+      "teamID": 2,
+      "season": 2018,
+      "driverID": 4
+    },
+    {
+      "teamID": 2,
+      "season": 2017,
+      "driverID": 4
+    },
+    {
+      "teamID": 2,
+      "season": 2016,
+      "driverID": 4
+    },
+    {
+      "teamID": 2,
+      "season": 2015,
+      "driverID": 4
+    },
+    {
+      "teamID": 3,
+      "season": 2014,
+      "driverID": 4
+    },
+    {
+      "teamID": 3,
+      "season": 2013,
+      "driverID": 4
+    },
+    {
+      "teamID": 3,
+      "season": 2012,
+      "driverID": 4
+    },
+    {
+      "teamID": 3,
+      "season": 2011,
+      "driverID": 4
+    },
+    {
+      "teamID": 3,
+      "season": 2023,
+      "driverID": 24
+    },
+    {
+      "teamID": 3,
+      "season": 2022,
+      "driverID": 24
+    },
+    {
+      "teamID": 3,
+      "season": 2021,
+      "driverID": 24
+    },
+    {
+      "teamID": 2,
+      "season": 2020,
+      "driverID": 24
+    },
+    {
+      "teamID": 2,
+      "season": 2019,
+      "driverID": 24
+    },
+    {
+      "teamID": 13,
+      "season": 2018,
+      "driverID": 24
+    },
+    {
+      "teamID": 13,
+      "season": 2017,
+      "driverID": 24
+    },
+    {
+      "teamID": 7,
+      "season": 2016,
+      "driverID": 24
+    },
+    {
+      "teamID": 7,
+      "season": 2015,
+      "driverID": 24
+    },
+    {
+      "teamID": 3,
+      "season": 2023,
+      "driverID": 34
+    },
+    {
+      "teamID": 3,
+      "season": 2022,
+      "driverID": 34
+    },
+    {
+      "teamID": 3,
+      "season": 2021,
+      "driverID": 34
+    },
+    {
+      "teamID": 3,
+      "season": 2020,
+      "driverID": 34
+    },
+    {
+      "teamID": 3,
+      "season": 2019,
+      "driverID": 34
+    },
+    {
+      "teamID": 8,
+      "season": 2018,
+      "driverID": 34
+    },
+    {
+      "teamID": 2,
+      "season": 2023,
+      "driverID": 49
+    },
+    {
+      "teamID": 2,
+      "season": 2022,
+      "driverID": 49
+    },
+    {
+      "teamID": 2,
+      "season": 2021,
+      "driverID": 49
+    },
+    {
+      "teamID": 2,
+      "season": 2020,
+      "driverID": 49
+    },
+    {
+      "teamID": 2,
+      "season": 2019,
+      "driverID": 49
+    },
+    {
+      "teamID": 5,
+      "season": 2023,
+      "driverID": 51
+    },
+    {
+      "teamID": 5,
+      "season": 2022,
+      "driverID": 51
+    },
+    {
+      "teamID": 12,
+      "season": 2021,
+      "driverID": 51
+    },
+    {
+      "teamID": 12,
+      "season": 2020,
+      "driverID": 51
+    },
+    {
+      "teamID": 12,
+      "season": 2019,
+      "driverID": 51
+    },
+    {
+      "teamID": 2,
+      "season": 2023,
+      "driverID": 97
+    },
+    {
+      "teamID": 17,
+      "season": 2023,
+      "driverID": 31
+    },
+    {
+      "teamID": 17,
+      "season": 2022,
+      "driverID": 31
+    },
+    {
+      "teamID": 17,
+      "season": 2021,
+      "driverID": 31
+    },
+    {
+      "teamID": 17,
+      "season": 2020,
+      "driverID": 31
+    },
+    {
+      "teamID": 17,
+      "season": 2019,
+      "driverID": 31
+    },
+    {
+      "teamID": 12,
+      "season": 2018,
+      "driverID": 31
+    },
+    {
+      "teamID": 12,
+      "season": 2017,
+      "driverID": 31
+    },
+    {
+      "teamID": 13,
+      "season": 2023,
+      "driverID": 36
+    },
+    {
+      "teamID": 7,
+      "season": 2022,
+      "driverID": 36
+    },
+    {
+      "teamID": 7,
+      "season": 2021,
+      "driverID": 36
+    },
+    {
+      "teamID": 7,
+      "season": 2020,
+      "driverID": 36
+    },
+    {
+      "teamID": 1,
+      "season": 2019,
+      "driverID": 36
+    },
+    {
+      "teamID": 7,
+      "season": 2018,
+      "driverID": 36
+    },
+    {
+      "teamID": 7,
+      "season": 2017,
+      "driverID": 36
+    },
+    {
+      "teamID": 13,
+      "season": 2023,
+      "driverID": 28
+    },
+    {
+      "teamID": 13,
+      "season": 2022,
+      "driverID": 28
+    },
+    {
+      "teamID": 13,
+      "season": 2021,
+      "driverID": 28
+    },
+    {
+      "teamID": 13,
+      "season": 2020,
+      "driverID": 28
+    },
+    {
+      "teamID": 4,
+      "season": 2018,
+      "driverID": 28
+    },
+    {
+      "teamID": 4,
+      "season": 2017,
+      "driverID": 28
+    },
+    {
+      "teamID": 13,
+      "season": 2016,
+      "driverID": 28
+    },
+    {
+      "teamID": 12,
+      "season": 2023,
+      "driverID": 50
+    },
+    {
+      "teamID": 12,
+      "season": 2022,
+      "driverID": 50
+    },
+    {
+      "teamID": 1,
+      "season": 2020,
+      "driverID": 50
+    },
+    {
+      "teamID": 7,
+      "season": 2019,
+      "driverID": 50
+    },
+    {
+      "teamID": 18,
+      "season": 2023,
+      "driverID": 5
+    },
+    {
+      "teamID": 18,
+      "season": 2022,
+      "driverID": 5
+    },
+    {
+      "teamID": 5,
+      "season": 2021,
+      "driverID": 5
+    },
+    {
+      "teamID": 5,
+      "season": 2020,
+      "driverID": 5
+    },
+    {
+      "teamID": 5,
+      "season": 2019,
+      "driverID": 5
+    },
+    {
+      "teamID": 5,
+      "season": 2018,
+      "driverID": 5
+    },
+    {
+      "teamID": 5,
+      "season": 2017,
+      "driverID": 5
+    },
+    {
+      "teamID": 12,
+      "season": 2016,
+      "driverID": 5
+    },
+    {
+      "teamID": 12,
+      "season": 2015,
+      "driverID": 5
+    },
+    {
+      "teamID": 12,
+      "season": 2014,
+      "driverID": 5
+    },
+    {
+      "teamID": 12,
+      "season": 2013,
+      "driverID": 5
+    },
+    {
+      "teamID": 14,
+      "season": 2023,
+      "driverID": 6
+    },
+    {
+      "teamID": 17,
+      "season": 2022,
+      "driverID": 6
+    },
+    {
+      "teamID": 17,
+      "season": 2020,
+      "driverID": 6
+    },
+    {
+      "teamID": 13,
+      "season": 2019,
+      "driverID": 6
+    },
+    {
+      "teamID": 13,
+      "season": 2018,
+      "driverID": 6
+    },
+    {
+      "teamID": 13,
+      "season": 2017,
+      "driverID": 6
+    },
+    {
+      "teamID": 4,
+      "season": 2016,
+      "driverID": 6
+    },
+    {
+      "teamID": 4,
+      "season": 2015,
+      "driverID": 6
+    },
+    {
+      "teamID": 4,
+      "season": 2014,
+      "driverID": 6
+    },
+    {
+      "teamID": 8,
+      "season": 2013,
+      "driverID": 6
+    },
+    {
+      "teamID": 4,
+      "season": 2012,
+      "driverID": 6
+    },
+    {
+      "teamID": 18,
+      "season": 2023,
+      "driverID": 83
+    },
+    {
+      "teamID": 18,
+      "season": 2022,
+      "driverID": 83
+    },
+    {
+      "teamID": 7,
+      "season": 2023,
+      "driverID": 82
+    },
+    {
+      "teamID": 7,
+      "season": 2022,
+      "driverID": 82
+    },
+    {
+      "teamID": 7,
+      "season": 2021,
+      "driverID": 82
+    },
+    {
+      "teamID": 14,
+      "season": 2023,
+      "driverID": 2
+    },
+    {
+      "teamID": 14,
+      "season": 2022,
+      "driverID": 2
+    },
+    {
+      "teamID": 14,
+      "season": 2020,
+      "driverID": 2
+    },
+    {
+      "teamID": 14,
+      "season": 2019,
+      "driverID": 2
+    },
+    {
+      "teamID": 14,
+      "season": 2018,
+      "driverID": 2
+    },
+    {
+      "teamID": 14,
+      "season": 2017,
+      "driverID": 2
+    },
+    {
+      "teamID": 13,
+      "season": 2016,
+      "driverID": 2
+    },
+    {
+      "teamID": 2,
+      "season": 2014,
+      "driverID": 2
+    },
+    {
+      "teamID": 7,
+      "season": 2023,
+      "driverID": 89
+    },
+    {
+      "teamID": 12,
+      "season": 2023,
+      "driverID": 92
+    },
+    {
+      "teamID": 7,
+      "season": 2023,
+      "driverID": 88
+    },
+    {
+      "teamID": 12,
+      "season": 2022,
+      "driverID": 88
+    },
+    {
+      "teamID": 7,
+      "season": 2023,
+      "driverID": 14
+    },
+    {
+      "teamID": 2,
+      "season": 2022,
+      "driverID": 14
+    },
+    {
+      "teamID": 2,
+      "season": 2021,
+      "driverID": 14
+    },
+    {
+      "teamID": 13,
+      "season": 2020,
+      "driverID": 14
+    },
+    {
+      "teamID": 13,
+      "season": 2019,
+      "driverID": 14
+    },
+    {
+      "teamID": 1,
+      "season": 2018,
+      "driverID": 14
+    },
+    {
+      "teamID": 1,
+      "season": 2017,
+      "driverID": 14
+    },
+    {
+      "teamID": 1,
+      "season": 2016,
+      "driverID": 14
+    },
+    {
+      "teamID": 1,
+      "season": 2015,
+      "driverID": 14
+    },
+    {
+      "teamID": 1,
+      "season": 2014,
+      "driverID": 14
+    },
+    {
+      "teamID": 7,
+      "season": 2013,
+      "driverID": 14
+    },
+    {
+      "teamID": 7,
+      "season": 2012,
+      "driverID": 14
+    },
+    {
+      "teamID": 11,
+      "season": 2011,
+      "driverID": 14
+    }
+  ]
+}

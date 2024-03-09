@@ -1,0 +1,46 @@
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from 'nestjs-prisma';
+import { Competition, Prisma } from '@prisma/client';
+
+@Injectable()
+export class CompetitionsService {
+  constructor(private readonly prismaService: PrismaService) {}
+
+  async create(
+    createCompetitionData: Prisma.CompetitionCreateInput,
+  ): Promise<Competition> {
+    return this.prismaService.competition.create({
+      data: createCompetitionData,
+    });
+  }
+
+  async findMany(params: {
+    skip?: number;
+    take?: number;
+    cursor?: Prisma.CompetitionWhereUniqueInput;
+    where?: Prisma.CompetitionWhereInput;
+    orderBy?: Prisma.CompetitionOrderByWithAggregationInput;
+  }): Promise<Competition[]> {
+    return this.prismaService.competition.findMany(params);
+  }
+
+  async findOne(params: {
+    where: Prisma.CompetitionWhereUniqueInput;
+    include?: Prisma.CompetitionInclude;
+  }): Promise<Competition | null> {
+    return this.prismaService.competition.findUnique(params);
+  }
+
+  async update(params: {
+    data: Prisma.CompetitionUpdateInput;
+    where: Prisma.CompetitionWhereUniqueInput;
+  }): Promise<Competition | null> {
+    return this.prismaService.competition.update(params);
+  }
+
+  async remove(
+    where: Prisma.CompetitionWhereUniqueInput,
+  ): Promise<Competition | null> {
+    return this.prismaService.competition.delete({ where });
+  }
+}

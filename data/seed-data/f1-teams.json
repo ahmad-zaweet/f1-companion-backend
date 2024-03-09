@@ -1,0 +1,324 @@
+{
+  "teams": [
+    {
+      "id": 1,
+      "name": "Red Bull Racing",
+      "logo": "https://media.api-sports.io/formula-1/teams/1.png",
+      "base": "Milton Keynes, United Kingdom",
+      "firstTeamEntry": 1997,
+      "worldChampionships": 6,
+      "highestRaceFinish": {
+        "position": 1,
+        "number": 113
+      },
+      "polePositions": 95,
+      "fastestLaps": 95,
+      "president": "Dietrich Mateschitz",
+      "director": "Christian Horner",
+      "technicalManager": "Pierre Waché",
+      "chassis": "RB20",
+      "engine": "Honda RBPT",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 2,
+      "name": "McLaren Racing",
+      "logo": "https://media.api-sports.io/formula-1/teams/2.png",
+      "base": "Woking, United Kingdom",
+      "firstTeamEntry": 1966,
+      "worldChampionships": 8,
+      "highestRaceFinish": {
+        "position": 1,
+        "number": 183
+      },
+      "polePositions": 156,
+      "fastestLaps": 165,
+      "president": "Zak Brown",
+      "director": "Andrea Stella",
+      "technicalManager": "Peter Prodromou / David Sanchez / Rob Marshall",
+      "chassis": "TBC",
+      "engine": "Mercedes",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 3,
+      "name": "Scuderia Ferrari",
+      "logo": "https://media.api-sports.io/formula-1/teams/3.png",
+      "base": "Maranello, Italy",
+      "firstTeamEntry": 1950,
+      "worldChampionships": 16,
+      "highestRaceFinish": {
+        "position": 1,
+        "number": 244
+      },
+      "polePositions": 249,
+      "fastestLaps": 259,
+      "president": "John Elkann",
+      "director": "Frédéric Vasseur",
+      "technicalManager": "Enrico Cardile / Enrico Gualtieri",
+      "chassis": "SF-24",
+      "engine": "Ferrari",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 4,
+      "name": "Force India",
+      "logo": "https://media.api-sports.io/formula-1/teams/4.png",
+      "base": "Silverstone, United Kingdom",
+      "firstTeamEntry": 2008,
+      "worldChampionships": 0,
+      "highestRaceFinish": {
+        "position": 2,
+        "number": 1
+      },
+      "polePositions": 1,
+      "fastestLaps": 5,
+      "president": "Subrata Roy, Vijay Mallya",
+      "director": "Robert Fernley",
+      "technicalManager": "Andrew Green",
+      "chassis": "Force India VJM11",
+      "engine": "Ferrari V8, Mercedes V8, Mercedes V6 turbo",
+      "tyres": "Bridgestone, Pirelli"
+    },
+    {
+      "id": 5,
+      "name": "Mercedes-AMG Petronas",
+      "logo": "https://media.api-sports.io/formula-1/teams/5.png",
+      "base": "Brackley, United Kingdom",
+      "firstTeamEntry": 1970,
+      "worldChampionships": 8,
+      "highestRaceFinish": {
+        "position": 1,
+        "number": 116
+      },
+      "polePositions": 129,
+      "fastestLaps": 96,
+      "president": "Markus Schäfer",
+      "director": "Toto Wolff",
+      "technicalManager": "James Allison",
+      "chassis": "TBC",
+      "engine": "Mercedes",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 6,
+      "name": "Lotus F1 Team",
+      "logo": "https://media.api-sports.io/formula-1/teams/6.png",
+      "base": "Enstone, Oxfordshire, United Kingdom",
+      "firstTeamEntry": 2012,
+      "worldChampionships": 0,
+      "highestRaceFinish": {
+        "position": 1,
+        "number": 2
+      },
+      "polePositions": 0,
+      "fastestLaps": 5,
+      "president": "Gérard Lopez, Éric Lux,Andrew Ruhan",
+      "director": "Éric Boullier, Matthew Carter",
+      "technicalManager": "James Allison, Nick Chester",
+      "chassis": "Lotus E23 Hybrid",
+      "engine": "Mercedes",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 7,
+      "name": "Visa Cash App RB Formula One Team",
+      "logo": "https://media.api-sports.io/formula-1/teams/7.png",
+      "base": "Faenza, Italy",
+      "firstTeamEntry": 1985,
+      "worldChampionships": 0,
+      "highestRaceFinish": {
+        "position": 1,
+        "number": 2
+      },
+      "polePositions": 1,
+      "fastestLaps": 3,
+      "president": "Dietrich Mateschitz",
+      "director": "Laurent Mekies",
+      "technicalManager": "Jody Egginton",
+      "chassis": "VCARB 01",
+      "engine": "Honda RBPT",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 9,
+      "name": "Manor Marussia F1 Team",
+      "logo": "https://media.api-sports.io/formula-1/teams/9.png",
+      "base": "Dinnington, South Yorkshire, United Kingdom",
+      "firstTeamEntry": 2012,
+      "worldChampionships": 0,
+      "highestRaceFinish": {
+        "position": 9,
+        "number": 1
+      },
+      "polePositions": 0,
+      "fastestLaps": 0,
+      "president": "Stephen Fitzpatrick",
+      "director": "Abdulla Boulsien",
+      "technicalManager": "John McQuilliam",
+      "chassis": "MR03B",
+      "engine": "Cosworth, Ferrari",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 10,
+      "name": "Caterham F1 Team",
+      "logo": "https://media.api-sports.io/formula-1/teams/10.png",
+      "base": "Leafield, Oxfordshire, United Kingdom",
+      "firstTeamEntry": 2012,
+      "worldChampionships": 0,
+      "highestRaceFinish": {
+        "position": 11,
+        "number": 0
+      },
+      "polePositions": 0,
+      "fastestLaps": 0,
+      "president": "Tony Fernandes, Graham Macdonald, Colin Kolles, Finbarr O'Connell",
+      "director": "Riad Asmat, Steve Nielsen, Cyril Abiteboul, Christijan Albers, Manfredi Ravetto",
+      "technicalManager": "Mike Gascoyne, Mark Smith, John Iley",
+      "chassis": "CT05",
+      "engine": "Renault",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 11,
+      "name": "HRT Formula One Team",
+      "logo": "https://media.api-sports.io/formula-1/teams/11.png",
+      "base": "Madrid, Spain",
+      "firstTeamEntry": 2010,
+      "worldChampionships": 0,
+      "highestRaceFinish": {
+        "position": 13,
+        "number": 1
+      },
+      "polePositions": 0,
+      "fastestLaps": 0,
+      "president": "Saul Ruiz de Marcos",
+      "director": "Luis Pérez-Sala",
+      "technicalManager": "Toni Cuquerella",
+      "chassis": "F112",
+      "engine": "Cosworth",
+      "tyres": "Bridgestone, Pirelli"
+    },
+    {
+      "id": 12,
+      "name": "Williams F1 Team",
+      "logo": "https://media.api-sports.io/formula-1/teams/12.png",
+      "base": "Grove, United Kingdom",
+      "firstTeamEntry": 1978,
+      "worldChampionships": 9,
+      "highestRaceFinish": {
+        "position": 1,
+        "number": 114
+      },
+      "polePositions": 128,
+      "fastestLaps": 133,
+      "president": "Claire Williams",
+      "director": "James Vowles",
+      "technicalManager": "Pat Fry",
+      "chassis": "FW46",
+      "engine": "Mercedes",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 13,
+      "name": "Alpine F1 Team",
+      "logo": "https://media.api-sports.io/formula-1/teams/13.png",
+      "base": "Enstone, United Kingdom",
+      "firstTeamEntry": 1986,
+      "worldChampionships": 2,
+      "highestRaceFinish": {
+        "position": 1,
+        "number": 21
+      },
+      "polePositions": 20,
+      "fastestLaps": 15,
+      "president": "Alain Prost, Jérôme Stoll ",
+      "director": "Bruno Famin",
+      "technicalManager": "Matt Harman",
+      "chassis": "A524",
+      "engine": "Renault",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 14,
+      "name": "Haas F1 Team",
+      "logo": "https://media.api-sports.io/formula-1/teams/14.png",
+      "base": "Kannapolis, United States",
+      "firstTeamEntry": 2016,
+      "worldChampionships": 0,
+      "highestRaceFinish": {
+        "position": 4,
+        "number": 1
+      },
+      "polePositions": 1,
+      "fastestLaps": 2,
+      "president": "Gene Haas",
+      "director": "Ayao Komatsu",
+      "technicalManager": "Andrea De Zordo",
+      "chassis": "VF-24",
+      "engine": "Ferrari",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 16,
+      "name": "Manor Racing",
+      "logo": "https://media.api-sports.io/formula-1/teams/16.png",
+      "base": "Banbury, Oxfordshire, United Kingdom",
+      "firstTeamEntry": 2016,
+      "worldChampionships": 0,
+      "highestRaceFinish": {
+        "position": 10,
+        "number": 1
+      },
+      "polePositions": 0,
+      "fastestLaps": 0,
+      "president": "Stephen Fitzpatrick",
+      "director": "Thomas Mayer",
+      "technicalManager": "John McQuilliam, Nikolas Tombazis",
+      "chassis": "MRT05",
+      "engine": "Mercedes",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 17,
+      "name": "Aston Martin F1 Team",
+      "logo": "https://media.api-sports.io/formula-1/teams/17.png",
+      "base": "Silverstone, United Kingdom",
+      "firstTeamEntry": 2018,
+      "worldChampionships": 0,
+      "highestRaceFinish": {
+        "position": 1,
+        "number": 1
+      },
+      "polePositions": 1,
+      "fastestLaps": 1,
+      "president": "Lawrence Stroll",
+      "director": "Mike Krack",
+      "technicalManager": "Dan Fallows",
+      "chassis": "AMR24",
+      "engine": "Mercedes",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 18,
+      "name": "Stake F1 Team Kick Sauber",
+      "logo": "https://media.api-sports.io/formula-1/teams/18.png",
+      "base": "Hinwil, Switzerland",
+      "firstTeamEntry": 1993,
+      "worldChampionships": 0,
+      "highestRaceFinish": {
+        "position": 1,
+        "number": 1
+      },
+      "polePositions": 1,
+      "fastestLaps": 7,
+      "president": "Pascal Picci",
+      "director": "Alessandro Alunni Bravi",
+      "technicalManager": "James Key",
+      "chassis": "C44",
+      "engine": "Ferrari",
+      "tyres": "Pirelli"
+    }
+  ]
+}

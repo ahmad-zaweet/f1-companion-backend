@@ -1,0 +1,9 @@
+model Country {
+  id      Int      @id @default(autoincrement()) @db.UnsignedInt
+  name    String   @unique @db.VarChar(60)
+  code    String   @unique @db.VarChar(4)
+  drivers Driver[]
+
+  @@index([code, name])
+  @@map("countries")
+}

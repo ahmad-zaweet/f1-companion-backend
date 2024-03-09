@@ -1,0 +1,20 @@
+model Team {
+  id                 Int     @id @db.UnsignedInt
+  name               String  @unique
+  logo               String?
+  base               String
+  firstTeamEntry     Int     @map("first_team_entry") @db.Year
+  worldChampionships Int     @map("world_championships")
+  highestRaceFinish  Json    @map("highest_race_finish")
+  polePositions      Int     @map("pole_positions")
+  fastestLaps        Int     @map("fastest_laps")
+  president          String
+  director           String
+  technicalManager   String  @map("technical_manager")
+  chassis            String
+  engine             String
+  tyres              String
+
+  @@index([name])
+  @@map("teams")
+}

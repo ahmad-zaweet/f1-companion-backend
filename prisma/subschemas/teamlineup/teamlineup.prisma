@@ -5,7 +5,7 @@ model TeamDriversLineup {
   teamID   Int    @map("team_id") @db.UnsignedInt
   season   Int    @db.Year
 
-  @@id([driverID, teamID])
+  @@id([driverID, teamID, season])
   @@index([season])
   @@map("teams_driver_lineups")
 }

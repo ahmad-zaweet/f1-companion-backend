@@ -1,4 +1,4 @@
-//🧩Don't Edit this file.✨Generated in Sat Mar 09 2024 12:20:23 GMT+0300 (GMT+03:00)✨
+//🧩Don't Edit this file.✨Generated in Fri Mar 15 2024 11:55:05 GMT+0300 (GMT+03:00)✨
 
 generator client {
   provider = "prisma-client-js"
@@ -195,7 +195,7 @@ model TeamDriversLineup {
   teamID   Int    @map("team_id") @db.UnsignedInt
   season   Int    @db.Year
 
-  @@id([driverID, teamID])
+  @@id([driverID, teamID, season])
   @@index([season])
   @@map("teams_driver_lineups")
 }

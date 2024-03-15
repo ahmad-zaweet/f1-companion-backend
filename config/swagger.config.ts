@@ -5,8 +5,18 @@ export default registerAs('swagger', () => ({
   description:
     'The F1 Companion Backend API, built with NestJS framework and leveraging Prisma for ORM, ' +
     'is designed to power the F1 Companion website, a comprehensive platform for Formula 1® enthusiasts.' +
-    'This API provides data on F1 races, including detailed schedules, driver profiles, '+
+    'This API provides data on F1 races, including detailed schedules, driver profiles, ' +
     'constructor information, current standings and circuits information. ' +
     'Our API serves as your gateway to the thrilling world of Formula 1®.',
   version: '1.0.0',
+  teamsStandingsTag: {
+    name: 'Teams Standings',
+    description:
+      'Manage team standings, including creating, updating, retrieving, and deleting team standings records. It provides endpoints for various operations related to team standings, ensuring that users can interact with team standings data effectively.',
+  },
+  teamsDriversLineupsTag: {
+    name: 'Teams Drivers Lineups',
+    description:
+      'Manage teams drivers lineups, including creating, updating, retrieving, and deleting team standings records. It provides endpoints for various operations related to teams drivers lineups, ensuring that users can interact with teams drivers lineups data effectively.',
+  },
 }));

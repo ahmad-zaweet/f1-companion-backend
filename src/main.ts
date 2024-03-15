@@ -49,10 +49,17 @@ async function bootstrap() {
   );
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle(<string>configService.get('swagger.title'))
-    .setDescription(<string>configService.get('swagger.description'))
-    .setVersion(<string>configService.get('swagger.version'))
-    .addTag(<string>configService.get('swagger.tags'))
+    .setTitle(configService.get('swagger.title') as string)
+    .setDescription(configService.get('swagger.description') as string)
+    .setVersion(configService.get('swagger.version') as string)
+    .addTag(
+      configService.get('swagger.teamsStandingsTag.name') as string,
+      configService.get('swagger.teamsStandingsTag.description'),
+    )
+    .addTag(
+      configService.get('swagger.teamsDriversLineupsTag.name') as string,
+      configService.get('swagger.teamsDriversLineupsTag.description'),
+    )
     .addCookieAuth('connect.sid')
     .build();
 
@@ -63,7 +70,7 @@ async function bootstrap() {
     customSiteTitle: 'F1 Companion Backend API Swagger Docs',
     customCss: theme.getBuffer(<SwaggerThemeName>'dracula'),
   };
-  SwaggerModule.setup('api', app, document, options);
+  SwaggerModule.setup('docs', app, document, options);
 
   app.use(passport.initialize());
   app.use(passport.session());

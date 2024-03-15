@@ -408,14 +408,16 @@ export class TeamsStandingsController {
       });
     } catch (error) {
       throw new InternalServerErrorException(
-        `An error occurred during the update process for team standings. 
-        Failed to update standings for team ID ${teamID} in season ${season}. `,
+        `An error occurred during the update process for team standings. ` +
+          `Failed to update standings for team ID ${teamID} in season ${season}. `,
       );
     }
 
     if (!teamStanding)
-      throw new NotFoundException(`No team standings result was found 
-      matching the team ID ${teamID} in the season ${season}.`);
+      throw new NotFoundException(
+        `No team standings result was found ` +
+          `matching the team ID ${teamID} in the season ${season}.`,
+      );
 
     return new TeamStandingEntity(teamStanding);
   }

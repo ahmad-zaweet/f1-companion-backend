@@ -19,6 +19,7 @@ import {
   ApiInternalServerErrorResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
+  ApiOperation,
   ApiParam,
   ApiTags,
 } from '@nestjs/swagger';
@@ -61,6 +62,10 @@ export class TeamsStandingsController {
      */
   }
 
+  @ApiOperation({
+    description:
+      'Retrieves an array of team standings based on provided filters such as `season`, `points`, `team ID`, and more. It supports pagination through `skip` and `take` parameters and allows sorting by a specified column in ascending or descending order.',
+  })
   @ApiOkResponse({
     type: [TeamStandingEntity],
     description:
@@ -166,6 +171,10 @@ export class TeamsStandingsController {
     }
   }
 
+  @ApiOperation({
+    description:
+      'Fetches a specific team standing record based on the given season and team ID. It optionally includes team details in the response.',
+  })
   @ApiParam({
     name: 'season',
     type: Number,
@@ -245,6 +254,10 @@ export class TeamsStandingsController {
     return new TeamStandingEntity(teamStandingInSpecifiedSeason);
   }
 
+  @ApiOperation({
+    description:
+      'Creates a new team standing record with details such as team ID, season, and points. This endpoint is restricted to users with the `ADMIN` role.',
+  })
   @ApiBody({
     type: CreateTeamStandingBodyDto,
     description:
@@ -314,6 +327,10 @@ export class TeamsStandingsController {
     }
   }
 
+  @ApiOperation({
+    description:
+      'Updates an existing team standing record for a specified season and team ID with new values for points and/or season. This operation is limited to `ADMIN` users.',
+  })
   @ApiParam({
     name: 'season',
     type: Number,
@@ -403,6 +420,10 @@ export class TeamsStandingsController {
     return new TeamStandingEntity(teamStanding);
   }
 
+  @ApiOperation({
+    description:
+      'Deletes a team standing record for the given season and team ID. This action is permitted only for users with the `ADMIN` role.',
+  })
   @ApiParam({
     name: 'season',
     type: Number,

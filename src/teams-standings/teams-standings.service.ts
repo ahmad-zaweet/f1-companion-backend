@@ -55,6 +55,9 @@ export class TeamsStandingsService {
   }
 
   async update(params: {
+    data: Prisma.TeamStandingsUpdateInput;
+    where: Prisma.TeamStandingsWhereUniqueInput;
+  }): Promise<TeamStandings | null> {
     /**
      * Updates a team standings entry.
      *
@@ -63,10 +66,6 @@ export class TeamsStandingsService {
      * @param params.where - The unique identifier of the team standings entry to update.
      * @returns A promise that resolves to the updated team standings entry, or null if not found.
      */
-
-    data: Prisma.TeamStandingsUpdateInput;
-    where: Prisma.TeamStandingsWhereUniqueInput;
-  }): Promise<TeamStandings | null> {
     return this.prismaService.teamStandings.update(params);
   }
 

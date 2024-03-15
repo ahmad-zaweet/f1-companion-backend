@@ -6,8 +6,7 @@ import {
   Max,
   Min,
 } from 'class-validator';
-
-const CURRENT_YEAR: number = new Date().getUTCFullYear();
+import { CURRENT_YEAR } from '../../../_consts/constants';
 
 export class GetTeamStandingInSpecifiedSeasonParams {
   @IsDefined()

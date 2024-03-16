@@ -9,41 +9,69 @@ export class CircuitEntity implements Partial<Circuit> {
     Object.assign(this, partialCircuit);
   }
 
-  @ApiProperty()
+  @ApiProperty({
+    description: 'Positive integer identifier for the circuit.',
+  })
   id: number;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'The official name of the circuit.',
+  })
   name?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'The URL pointing to an image of the circuit.',
+  })
   image?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'The year when the first Grand Prix was held at this circuit.',
+  })
   firstGrandPrix?: number;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'The total number of laps for the race held at this circuit.',
+  })
   laps?: number;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    type: Number,
+    description: 'The length of the circuit in kilometers.',
+  })
   @Transform(({ value }) => Number(value))
   length?: Decimal;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    type: Number,
+    description:
+      'The total race distance covered at the circuit in kilometers.',
+  })
   @Transform(({ value }) => Number(value))
   raceDistance?: Decimal;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description:
+      'Details of the lap record for the circuit, including time, driver, and year it was set.',
+  })
   lapRecord?: object;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'The seating capacity of the circuit.',
+  })
   capacity?: number;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'The year the circuit was officially opened.',
+  })
   opened?: number;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'The name of the entity or individual that owns the circuit.',
+  })
   owner?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'The details of the competition associated with the circuit.',
+  })
   competition: CompetitionEntity;
 }

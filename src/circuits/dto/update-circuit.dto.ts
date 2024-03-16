@@ -1,4 +1,4 @@
 import { PartialType } from '@nestjs/swagger';
-import { CreateCircuitDto } from './create-circuit.dto';
+import { CreateCircuitBodyDto } from './create-circuit.body.dto';
 
-export class UpdateCircuitDto extends PartialType(CreateCircuitDto) {}
+export class UpdateCircuitDto extends PartialType(CreateCircuitBodyDto) {}

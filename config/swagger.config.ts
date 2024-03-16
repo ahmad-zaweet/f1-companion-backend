@@ -9,6 +9,11 @@ export default registerAs('swagger', () => ({
     'constructor information, current standings and circuits information. ' +
     'Our API serves as your gateway to the thrilling world of Formula 1®.',
   version: '1.0.0',
+  circuitsTag: {
+    name: 'Circuits',
+    description:
+      'Manage circuits, including creating, updating, retrieving, and deleting circuits records. It provides endpoints for various operations related to circuits, ensuring that users can interact with circuits data effectively.',
+  },
   teamsStandingsTag: {
     name: 'Teams Standings',
     description:

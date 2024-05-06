@@ -9,6 +9,7 @@ class ForbiddenResponse {
 
   @ApiProperty({
     readOnly: true,
+    example: 403
   })
   statusCode: number = 403;
 }

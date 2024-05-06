@@ -9,6 +9,10 @@ export default registerAs('swagger', () => ({
     'constructor information, current standings and circuits information. ' +
     'Our API serves as your gateway to the thrilling world of Formula 1®.',
   version: '1.0.0',
+  authTag: {
+    name: 'Auth',
+    description: 'Manage all authentication and authorization operations within the API. It includes endpoints for user registration, user login, and security measures to ensure that API access is restricted to authorized users only. It is crucial for managing access control and securing user data.'
+  },
   circuitsTag: {
     name: 'Circuits',
     description:

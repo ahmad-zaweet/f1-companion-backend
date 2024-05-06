@@ -1,6 +1,7 @@
-import { HttpStatus, Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
+import { Global, HttpStatus, Logger, Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { ThrottlerModule } from '@nestjs/throttler';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import {
   PrismaModule,
   providePrismaClientExceptionFilter,
@@ -20,12 +21,28 @@ import { DriversStandingsModule } from './drivers-standings/drivers-standings.mo
 import { TeamsDriversLineupsModule } from './teams-drivers-lineups/teams-drivers-lineups.module';
 import swaggerConfig from '../config/swagger.config';
 
+@Global()
 @Module({
+  providers: [
+    providePrismaClientExceptionFilter({
+      // Prisma Error Code: HTTP Status Response
+      P2000: HttpStatus.BAD_REQUEST,
+      P2002: HttpStatus.CONFLICT,
+      P2025: HttpStatus.NOT_FOUND,
+      P2014: HttpStatus.CONFLICT,
+    }),
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
+    AppService,
+    Logger,
+  ],
   imports: [
     ThrottlerModule.forRoot([
       {
         name: 'short',
-        ttl: 1000,
+        ttl: 2000,
         limit: 3,
       },
       {
@@ -55,15 +72,5 @@ import swaggerConfig from '../config/swagger.config';
     TeamsDriversLineupsModule,
   ],
   controllers: [AppController],
-  providers: [
-    providePrismaClientExceptionFilter({
-      // Prisma Error Code: HTTP Status Response
-      P2000: HttpStatus.BAD_REQUEST,
-      P2002: HttpStatus.CONFLICT,
-      P2025: HttpStatus.NOT_FOUND,
-      P2014: HttpStatus.CONFLICT,
-    }),
-    AppService,
-  ],
 })
 export class AppModule {}

@@ -46,29 +46,36 @@ import { UpdateTeamsDriversLineupBodyDto } from './dto/update-teams-drivers-line
 @ApiCookieAuth()
 @ApiTags('Teams Drivers Lineups')
 @Controller('teams-drivers-lineups')
+
+/**
+ * Controller for managing teams drivers lineups.
+ *
+ * @description
+ * This controller is responsible for handling HTTP requests related to teams drivers lineups.
+ *
+ */
 export class TeamsDriversLineupsController {
   /**
-   * Controller for managing teams drivers lineups.
+   * Creates a new instance of the TeamsDriversLineupsController class.
    *
-   * @description
-   * This controller is responsible for handling HTTP requests related to teams drivers lineups.
+   * @param teamsDriversLineupsService {TeamsDriversLineupsService} - The service responsible for handling teams drivers lineups.
+   * @param teamsService {TeamsService} - The service responsible for handling teams.
+   * @param driversService {DriversService} - The service responsible for handling drivers.
    *
    */
   constructor(
     private readonly teamsDriversLineupsService: TeamsDriversLineupsService,
     private readonly teamsService: TeamsService,
     private readonly driversService: DriversService,
-  ) {
-    /**
-     * Creates a new instance of the TeamsDriversLineupsController class.
-     *
-     * @param teamsStandingsService {TeamsDriversLineupsService} - The service responsible for handling teams drivers lineups.
-     * @param teamsService {TeamsService} - The service responsible for handling teams.
-     * @param driversService {DriversService} - The service responsible for handling drivers.
-     *
-     */
-  }
+  ) {}
 
+  /**
+   * Retrieves teams drivers lineups based on the provided query parameters.
+   *
+   * @param query - The query parameters for filtering and sorting the teams drivers lineups.
+   * @returns A promise that resolves to an array of `TeamDriversLineupEntity` objects representing the retrieved teams drivers lineups.
+   * @throws {InternalServerErrorException} - If an error occurs while retrieving the teams drivers lineups.
+   */
   @ApiOperation({
     summary:
       'Retrieves teams drivers lineups based on the provided query parameters.',
@@ -96,7 +103,9 @@ export class TeamsDriversLineupsController {
   @Get()
   async getTeamsDriversLineups(
     @Query()
-    {
+    query: GetTeamsDriversLineupQueryDto,
+  ): Promise<TeamDriversLineupEntity[]> {
+    const {
       includeTeam,
       includeDriver,
       skip,
@@ -106,25 +115,7 @@ export class TeamsDriversLineupsController {
       seasonAfter,
       sortBy,
       sortOrder,
-    }: GetTeamsDriversLineupQueryDto,
-  ): Promise<TeamDriversLineupEntity[]> {
-    /**
-     * Retrieves teams drivers lineups based on the provided query parameters.
-     *
-     * @param includeTeam {boolean} - A flag indicating whether to include team details in the response.
-     * @param includeDrivers {boolean} - A flag indicating whether to include driver details in the response.
-     * @param skip {number} - The number of records to skip.
-     * @param take {number} - The number of records to take.
-     * @param season {number} - The exact year of the season for which the teams drivers lineups are being queried.
-     * @param seasonBefore {number} - The year of the season to filter the teams drivers lineups being queried previous to that year.
-     * @param seasonAfter {number} - The year of the season to filter the teams drivers lineups being queried after that year.
-     * @param sortBy {string} - The column name to sort the results by.
-     * @param sortOrder {string} - The sort order ('asc' or 'desc').
-     *
-     * @returns A promise that resolves to an array of TeamDriversLineupEntity objects representing the retrieved teams drivers lineups.
-     *
-     * @throws {InternalServerErrorException} - If an error occurs while retrieving the teams drivers lineups.
-     */
+    } = query;
     try {
       const driverLineupsSeason =
         seasonBefore || seasonAfter
@@ -212,26 +203,11 @@ export class TeamsDriversLineupsController {
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Get(':season/:teamID/:driverID')
   async getTeamDriverInSpecificSeason(
-    @Param()
-    { season, teamID, driverID }: GetTeamDriverLineupInSpecificSeasonParams,
-    @Query()
-    { includeTeam, includeDriver }: GetTeamDriverInSpecificSeasonQueryDto,
+    @Param() params: GetTeamDriverLineupInSpecificSeasonParams,
+    @Query() query: GetTeamDriverInSpecificSeasonQueryDto,
   ): Promise<TeamDriversLineupEntity> {
-    /**
-     * Retrieves a specific team driver for a given season.
-     *
-     * @param {number} season - The season which the given driver was part of the given team.
-     * @param {number} teamID - The ID of the team.
-     * @param {number} driverID - The ID of the driver.
-     *
-     * @param {boolean} includeTeam -  A boolean flag that specifies whether to include the team details in the response.
-     * @param {boolean} includeDriver - A boolean flag that specifies whether to include the driver details in the response.
-     *
-     * @returns {Promise<TeamDriversLineupEntity>} - A promise that resolves to the team driver for the specified season, team, and driver.
-     *
-     * @throws {InternalServerErrorException} - If an error occurs while retrieving the team driver.
-     * @throws {NotFoundException} - If no driver is found with the specified ID for the team and season.
-     */
+    const { driverID, teamID, season } = params;
+    const { includeTeam, includeDriver } = query;
     let teamDriverLineupEntry;
 
     try {
@@ -263,10 +239,25 @@ export class TeamsDriversLineupsController {
     return new TeamDriversLineupEntity(teamDriverLineupEntry);
   }
 
+  /**
+   * Creates a team driver for a specific season.
+   *
+   * This endpoint allows for the creation of a new team-driver lineup entry for a specified season. It requires the IDs of the team and the driver, along with the season year. This operation is restricted to users with ADMIN roles and requires authentication.
+
+   * @param {number} teamID - The unique identifier of the team.
+   * @param {number} driverID - The unique identifier of the driver.
+   * @param {number} season - The season for the team driver lineup.
+   *
+   * @returns {Promise<TeamDriversLineupEntity>} - A promise that resolves to the created team driver lineup for the specified season.
+   *
+   * @throws {ForbiddenResponse} A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.
+   * @throws {NotFoundResponse} A JSON object containing the status code, error and the message of the Not Found (404) response in case no team matching the team ID or no driver matching the driver ID exists.
+   * @throws {InternalServerErrorResponse} A JSON object containing the status code, error and the message of the Internal Error (500) response that is returned when an internal error occurred.
+   */
   @ApiOperation({
     summary: 'Creates a team driver for a specific season.',
     description:
-      'This endpoint allows for the creation of a new team-driver lineup entry for a specified season. It requires the IDs of the team and the driver, along with the season year. This operation is restricted to users with ADMIN roles and requires authentication.',
+      'This endpoint allows for the creation of a new team-driver lineup entry for a specified season. It requires the IDs of the team and the driver, along with the season year. This operation is restricted to users with `ADMIN` roles and requires authentication.',
   })
   @ApiCreatedResponse({
     type: TeamDriversLineupEntity,
@@ -295,22 +286,6 @@ export class TeamsDriversLineupsController {
   async createTeamDriverInSpecificSeason(
     @Body() { teamID, driverID, season }: CreateTeamsDriversLineupBodyDto,
   ): Promise<TeamDriversLineupEntity> {
-    /**
-     * Creates a team driver for a specific season.
-     *
-     * This endpoint allows for the creation of a new team-driver lineup entry for a specified season. It requires the IDs of the team and the driver, along with the season year. This operation is restricted to users with ADMIN roles and requires authentication.
-
-     * @param {number} teamID - The unique identifier of the team.
-     * @param {number} driverID - The unique identifier of the driver.
-     * @param {number} season - The season for the team driver lineup.
-     *
-     * @returns {Promise<TeamDriversLineupEntity>} - A promise that resolves to the created team driver lineup for the specified season.
-     *
-     * @throws {ForbiddenResponse} A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.
-     * @throws {NotFoundResponse} A JSON object containing the status code, error and the message of the Not Found (404) response in case no team matching the team ID or no driver matching the driver ID exists.
-     * @throws {InternalServerErrorResponse} A JSON object containing the status code, error and the message of the Internal Error (500) response that is returned when an internal error occurred.
-     */
-
     let team, driver, createdTeamDriverLineup;
     try {
       team = await this.teamsService.findOne({
@@ -366,6 +341,25 @@ export class TeamsDriversLineupsController {
     }
   }
 
+  /**
+   * Updates an existing team driver lineup for a specified season.
+   *
+   * This endpoint allows for updating an existing team-driver lineup entry for a specified season.
+   * It requires the IDs of the team and the driver, along with the season year, and supports updating various details of the lineup.
+   * This operation is restricted to users with `ADMIN` roles and requires authentication.
+   *
+   * @param {number} season - The year of the season to update the team driver lineup for. This should be a four-digit year format.
+   * @param {number} teamID - The team unique identifier of the team driver lineup for the given season.
+   * @param {number} driverID - The driver unique identifier of the team driver lineup for the given season.
+   * @param {UpdateTeamsDriversLineupBodyDto} updateTeamsDriversLineupBodyDto - The updated details of the team driver lineup.
+   *
+   * @returns {Promise<TeamDriversLineupEntity>} The updated team driver lineup for the specified season.
+   *
+   * @throws {ForbiddenResponse} A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.
+   * @throws {NotFoundResponse} A JSON object containing the status code, error and the message of the Not Found (404) response in case no team driver matching the provided team ID, driver ID and season.
+   * @throws {InternalServerErrorResponse} A JSON object containing the status code, error and the message of the Internal Error (500) response that is returned when an internal error occurred.
+   */
+
   @ApiOperation({
     summary: 'Updates an existing team driver lineup for a specified season.',
     description:
@@ -408,7 +402,7 @@ export class TeamsDriversLineupsController {
     type: NotFoundResponse,
     description:
       'A JSON object containing the status code, error and the message of the Not Found (404) response ' +
-      'in case no team driver matching the provided team ID, driver ID and season.',
+      'in case no team driver matching the provided team ID, driver ID and season was found.',
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
@@ -422,25 +416,6 @@ export class TeamsDriversLineupsController {
     { season, teamID, driverID }: GetTeamDriverLineupInSpecificSeasonParams,
     @Body() updateTeamsDriversLineupBodyDto: UpdateTeamsDriversLineupBodyDto,
   ): Promise<TeamDriversLineupEntity> {
-    /**
-     * Updates an existing team driver lineup for a specified season.
-     *
-     * This endpoint allows for updating an existing team-driver lineup entry for a specified season.
-     * It requires the IDs of the team and the driver, along with the season year, and supports updating various details of the lineup.
-     * This operation is restricted to users with `ADMIN` roles and requires authentication.
-     *
-     * @param {number} season - The year of the season to update the team driver lineup for. This should be a four-digit year format.
-     * @param {number} teamID - The team unique identifier of the team driver lineup for the given season.
-     * @param {number} driverID - The driver unique identifier of the team driver lineup for the given season.
-     * @param {UpdateTeamsDriversLineupBodyDto} updateTeamsDriversLineupBodyDto - The updated details of the team driver lineup.
-     *
-     * @returns {Promise<TeamDriversLineupEntity>} The updated team driver lineup for the specified season.
-     *
-     * @throws {ForbiddenResponse} A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.
-     * @throws {NotFoundResponse} A JSON object containing the status code, error and the message of the Not Found (404) response in case no team driver matching the provided team ID, driver ID and season.
-     * @throws {InternalServerErrorResponse} A JSON object containing the status code, error and the message of the Internal Error (500) response that is returned when an internal error occurred.
-     */
-
     let teamDriverLineupEntry;
     try {
       teamDriverLineupEntry = await this.teamsDriversLineupsService.update({
@@ -467,6 +442,21 @@ export class TeamsDriversLineupsController {
     return new TeamDriversLineupEntity(teamDriverLineupEntry);
   }
 
+  /**
+   * Deletes an existing team driver lineup for a specified season.
+   *
+   * This endpoint allows for deleting an existing team-driver lineup entry for a specified season. It requires the IDs of the team and the driver, along with the season year. This operation is restricted to users with `ADMIN` roles and requires authentication.
+   *
+   * @param {number} season - The year of the season to retrieve the team driver lineup for. This should be a four-digit year format.
+   * @param {number} teamID - The team unique identifier of the team driver lineup for the given season.
+   * @param {number} driverID - The driver unique identifier of the team driver lineup for the given season.
+   *
+   * @returns {Promise<TeamDriversLineupEntity>} The deleted team driver lineup for the specified season.
+   *
+   * @throws {ForbiddenResponse} A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.
+   * @throws {NotFoundResponse} A JSON object containing the status code, error and the message of the Not Found (404) response in case no team driver matching the provided team ID, driver ID and season.
+   * @throws {InternalServerErrorResponse} A JSON object containing the status code, error and the message of the Internal Error (500) response that is returned when an internal error occurred.
+   */
   @ApiOperation({
     summary: 'Deletes an existing team driver lineup for a specified season.',
     description:

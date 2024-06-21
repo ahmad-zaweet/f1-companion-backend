@@ -7,8 +7,15 @@ import {
   MinLength,
 } from 'class-validator';
 import { Role } from '@prisma/client';
+import { ApiProperty } from '@nestjs/swagger';
 
 export class UpdateUserDto {
+  @ApiProperty({
+    example: 'JohnDoe',
+    type: String,
+    minLength: 3,
+    maxLength: 80,
+  })
   @IsOptional()
   @IsString()
   @IsNotEmpty()
@@ -16,6 +23,12 @@ export class UpdateUserDto {
   @MaxLength(80)
   username?: string;
 
+  @ApiProperty({
+    example: 'John Doe',
+    type: String,
+    minLength: 3,
+    maxLength: 80,
+  })
   @IsOptional()
   @IsString()
   @IsNotEmpty()

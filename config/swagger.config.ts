@@ -11,7 +11,8 @@ export default registerAs('swagger', () => ({
   version: '1.0.0',
   authTag: {
     name: 'Auth',
-    description: 'Manage all authentication and authorization operations within the API. It includes endpoints for user registration, user login, and security measures to ensure that API access is restricted to authorized users only. It is crucial for managing access control and securing user data.'
+    description:
+      'Manage all authentication and authorization operations within the API. It includes endpoints for user registration, user login, and security measures to ensure that API access is restricted to authorized users only. It is crucial for managing access control and securing user data.',
   },
   circuitsTag: {
     name: 'Circuits',
@@ -27,5 +28,10 @@ export default registerAs('swagger', () => ({
     name: 'Teams Drivers Lineups',
     description:
       'Manage teams drivers lineups, including creating, updating, retrieving, and deleting team standings records. It provides endpoints for various operations related to teams drivers lineups, ensuring that users can interact with teams drivers lineups data effectively.',
+  },
+  usersTag: {
+    name: 'Users',
+    description:
+      'Manage users, including creating, updating, retrieving and deleting users. It provides endpoints for various operation related operations related to users, ensuring that user data are properly managed.',
   },
 }));

@@ -61,11 +61,16 @@ async function bootstrap() {
       cookie: {
         httpOnly: true,
       },
-      store: new PrismaSessionStore(new PrismaClient(), {
-        checkPeriod: 2 * 60 * 1000, //ms
-        dbRecordIdIsSessionId: true,
-        dbRecordIdFunction: undefined,
-      }),
+      store: new PrismaSessionStore(
+        new PrismaClient({
+          errorFormat: 'minimal',
+        }),
+        {
+          checkPeriod: 2 * 60 * 1000, //ms
+          dbRecordIdIsSessionId: true,
+          dbRecordIdFunction: undefined,
+        },
+      ),
     }),
   );
 
@@ -88,6 +93,10 @@ async function bootstrap() {
     .addTag(
       configService.get('swagger.teamsDriversLineupsTag.name') as string,
       configService.get('swagger.teamsDriversLineupsTag.description'),
+    )
+    .addTag(
+      configService.get('swagger.usersTag.name') as string,
+      configService.get('swagger.usersTag.description'),
     )
     .addCookieAuth('connect.sid')
     .build();

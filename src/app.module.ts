@@ -59,7 +59,14 @@ import swaggerConfig from '../config/swagger.config';
     ConfigModule.forRoot({
       load: [swaggerConfig],
     }),
-    PrismaModule.forRoot(),
+    PrismaModule.forRoot({
+      prismaServiceOptions: {
+        explicitConnect: true,
+        prismaOptions: {
+          errorFormat: 'minimal',
+        },
+      },
+    }),
     UsersModule,
     AuthModule,
     CompetitionsModule,

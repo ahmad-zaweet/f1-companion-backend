@@ -3,13 +3,16 @@ import { Transform } from 'class-transformer';
 import Decimal from 'decimal.js';
 import { DriverWithNationalityAndCountry } from '../types/driver-with-nationality-and-country';
 
-export class DriverEntity implements Omit
-  <Partial<DriverWithNationalityAndCountry>
-    , 'nationalityID' | 'countryID' | 'nationality' | 'country' | 'birthdate'> {
+export class DriverEntity
+  implements
+    Omit<
+      Partial<DriverWithNationalityAndCountry>,
+      'nationalityID' | 'countryID' | 'nationality' | 'country' | 'birthdate'
+    >
+{
   constructor(partialDriver: Partial<DriverWithNationalityAndCountry>) {
     const { nationalityID, countryID, ...rest } = partialDriver;
-    Object.assign(this,
-      rest);
+    Object.assign(this, rest);
   }
 
   @ApiProperty()
@@ -33,7 +36,9 @@ export class DriverEntity implements Omit
   country: string;
 
   @ApiProperty()
-  @Transform(({ value }: { value: Date }) => `${value.toISOString().split('T')[0]}`)
+  @Transform(
+    ({ value }: { value: Date }) => `${value.toISOString().split('T')[0]}`,
+  )
   birthdate: string;
 
   @ApiProperty()

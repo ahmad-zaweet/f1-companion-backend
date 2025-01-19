@@ -8,7 +8,7 @@ import { CURRENT_YEAR } from '../../_consts/constants';
 const columnsNames: string[] = Prisma.dmmf.datamodel.models
   .find((model) => model.name === 'TeamDriversLineup')!
   .fields.map((field) => field.name)
-  .filter((columnName) => columnName !== ('team' || 'driver'));
+  .filter((columnName) => columnName != 'team' || 'driver');
 
 export class GetTeamsDriversLineupQueryDto extends BaseGetEntitiesDto {
   @ApiPropertyOptional({

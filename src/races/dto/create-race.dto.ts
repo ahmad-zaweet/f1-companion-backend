@@ -5,17 +5,19 @@ import {
   IsEnum,
   IsInt,
   IsJSON,
-  IsNotEmpty, IsNumber,
+  IsNotEmpty,
+  IsNumber,
   IsOptional,
   IsPositive,
   Matches,
-  Max, MaxLength,
+  Max,
+  MaxLength,
   Min,
   ValidateIf,
-  ValidateNested
+  ValidateNested,
 } from 'class-validator';
 import { Type as typeTransformer } from 'class-transformer';
-import { Status ,Type } from '@prisma/client';
+import { Status, Type } from '@prisma/client';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -36,7 +38,7 @@ class FastestLapDto {
   @IsOptional()
   @Matches(new RegExp(/([0-9]):([0-5][0-9]).([0-9][0-9][0-9])/g))
   time: string | null = null;
-  
+
   @IsOptional()
   @IsInt()
   @IsPositive()
@@ -99,5 +101,5 @@ export class CreateRaceDto {
   weather?: string | null = null;
 
   @IsEnum(Status)
-  status: Status = 'SCHEDULED'
+  status: Status = 'SCHEDULED';
 }

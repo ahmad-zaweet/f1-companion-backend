@@ -11,7 +11,9 @@ describe('TeamsDriversLineupsController', () => {
       providers: [TeamsDriversLineupsService],
     }).compile();
 
-    controller = module.get<TeamsDriversLineupsController>(TeamsDriversLineupsController);
+    controller = module.get<TeamsDriversLineupsController>(
+      TeamsDriversLineupsController,
+    );
   });
 
   it('should be defined', () => {

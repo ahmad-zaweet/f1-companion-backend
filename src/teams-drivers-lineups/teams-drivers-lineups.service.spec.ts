@@ -9,7 +9,9 @@ describe('TeamsDriversLineupsService', () => {
       providers: [TeamsDriversLineupsService],
     }).compile();
 
-    service = module.get<TeamsDriversLineupsService>(TeamsDriversLineupsService);
+    service = module.get<TeamsDriversLineupsService>(
+      TeamsDriversLineupsService,
+    );
   });
 
   it('should be defined', () => {

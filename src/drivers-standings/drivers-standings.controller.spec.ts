@@ -11,7 +11,9 @@ describe('DriversStandingsController', () => {
       providers: [DriversStandingsService],
     }).compile();
 
-    controller = module.get<DriversStandingsController>(DriversStandingsController);
+    controller = module.get<DriversStandingsController>(
+      DriversStandingsController,
+    );
   });
 
   it('should be defined', () => {

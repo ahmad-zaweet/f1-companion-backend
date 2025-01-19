@@ -1,4 +1,15 @@
-import { Body, Controller, Delete, Get, NotFoundException, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  NotFoundException,
+  Param,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { Prisma, Role } from '@prisma/client';
 import { PrismaService } from 'nestjs-prisma';
 
@@ -13,25 +24,29 @@ import { DriverWithNationalityAndCountry } from './types/driver-with-nationality
 import { GetDriversDto } from './dto/get-drivers.dto';
 import { UpdateDriverDto } from './dto/update-driver.dto';
 
-
 @Controller('drivers')
 export class DriversController {
-  constructor(private readonly driversService: DriversService,
-              private readonly prismaService: PrismaService) {
-  }
+  constructor(
+    private readonly driversService: DriversService,
+    private readonly prismaService: PrismaService,
+  ) {}
 
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Post()
-  async createDriver(@Body() createDriverDto: CreateDriverDto): Promise<DriverEntity> {
-    const { nationalityID, countryID, highestRaceFinish, ...rest } = createDriverDto;
+  async createDriver(
+    @Body() createDriverDto: CreateDriverDto,
+  ): Promise<DriverEntity> {
+    const { nationalityID, countryID, highestRaceFinish, ...rest } =
+      createDriverDto;
 
     const country = await this.prismaService.country.findUnique({
       where: { id: countryID },
     });
     if (!country) {
       throw new NotFoundException(
-        `No country was found with the specified country ID '${countryID}'.`);
+        `No country was found with the specified country ID '${countryID}'.`,
+      );
     }
 
     const nationality = await this.prismaService.nationality.findUnique({
@@ -44,7 +59,7 @@ export class DriversController {
     }
 
     const createdDriver = await this.driversService.create({
-      highestRaceFinish: <Prisma.JsonObject><unknown>highestRaceFinish,
+      highestRaceFinish: <Prisma.JsonObject>(<unknown>highestRaceFinish),
       nationality: {
         connect: {
           id: nationalityID,
@@ -88,33 +103,40 @@ export class DriversController {
     } = query;
 
     const grandsPrixEntries =
-      grandsPrixEnteredLessThan || grandsPrixEnteredMoreThan ? {
-        ...(grandsPrixEnteredLessThan && { lt: grandsPrixEnteredLessThan }),
-        ...(grandsPrixEnteredMoreThan && { gt: grandsPrixEnteredMoreThan }),
-      } : grandsPrixEntered;
+      grandsPrixEnteredLessThan || grandsPrixEnteredMoreThan
+        ? {
+            ...(grandsPrixEnteredLessThan && { lt: grandsPrixEnteredLessThan }),
+            ...(grandsPrixEnteredMoreThan && { gt: grandsPrixEnteredMoreThan }),
+          }
+        : grandsPrixEntered;
 
     const championships =
       worldChampionshipsLessThan || worldChampionshipsMoreThan
         ? {
-          ...(worldChampionshipsLessThan && {
-            lt: worldChampionshipsLessThan,
-          }),
-          ...(worldChampionshipsMoreThan && {
-            gt: worldChampionshipsMoreThan,
-          }),
-        }
+            ...(worldChampionshipsLessThan && {
+              lt: worldChampionshipsLessThan,
+            }),
+            ...(worldChampionshipsMoreThan && {
+              gt: worldChampionshipsMoreThan,
+            }),
+          }
         : worldChampionships;
 
     const numberOfPodiums =
-      podiumsLessThan || podiumsMoreThan ? {
-        ...(podiumsLessThan && { lt: podiumsLessThan }),
-        ...(podiumsMoreThan && { gt: podiumsMoreThan }),
-      } : podiums;
+      podiumsLessThan || podiumsMoreThan
+        ? {
+            ...(podiumsLessThan && { lt: podiumsLessThan }),
+            ...(podiumsMoreThan && { gt: podiumsMoreThan }),
+          }
+        : podiums;
 
-    const points = careerPointsLessThan || careerPointsMoreThan ? {
-      ...(careerPointsLessThan && { lt: careerPointsLessThan }),
-      ...(careerPointsMoreThan && { gt: careerPointsMoreThan }),
-    } : careerPoints;
+    const points =
+      careerPointsLessThan || careerPointsMoreThan
+        ? {
+            ...(careerPointsLessThan && { lt: careerPointsLessThan }),
+            ...(careerPointsMoreThan && { gt: careerPointsMoreThan }),
+          }
+        : careerPoints;
 
     const filters = {
       ...(name && { name: { contains: name } }),
@@ -124,11 +146,13 @@ export class DriversController {
       ...(points && { careerPoints: points }),
     };
 
-    const order = sortBy ? {
-      ...(sortBy && {
-        [sortBy]: sortOrder,
-      }),
-    } : undefined;
+    const order = sortBy
+      ? {
+          ...(sortBy && {
+            [sortBy]: sortOrder,
+          }),
+        }
+      : undefined;
 
     const drivers = await this.driversService.findMany({
       skip: skip,
@@ -160,7 +184,9 @@ export class DriversController {
     });
 
     if (!driver)
-      throw new NotFoundException(`No driver was with the specified ID ${driverID}.`);
+      throw new NotFoundException(
+        `No driver was with the specified ID ${driverID}.`,
+      );
 
     return new DriverEntity(driver);
   }
@@ -168,24 +194,26 @@ export class DriversController {
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Patch(':driverID')
-  async updateDriver(@Param() params: GetDriverParams,
-                     @Body() updateDriverDto: UpdateDriverDto): Promise<DriverEntity> {
-
+  async updateDriver(
+    @Param() params: GetDriverParams,
+    @Body() updateDriverDto: UpdateDriverDto,
+  ): Promise<DriverEntity> {
     const { driverID } = params;
     const { highestRaceFinish, ...rest } = updateDriverDto;
 
     const driver = await this.driversService.update({
       data: {
-        highestRaceFinish: <Prisma.JsonObject><unknown>highestRaceFinish,
+        highestRaceFinish: <Prisma.JsonObject>(<unknown>highestRaceFinish),
         ...rest,
       },
       where: {
         id: driverID,
       },
-
     });
     if (!driver)
-      throw new NotFoundException(`No driver was with the specified ID ${driverID}.`);
+      throw new NotFoundException(
+        `No driver was with the specified ID ${driverID}.`,
+      );
 
     return new DriverEntity(driver);
   }
@@ -199,7 +227,9 @@ export class DriversController {
     const driver = await this.driversService.remove({ id: driverID });
 
     if (!driver)
-      throw new NotFoundException(`No driver was with the specified ID ${driverID}.`);
+      throw new NotFoundException(
+        `No driver was with the specified ID ${driverID}.`,
+      );
 
     return new DriverEntity(driver);
   }

@@ -2,9 +2,7 @@ import { GetTeamsDriversLineupQueryDto } from './get-teams-drivers-lineup.query.
 import { IsBoolean, IsOptional } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 
-export class GetTeamDriverInSpecificSeasonQueryDto
-  implements Partial<GetTeamsDriversLineupQueryDto>
-{
+export class GetTeamDriverInSpecificSeasonQueryDto implements Partial<GetTeamsDriversLineupQueryDto> {
   constructor(partial: Partial<GetTeamsDriversLineupQueryDto>) {
     const { includeDriver, includeTeam } = partial;
     Object.assign(this, { includeDriver, includeTeam });

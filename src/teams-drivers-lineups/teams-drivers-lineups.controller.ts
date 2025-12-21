@@ -143,7 +143,7 @@ export class TeamsDriversLineupsController {
       return teamsDriversLineups.map(
         (lineup) => new TeamDriversLineupEntity(lineup),
       );
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException(
         'An error occurred in retrieving Teams Drivers Lineups.',
       );
@@ -224,7 +224,7 @@ export class TeamsDriversLineupsController {
           driver: includeDriver,
         },
       });
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException(
         'An error occurred in retrieving Teams Driver Lineup.',
       );
@@ -291,7 +291,7 @@ export class TeamsDriversLineupsController {
       team = await this.teamsService.findOne({
         id: teamID,
       });
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException(
         `An error occurred in fetching the team that ` +
           `matches the specified team ID ${teamID}.`,
@@ -303,7 +303,7 @@ export class TeamsDriversLineupsController {
           id: driverID,
         },
       });
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException(
         `An error occurred in fetching the driver that ` +
           `matches the specified driver ID ${driverID}.`,
@@ -334,7 +334,7 @@ export class TeamsDriversLineupsController {
         season: season,
       });
       return new TeamDriversLineupEntity(createdTeamDriverLineup);
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException(
         `An error occurred during creating the team driver lineup.`,
       );
@@ -428,7 +428,7 @@ export class TeamsDriversLineupsController {
           },
         },
       });
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException(
         `An error occurred during the update process for team driver lineup. ` +
           `Failed to update the team ${teamID} for driver ${driverID} for the season ${season}.`,
@@ -537,7 +537,7 @@ export class TeamsDriversLineupsController {
           driverID: driverID,
         },
       });
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException(
         `An error occurred during the delete process for team driver lineup. ` +
           `Failed to delete the team ${teamID} for driver ${driverID} for the season ${season}.`,

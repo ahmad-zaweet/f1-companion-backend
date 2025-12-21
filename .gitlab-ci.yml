@@ -1,0 +1,19 @@
+stages:
+  - codequality
+
+codequality:
+  stage: codequality
+  image: node:22-alpine
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: on_success
+  before_script:
+    - npm ci
+  script:
+    - npx eslint --format gitlab
+  artifacts:
+    reports:
+      codequality: gl-codequality.json
+    expire_in: 1 week
+  allow_failure: true

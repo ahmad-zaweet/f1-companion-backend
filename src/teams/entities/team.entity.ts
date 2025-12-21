@@ -1,6 +1,11 @@
-import { Team } from '@prisma/client';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Team } from '@prisma/client';
 import { Transform } from 'class-transformer';
+
+interface HighestRaceFinish {
+  position: number;
+  number: number;
+}
 
 export class TeamEntity implements Partial<Team> {
   constructor(partialTeam: Partial<Team>) {
@@ -47,6 +52,9 @@ export class TeamEntity implements Partial<Team> {
   tyres?: string;
 
   @ApiPropertyOptional()
-  @Transform(({ value }) => `${value.position}(x${value.number})`)
+  @Transform(
+    ({ value }: { value: HighestRaceFinish }) =>
+      `${value.position}(x${value.number})`,
+  )
   highestRaceFinish?: string;
 }

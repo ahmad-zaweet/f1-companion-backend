@@ -6,7 +6,7 @@ import {
   Logger,
   LoggerService,
   Post,
-  Request,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import {
@@ -17,15 +17,20 @@ import {
   ApiTags,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
+import { Request } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 
-import { Role } from '@prisma/client';
-import { LocalAuthGuard } from './auth-guards/local-auth.guard';
-import { AuthenticatedGuard } from './auth-guards/authenticated.guard';
+import { Role, User } from '@prisma/client';
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,
 } from '../_types/Responses';
+import { AuthenticatedGuard } from './auth-guards/authenticated.guard';
+import { LocalAuthGuard } from './auth-guards/local-auth.guard';
+
+interface RequestWithUser extends Request {
+  user: Omit<User, 'password'>;
+}
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -93,7 +98,7 @@ export class AuthController {
    * @param req - The request object.
    * @returns An object containing the logged-in user and a success message.
    */
-  login(@Request() req: any) {
+  login(@Req() req: RequestWithUser) {
     try {
       this.loggerService.log(
         `User "${req.user.username}" logged in.`,
@@ -147,12 +152,19 @@ export class AuthController {
    * @param req - The request object.
    * @returns An object with a message indicating that the user session has ended.
    */
-  logout(@Request() req: any): any {
+  logout(@Req() req: RequestWithUser) {
     this.loggerService.log(
       `User "${req.user.username}" logged out.`,
       AuthController.name,
     );
-    req.session.destroy();
+    req.session.destroy((err) => {
+      if (err) {
+        this.loggerService.error(
+          `An error occurred during logout for user ${req.user.username}.`,
+          AuthController.name,
+        );
+      }
+    });
     return { msg: 'The user session has ended' };
   }
 
@@ -190,7 +202,7 @@ export class AuthController {
    * @param req - The request object.
    * @returns The user profile.
    */
-  getProfile(@Request() req: any) {
+  getProfile(@Req() req: RequestWithUser) {
     this.loggerService.log(
       `Fetching profile details of the authenticated "${req.user.username}" user.`,
       AuthController.name,

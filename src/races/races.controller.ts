@@ -153,7 +153,7 @@ export class RacesController {
         circuit: includeCircuit,
         fastestLap: {
           include: {
-            driver: true,
+            driver: includeFastestLap,
           },
         },
       },

@@ -1,18 +1,21 @@
 import { Injectable } from '@nestjs/common';
 import { PassportSerializer } from '@nestjs/passport';
+import { User } from '@prisma/client';
+
+type UserWithoutPassword = Omit<User, 'password'>;
 
 @Injectable()
 export class SessionSerializer extends PassportSerializer {
   serializeUser(
-    user: any,
-    done: (err: Error | undefined, user: any) => void,
+    user: UserWithoutPassword,
+    done: (err: Error | undefined, user: UserWithoutPassword) => void,
   ): any {
     done(undefined, user);
   }
 
   deserializeUser(
-    payload: any,
-    done: (err: Error | undefined, payload: string) => void,
+    payload: UserWithoutPassword,
+    done: (err: Error | undefined, payload: UserWithoutPassword) => void,
   ): any {
     done(undefined, payload);
   }

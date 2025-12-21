@@ -315,10 +315,6 @@ describe('CircuitsService', () => {
   });
 
   describe('findMany', () => {
-    it('should be defined', () => {
-      expect(service.findMany).toBeDefined();
-    });
-
     it('should fetch from the database and return all circuits without including competition details.', async () => {
       const circuits = await service.findMany({});
       expect(circuits).toEqual(circuitsArrayWithoutCompetition);
@@ -360,10 +356,6 @@ describe('CircuitsService', () => {
   });
 
   describe('findOne', () => {
-    it('should be defined', () => {
-      expect(service.findOne).toBeDefined();
-    });
-
     it('should return a single circuit if the given ID matches a circuit', async () => {
       const circuit = await service.findOne({
         where: { id: testCircuitWithoutCompetition.id },
@@ -379,9 +371,5 @@ describe('CircuitsService', () => {
     });
   });
 
-  describe('create', () => {
-    it('should be defined', () => {
-      expect(service.create).toBeDefined();
-    });
-  });
+  describe('create', () => {});
 });

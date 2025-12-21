@@ -1,10 +1,10 @@
+import { Status, Type } from '@prisma/client';
+import { Type as typeTransformer } from 'class-transformer';
 import {
   IsAlpha,
-  IsDateString,
   IsDefined,
   IsEnum,
   IsInt,
-  IsJSON,
   IsNotEmpty,
   IsNumber,
   IsOptional,
@@ -16,8 +16,6 @@ import {
   ValidateIf,
   ValidateNested,
 } from 'class-validator';
-import { Type as typeTransformer } from 'class-transformer';
-import { Status, Type } from '@prisma/client';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -27,7 +25,7 @@ class LapsDto {
   @IsPositive()
   total: number | null = null;
 
-  @ValidateIf((object, value) => value <= object.total)
+  @ValidateIf((object: LapsDto, value) => value <= object.total)
   @IsOptional()
   @IsInt()
   @IsPositive()

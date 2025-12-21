@@ -2,6 +2,14 @@
 
 # F1 Companion Backend API
 
+![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white)
+![Swagger](https://img.shields.io/badge/-Swagger-%23Clojure?style=for-the-badge&logo=swagger&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white)
+![Jest](https://img.shields.io/badge/-jest-%23C21325?style=for-the-badge&logo=jest&logoColor=white)
+
 ## Table of Contents
 
 - [Overview](#-overview)
@@ -154,6 +162,20 @@ Follow these steps to get the application running on your local machine.
 
    The application will start on `http://localhost:3000`.
 
+## ⚙️ Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run start` | Start in standard mode |
+| `npm run start:dev` | Start in development mode with hot-reload |
+| `npm run start:prod` | Start in production mode |
+| `npm run build` | Build the application |
+| `npm run test` | Run unit tests |
+| `npm run test:e2e` | Run end-to-end tests |
+| `npm run prisma:seed` | Seed database with F1 data |
+| `npx prisma studio` | Open Prisma Studio GUI |
+
+
 ## 🧪 Testing
 
 This project uses Jest for both unit and end-to-end (e2e) tests.
@@ -178,13 +200,12 @@ Once the application is running, you can access the interactive Swagger UI docum
 This documentation provides detailed information about all available endpoints,
 including request parameters, response schemas, and authentication requirements.
 
-## References
+## Acknowledgments
 
-- [NestJS](https://nestjs.com/)
-- [Prisma](https://www.prisma.io/)
-- [Passport.js](http://www.passportjs.org/)
-- [Swagger](https://swagger.io/)
-- [TypeScript](https://www.typescriptlang.org/)
+- [NestJS](https://nestjs.com/) - Progressive Node.js framework
+- [Prisma](https://www.prisma.io/) - Next-generation ORM
+- [Passport.js](http://www.passportjs.org/) - Authentication middleware
+- Formula 1® - All F1 trademarks and copyrights belong to Formula One Licensing BV
 
 ## License
 

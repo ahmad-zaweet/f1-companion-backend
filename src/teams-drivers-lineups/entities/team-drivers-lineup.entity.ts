@@ -1,9 +1,10 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { TeamDriversLineup } from '@prisma/client';
+import { Team, TeamDriversLineup } from '@prisma/client';
 
-import { DriverEntity } from '../../drivers/entities/driver.entity';
-import { TeamEntity } from '../../teams/entities/team.entity';
 import { Transform } from 'class-transformer';
+import { DriverEntity } from '../../drivers/entities/driver.entity';
+import { DriverWithNationalityAndCountry } from '../../drivers/types/driver-with-nationality-and-country';
+import { TeamEntity } from '../../teams/entities/team.entity';
 
 export class TeamDriversLineupEntity implements Partial<TeamDriversLineup> {
   constructor(partialTeamDriversLineup: Partial<TeamDriversLineup>) {
@@ -39,13 +40,16 @@ export class TeamDriversLineupEntity implements Partial<TeamDriversLineup> {
   @ApiPropertyOptional({
     description: 'The details of a team that has a certain drivers lineup.',
   })
-  @Transform(({ value }) => new TeamEntity(value))
+  @Transform(({ value }: { value: Partial<Team> }) => new TeamEntity(value))
   team: TeamEntity;
 
   @ApiPropertyOptional({
     description:
       "The details of a driver that belongs to a team's drivers lineup.",
   })
-  @Transform(({ value }) => new DriverEntity(value))
+  @Transform(
+    ({ value }: { value: Partial<DriverWithNationalityAndCountry> }) =>
+      new DriverEntity(value),
+  )
   driver: DriverEntity;
 }

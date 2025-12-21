@@ -25,7 +25,9 @@ class LapsDto {
   @IsPositive()
   total: number | null = null;
 
-  @ValidateIf((object: LapsDto, value) => value <= object.total)
+  @ValidateIf(
+    (object: LapsDto, value) => object.total !== null && value <= object.total,
+  )
   @IsOptional()
   @IsInt()
   @IsPositive()

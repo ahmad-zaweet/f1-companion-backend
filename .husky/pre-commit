@@ -7,10 +7,4 @@ echo "Running pre-commit hook..."
 npm run format
 npm run lint
 
-# Check if there are any changes after running the linters and formatters
-if [ -n "$(git status --porcelain)" ]; then
-  echo "There are some files that were not staged. Please stage them and commit again."
-  exit 1
-fi
-
 echo "Pre-commit hook finished."

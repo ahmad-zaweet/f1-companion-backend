@@ -18,6 +18,7 @@
 - [Features & Methodology](#️features-methodology)
 - [Prerequisites](#-prerequisites)
 - [How to Run](#-how-to-run)
+- [Scripts](#scripts)
 - [Testing](#-testing)
 - [API Documentation](#-api-documentation)
 - [References](#references)
@@ -164,17 +165,16 @@ Follow these steps to get the application running on your local machine.
 
 ## ⚙️ Scripts
 
-| Command | Description |
-|---------|-------------|
-| `npm run start` | Start in standard mode |
-| `npm run start:dev` | Start in development mode with hot-reload |
-| `npm run start:prod` | Start in production mode |
-| `npm run build` | Build the application |
-| `npm run test` | Run unit tests |
-| `npm run test:e2e` | Run end-to-end tests |
-| `npm run prisma:seed` | Seed database with F1 data |
-| `npx prisma studio` | Open Prisma Studio GUI |
-
+| Command               | Description                               |
+| --------------------- | ----------------------------------------- |
+| `npm run start`       | Start in standard mode                    |
+| `npm run start:dev`   | Start in development mode with hot-reload |
+| `npm run start:prod`  | Start in production mode                  |
+| `npm run build`       | Build the application                     |
+| `npm run test`        | Run unit tests                            |
+| `npm run test:e2e`    | Run end-to-end tests                      |
+| `npm run prisma:seed` | Seed database with F1 data                |
+| `npx prisma studio`   | Open Prisma Studio GUI                    |
 
 ## 🧪 Testing
 

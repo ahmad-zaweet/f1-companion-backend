@@ -175,7 +175,7 @@ export class CircuitsController {
         orderBy: order,
       });
       return circuits.map((circuit) => new CircuitEntity(circuit));
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException(
         `An error occurred in retrieving Circuits.`,
       );
@@ -248,7 +248,7 @@ export class CircuitsController {
           competition: includeCompetition,
         },
       });
-    } catch (e) {
+    } catch {
       throw new InternalServerErrorException(
         `An error occurred in retrieving a circuit that matches the specified ID ${circuitID}.`,
       );
@@ -318,7 +318,7 @@ export class CircuitsController {
           id: competitionID,
         },
       });
-    } catch (e) {
+    } catch {
       throw new InternalServerErrorException(
         `An error occurred in retrieving a competition with the specified ID ${competitionID}.`,
       );
@@ -341,7 +341,7 @@ export class CircuitsController {
           ...rest,
         }),
       );
-    } catch (e) {
+    } catch {
       throw new InternalServerErrorException(
         `An error occurred during creating the circuit.`,
       );
@@ -420,7 +420,7 @@ export class CircuitsController {
         },
         where: { id: circuitID },
       });
-    } catch (e) {
+    } catch {
       throw new InternalServerErrorException(
         `An error occurred during the update process for the circuit. ` +
           `Failed to update the circuit with the ID ${circuitID}.`,
@@ -493,7 +493,7 @@ export class CircuitsController {
           id: circuitID,
         },
       });
-    } catch (e) {
+    } catch {
       throw new InternalServerErrorException(
         `An error occurred during the deletion process for the circuit. ` +
           `Failed to delete the circuit with the ID ${circuitID}.`,

@@ -96,7 +96,7 @@ export class UsersController {
     try {
       const users = await this.usersService.findMany(query);
       return users.map((user) => new UserEntity(user));
-    } catch (_) {
+    } catch {
       this.loggerService.error(
         'An error occurred when attempting to retrieve multiple users.',
         UsersController.name,

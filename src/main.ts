@@ -116,4 +116,8 @@ async function bootstrap() {
   await app.listen(3000);
 }
 
-bootstrap();
+bootstrap().catch((e) => {
+  console.error(
+    `Failed to bootstrap appliction due to the following error: ${e}`,
+  );
+});

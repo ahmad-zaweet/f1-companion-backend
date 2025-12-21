@@ -25,22 +25,22 @@ import {
 } from '@nestjs/swagger';
 import { Role } from '@prisma/client';
 
+import { CURRENT_YEAR } from '../_consts/constants';
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,
   NotFoundResponse,
 } from '../_types/Responses';
-import { TeamsStandingsService } from './teams-standings.service';
+import { AuthenticatedGuard } from '../auth/auth-guards/authenticated.guard';
+import { Roles } from '../auth/roles.decorator';
+import { RolesGuard } from '../auth/roles.guard';
+import { TeamsService } from '../teams/teams.service';
 import { CreateTeamStandingBodyDto } from './dto/create-team-standing.body.dto';
 import { GetTeamsStandingsQueryDto } from './dto/get-teams-standings.query.dto';
-import { UpdateTeamStandingBodyDto } from './dto/update-team-standing.body.dto';
 import { GetTeamStandingInSpecifiedSeasonParams } from './dto/params/get-team-standing-in-specified-season.params';
+import { UpdateTeamStandingBodyDto } from './dto/update-team-standing.body.dto';
 import { TeamStandingEntity } from './entities/team-standing.entity';
-import { AuthenticatedGuard } from '../auth/auth-guards/authenticated.guard';
-import { RolesGuard } from '../auth/roles.guard';
-import { Roles } from '../auth/roles.decorator';
-import { TeamsService } from '../teams/teams.service';
-import { CURRENT_YEAR } from '../_consts/constants';
+import { TeamsStandingsService } from './teams-standings.service';
 
 @ApiCookieAuth()
 @ApiTags('Teams Standings')
@@ -164,7 +164,7 @@ export class TeamsStandingsController {
         orderBy: sortBy ? { [sortBy]: sortOrder } : undefined,
       });
       return teamsStandings.map((standing) => new TeamStandingEntity(standing));
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException(
         'An error occurred in retrieving Teams Standings.',
       );
@@ -240,14 +240,14 @@ export class TeamsStandingsController {
           team: includeTeam,
         },
       });
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException(
         'An error occurred in retrieving team standings result.',
       );
     }
 
     if (!teamStandingInSpecifiedSeason) {
-      throw new NotFoundException(`No team standings result was found 
+      throw new NotFoundException(`No team standings result was found
       matching the team ID ${teamID} in the season ${season}.`);
     }
 
@@ -297,7 +297,7 @@ export class TeamsStandingsController {
       team = await this.teamsService.findOne({
         id: teamID,
       });
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException(
         `An error occurred during fetching the team that ` +
           `matches the specified team ID ${teamID}.`,
@@ -320,7 +320,7 @@ export class TeamsStandingsController {
       });
 
       return new TeamStandingEntity(createdTeamStandings);
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException(
         `An error occurred during creating team standings result.`,
       );
@@ -406,7 +406,7 @@ export class TeamsStandingsController {
           },
         },
       });
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException(
         `An error occurred during the update process for team standings. ` +
           `Failed to update standings for team ID ${teamID} in season ${season}. `,
@@ -480,13 +480,13 @@ export class TeamsStandingsController {
           season: season,
         },
       });
-    } catch (error) {
-      throw new InternalServerErrorException(`An error occurred during the delete process for team standings. 
+    } catch {
+      throw new InternalServerErrorException(`An error occurred during the delete process for team standings.
       Failed to delete standings for team ID ${teamID} in season ${season}.`);
     }
 
     if (!teamStanding) {
-      throw new NotFoundException(`No team standings result was found 
+      throw new NotFoundException(`No team standings result was found
       matching the team ID ${teamID} in the season ${season}.`);
     }
 

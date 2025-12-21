@@ -87,8 +87,12 @@ async function bootstrap() {
       configService.get('swagger.circuitsTag.description') as string,
     )
     .addTag(
+      configService.get('swagger.driversStandingsTag.name') as string,
+      configService.get('swagger.driversStandingsTag.description') as string,
+    )
+    .addTag(
       configService.get('swagger.teamsStandingsTag.name') as string,
-      configService.get('swagger.teamsStandingsTag.description'),
+      configService.get('swagger.teamsStandingsTag.description') as string,
     )
     .addTag(
       configService.get('swagger.teamsDriversLineupsTag.name') as string,

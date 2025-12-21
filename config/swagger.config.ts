@@ -19,6 +19,11 @@ export default registerAs('swagger', () => ({
     description:
       'Manage circuits, including creating, updating, retrieving, and deleting circuits records. It provides endpoints for various operations related to circuits, ensuring that users can interact with circuits data effectively.',
   },
+  driversStandingsTag: {
+    name: 'Drivers Standings',
+    description:
+      'Manage driver standings, including creating, updating, retrieving, and deleting driver standings records. It provides endpoints for various operations related to driver standings, ensuring that users can interact with driver standings data effectively.',
+  },
   teamsStandingsTag: {
     name: 'Teams Standings',
     description:

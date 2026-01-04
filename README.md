@@ -2,6 +2,8 @@
 
 # F1® Companion Backend API
 
+[![pipeline status](https://gitlab.com/AhmadZaweet/f1-companion-backend/badges/main/pipeline.svg)](https://gitlab.com/AhmadZaweet/f1-companion-backend/-/commits/main)
+
 ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
 ![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white)
@@ -158,22 +160,19 @@ The recommended way to run the application is with Docker Compose, using the pro
 2.  **Run with Helper Scripts (Recommended)**
     These scripts wrap `docker compose up` and provide timestamped logs.
 
-        **For Linux/macOS:**
-        ```bash
-        chmod +x run-with-docker-compose.sh
-        ./run-with-docker-compose.sh
-        ```
+    **For Linux/macOS:**
 
-        **For Windows (PowerShell):**
-        ```powershell
-        # You may need to bypass the execution policy for the current process
-        Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-        .
-
-    .\run-with-docker-compose.ps1
-
+    ```bash
+    chmod +x run-with-docker-compose.sh
+    ./run-with-docker-compose.sh
     ```
 
+    **For Windows (PowerShell):**
+
+    ```powershell
+    # You may need to bypass the execution policy for the current process
+    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+    .\run-with-docker-compose.ps1
     ```
 
 3.  **Run Manually**

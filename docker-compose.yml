@@ -10,20 +10,26 @@ services:
       - db
     command: >
       sh -c "
+        echo 'Generating Prisma client...' &&
         npx prisma generate --config prisma.config.ts --no-hints &&
+        echo 'Running migrations...' &&
         npx prisma migrate deploy --config prisma.config.ts &&
+        echo 'Seeding database...' &&
         npm run prisma:seed &&
-        npm run start:prod
+        echo 'Starting application...' &&
+        su-exec nestjs npm run start:prod
       "
-
+    user: root
   db:
     image: mariadb:lts
     container_name: f1-db
     restart: always
     ports:
       - '3305:3306'
+    env_file:
+      - .env.local
     volumes:
       - mariadb_data:/var/lib/mysql
-
+      
 volumes:
   mariadb_data:

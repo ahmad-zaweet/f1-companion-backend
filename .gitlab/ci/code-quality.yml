@@ -19,7 +19,7 @@
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       when: always
     - when: manual
-      allow_failure: true
+      allow_failure: false
 
 eslint:
   extends: .code_quality_base
@@ -33,10 +33,10 @@ eslint:
       - gl-codequality.json
     expire_in: 1 week
     when: always
-  allow_failure: true
+  allow_failure: false
 
 prettier:
   extends: .code_quality_base
   script:
     - npx prettier --check "src/**/*.ts" "test/**/*.ts"
-  allow_failure: true
+  allow_failure: false

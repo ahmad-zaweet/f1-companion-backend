@@ -1,0 +1,23 @@
+dependency_scanning:
+  stage: security
+  image: node:${NODE_VERSION}
+  script:
+    - npm ci
+    - echo "Running dependency scanning..."
+    - npm audit --audit-level=high
+
+eslint_security:
+  stage: security
+  image: node:${NODE_VERSION}
+  before_script:
+    - npm ci
+  script:
+    - npm run lint:security
+  allow_failure: false
+
+include:
+  - template: Security/Secret-Detection.gitlab-ci.yml
+secret_detection:
+  stage: security
+  variables:
+    SECRET_DETECTION_HISTORIC_SCAN: 'true'

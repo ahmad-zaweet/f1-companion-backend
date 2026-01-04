@@ -1,205 +1,137 @@
-import {
-  Prisma,
-  PrismaClient,
-  Role,
-  Status,
-  Type,
-  RaceFastestLap,
-} from '@prisma/client';
+/* eslint-disable @typescript-eslint/no-unsafe-call */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+import { Prisma, PrismaClient, Role, Status, Type } from '@prisma/client';
+import type { RaceFastestLap } from '@prisma/client';
 import * as fs from 'fs';
+import * as path from 'path';
 import * as process from 'process';
 import * as argon2 from 'argon2';
 import { faker } from '@faker-js/faker';
 
 const prisma = new PrismaClient();
 
+const readJsonFile = <T>(filePath: string): T => {
+  const absolutePath = path.resolve(filePath);
+  const fileContent = fs.readFileSync(absolutePath, 'utf-8');
+  return JSON.parse(fileContent) as T;
+};
+
 const fakerUser = (): Prisma.UserCreateInput => {
   const firstName = faker.person.firstName();
   const lastName = faker.person.lastName();
-  const name = faker.person.fullName({
-    firstName: firstName,
-    lastName: lastName,
-  });
-  const username = faker.internet.displayName({
-    firstName: firstName,
-    lastName: lastName,
-  });
+  const name = faker.person.fullName({ firstName, lastName });
+  const username = faker.internet.displayName({ firstName, lastName });
   const password = faker.internet.password({ length: 12 });
 
   return {
-    name: name,
-    username: username,
-    password: password,
+    name,
+    username,
+    password,
     role: 'USER',
   };
 };
 
-const createCompetitionsDataFromJSON = async (jsonFilePath: string) => {
-  const competitionsData = await JSON.parse(
-    <string>(<unknown>fs.readFileSync(jsonFilePath)),
-  );
-
+const createCompetitions = async (filePath: string) => {
+  const { competitions } = readJsonFile<{
+    competitions: Prisma.CompetitionCreateManyInput[];
+  }>(filePath);
   return prisma.competition.createMany({
-    data: competitionsData['competitions'],
+    data: competitions,
     skipDuplicates: true,
   });
 };
 
-const createTeamsDataFromJSON = async (jsonFilePath: string) => {
-  const teamsData = await JSON.parse(
-    <string>(<unknown>fs.readFileSync(jsonFilePath)),
+const createTeams = async (filePath: string) => {
+  const { teams } = readJsonFile<{ teams: Prisma.TeamCreateManyInput[] }>(
+    filePath,
   );
-
-  return prisma.team.createMany({
-    data: teamsData['teams'],
-    skipDuplicates: true,
-  });
+  return prisma.team.createMany({ data: teams, skipDuplicates: true });
 };
 
-const createCircuitsDataFromJSON = async (jsonFilePath: string) => {
-  const circuitsData = JSON.parse(
-    <string>(<unknown>fs.readFileSync(jsonFilePath)),
-  );
-
-  return prisma.circuit.createMany({
-    data: circuitsData['circuits'],
-    skipDuplicates: true,
-  });
+const createCircuits = async (filePath: string) => {
+  const { circuits } = readJsonFile<{
+    circuits: Prisma.CircuitCreateManyInput[];
+  }>(filePath);
+  return prisma.circuit.createMany({ data: circuits, skipDuplicates: true });
 };
 
-const createNationalitiesDataFromJSON = async (jsonFilePath: string) => {
-  const nationalitiesData = await JSON.parse(
-    <string>(<unknown>fs.readFileSync(jsonFilePath)),
-  );
-
+const createNationalities = async (filePath: string) => {
+  const nationalities =
+    readJsonFile<Prisma.NationalityCreateManyInput[]>(filePath);
   return prisma.nationality.createMany({
-    data: nationalitiesData,
+    data: nationalities,
     skipDuplicates: true,
   });
 };
 
-const createCountriesDataFromJSON = async (jsonFilePath: string) => {
-  const countriesData = await JSON.parse(
-    <string>(<unknown>fs.readFileSync(jsonFilePath)),
-  );
+const createCountries = async (filePath: string) => {
+  const countries = readJsonFile<Prisma.CountryCreateManyInput[]>(filePath);
+  return prisma.country.createMany({ data: countries, skipDuplicates: true });
+};
 
-  return prisma.country.createMany({
-    data: countriesData,
+const createDrivers = async (filePath: string) => {
+  const { drivers } = readJsonFile<{
+    drivers: { teams?: any[] }[];
+  }>(filePath);
+  drivers.forEach((d) => delete d.teams);
+  await prisma.driver.createMany({
+    data: drivers as Prisma.DriverCreateManyInput[],
     skipDuplicates: true,
   });
 };
 
-const createDriversDataFromJSON = async (jsonFilePath: string) => {
-  const driversData = await JSON.parse(
-    <string>(<unknown>fs.readFileSync(jsonFilePath)),
-  );
-
-  driversData.drivers.forEach((v: any) => delete v.teams);
-
-  return prisma.driver.createMany({
-    data: driversData.drivers,
-    skipDuplicates: true,
-  });
-};
-
-const createRacesDataFromJSON = async (jsonFilePath: string) => {
-  const racesData = await JSON.parse(
-    fs.readFileSync(jsonFilePath) as unknown as string,
-  );
+const createRaces = async (filePath: string) => {
+  const { races } = readJsonFile<{ races: any[] }>(filePath);
   const racesFastestLaps: RaceFastestLap[] = [];
 
-  const updatedRacesData = racesData.races.map((race: any) => {
+  const updatedRacesData = races.map((race) => {
     race.competitionID = race.competition.id;
     delete race.competition;
-
     race.circuitID = race.circuit.id;
     delete race.circuit;
-
     delete race.timezone;
 
-    switch (race.status) {
-      case 'Completed':
-        race.status = Status.COMPLETED;
-        break;
+    const statusMap: Record<string, Status> = {
+      Completed: Status.COMPLETED,
+      Scheduled: Status.SCHEDULED,
+      Live: Status.LIVE,
+      Cancelled: Status.CANCELLED,
+      Postponed: Status.POSTPONED,
+    };
+    race.status = statusMap[race.status] || race.status;
 
-      case 'Scheduled':
-        race.status = Status.SCHEDULED;
-        break;
+    const typeMap: Record<string, Type> = {
+      '1st Practice': Type.FIRST_FREE_PRACTICE,
+      '2nd Practice': Type.SECOND_FREE_PRACTICE,
+      '3rd Practice': Type.THIRD_FREE_PRACTICE,
+      Race: Type.RACE,
+      '1st Qualifying': Type.FIRST_QUALIFYING,
+      '2nd Qualifying': Type.SECOND_QUALIFYING,
+      '3rd Qualifying': Type.THIRD_QUALIFYING,
+      Sprint: Type.SPRINT,
+      '1st Sprint Shootout': Type.FIRST_SPRINT_SHOOTOUT,
+      '2nd Sprint Shootout': Type.SECOND_SPRINT_SHOOTOUT,
+      '3rd Sprint Shootout': Type.THIRD_SPRINT_SHOOTOUT,
+    };
+    race.type = typeMap[race.type] || race.type;
 
-      case 'Live':
-        race.status = Status.LIVE;
-        break;
-
-      case 'Cancelled':
-        race.status = Status.CANCELLED;
-        break;
-
-      case 'Postponed':
-        race.status = Status.POSTPONED;
-        break;
-    }
-
-    switch (race.type) {
-      case '1st Practice':
-        race.type = Type.FIRST_FREE_PRACTICE;
-        break;
-
-      case '2nd Practice':
-        race.type = Type.SECOND_FREE_PRACTICE;
-        break;
-
-      case '3rd Practice':
-        race.type = Type.THIRD_FREE_PRACTICE;
-        break;
-
-      case 'Race':
-        race.type = Type.RACE;
-        break;
-
-      case '1st Qualifying':
-        race.type = Type.FIRST_QUALIFYING;
-        break;
-
-      case '2nd Qualifying':
-        race.type = Type.SECOND_QUALIFYING;
-        break;
-
-      case '3rd Qualifying':
-        race.type = Type.THIRD_QUALIFYING;
-        break;
-
-      case 'Sprint':
-        race.type = Type.SPRINT;
-        break;
-
-      case '1st Sprint Shootout':
-        race.type = Type.FIRST_SPRINT_SHOOTOUT;
-        break;
-
-      case '2nd Sprint Shootout':
-        race.type = Type.SECOND_SPRINT_SHOOTOUT;
-        break;
-
-      case '3rd Sprint Shootout':
-        race.type = Type.THIRD_SPRINT_SHOOTOUT;
-        break;
-    }
-
-    if (race.fastest_lap.time && race.fastest_lap.driver.id) {
+    if (race.fastest_lap?.time && race.fastest_lap?.driver?.id) {
       racesFastestLaps.push({
         raceID: race.id,
         driverID: race.fastest_lap.driver.id,
         time: race.fastest_lap.time,
       });
     }
-
     delete race.fastest_lap;
 
-    if (!race.distance) delete race.distance;
-    else {
+    if (race.distance) {
       race.distance = race.distance.replace(/[^0-9.]+/g, '');
+    } else {
+      delete race.distance;
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     return race;
   });
 
@@ -207,78 +139,78 @@ const createRacesDataFromJSON = async (jsonFilePath: string) => {
     data: updatedRacesData,
     skipDuplicates: true,
   });
+
   return prisma.raceFastestLap.createMany({
     data: racesFastestLaps,
+    skipDuplicates: true,
   });
 };
 
-const createTeamsStandingsDataFromJSON = async (jsonFilePath: string) => {
-  const teamsStandingsData = await JSON.parse(
-    fs.readFileSync(jsonFilePath) as unknown as string,
-  );
-
-  const teamsStandings = teamsStandingsData.teamsStandings.map(
-    (standing: any) => {
-      return {
-        teamID: standing.team.id,
-        points: standing.points,
-        season: standing.season,
-      };
-    },
-  );
-
+const createTeamsStandings = async (filePath: string) => {
+  const { teamsStandings } = readJsonFile<{ teamsStandings: any[] }>(filePath);
+  const standings = teamsStandings.map((s) => ({
+    teamID: s.team.id,
+    points: s.points,
+    season: s.season,
+  }));
   await prisma.teamStandings.createMany({
-    data: teamsStandings,
+    data: standings,
+    skipDuplicates: true,
   });
 };
 
-const createDriversStandingsDataFromJSON = async (jsonFilePath: string) => {
-  const driversStandingsData = await JSON.parse(
-    fs.readFileSync(jsonFilePath) as unknown as string,
-  );
-
+const createDriversStandings = async (filePath: string) => {
+  const { driversStandings } = readJsonFile<{
+    driversStandings: Prisma.DriverStandingsCreateManyInput[];
+  }>(filePath);
   await prisma.driverStandings.createMany({
-    data: driversStandingsData.driversStandings,
+    data: driversStandings,
     skipDuplicates: true,
   });
 };
 
-const createTeamsDriverLineupsDataFromJSON = async (jsonFilePath: string) => {
-  const teamsDriverLineupsData = await JSON.parse(
-    fs.readFileSync(jsonFilePath) as unknown as string,
-  );
-
+const createTeamsDriverLineups = async (filePath: string) => {
+  const { teamsDriverLineups } = readJsonFile<{
+    teamsDriverLineups: Prisma.TeamDriversLineupCreateManyInput[];
+  }>(filePath);
   await prisma.teamDriversLineup.createMany({
-    data: teamsDriverLineupsData.teamsDriverLineups,
+    data: teamsDriverLineups,
     skipDuplicates: true,
   });
 };
 
-async function main() {
-  const adminData = JSON.parse(process.env.ADMIN_ACCOUNT!);
+const createAdminUser = async () => {
+  const { ADMIN_USERNAME, ADMIN_PASSWORD } = process.env;
+
+  if (!ADMIN_USERNAME || !ADMIN_PASSWORD) {
+    console.warn(
+      '⚠️ Admin credentials are not fully set in environment variables (ADMIN_USERNAME, ADMIN_PASSWORD). Skipping admin creation.',
+    );
+    return;
+  }
+
+  const name =
+    ADMIN_USERNAME.match(/[A-Z][a-z]+/g)?.join(' ') || ADMIN_USERNAME;
+
   await prisma.user.upsert({
-    where: {
-      username: <string>adminData.username,
-    },
+    where: { username: ADMIN_USERNAME },
     update: {},
     create: {
-      name: adminData.username.match(/[A-Z][a-z]+/g).join(' '),
-      username: <string>adminData.username,
-      password: await argon2.hash(<string>adminData.password),
-      role: <Role>adminData.role,
+      name,
+      username: ADMIN_USERNAME,
+      password: await argon2.hash(ADMIN_PASSWORD),
+      role: Role.ADMIN,
     },
   });
+};
 
+const createFakeUsers = async (shouldWriteToFile: boolean) => {
   const users = [];
   const fakerRounds = 10;
   for (let i = 0; i < fakerRounds; i++) {
     const { name, username, password, role } = fakerUser();
 
-    users.push({
-      name: name,
-      username: username,
-      password: password,
-    });
+    users.push({ name, username, password });
 
     const hashedPassword = await argon2.hash(password);
     await prisma.user.create({
@@ -286,54 +218,53 @@ async function main() {
         name,
         username,
         password: hashedPassword,
-        role,
+        role: role as Role,
       },
     });
-    const usersData = {
-      users: users,
-    };
+  }
 
+  if (shouldWriteToFile) {
+    const usersData = { users };
     fs.writeFileSync(
       'data/users-data.json',
       JSON.stringify(usersData, null, 4),
     );
-
-    await createNationalitiesDataFromJSON(
-      './data/seed-data/nationalities.json',
-    );
-    await createCountriesDataFromJSON('./data/seed-data/countries.json');
-
-    await createCircuitsDataFromJSON('./data/seed-data/f1-circuits.json');
-
-    await createTeamsDataFromJSON('./data/seed-data/f1-teams.json');
-
-    await createCompetitionsDataFromJSON(
-      './data/seed-data/f1-competitions.json',
-    );
-    await createDriversDataFromJSON('./data/seed-data/f1-2023-drivers.json');
   }
+};
 
-  await createRacesDataFromJSON('./data/seed-data/f1-2023-races.json');
-
-  await createTeamsStandingsDataFromJSON(
-    './data/seed-data/f1-2023-teams-standings.json',
-  );
-
-  await createDriversStandingsDataFromJSON(
+const seedStaticData = async () => {
+  await createNationalities('./data/seed-data/nationalities.json');
+  await createCountries('./data/seed-data/countries.json');
+  await createCircuits('./data/seed-data/f1-circuits.json');
+  await createTeams('./data/seed-data/f1-teams.json');
+  await createCompetitions('./data/seed-data/f1-competitions.json');
+  await createDrivers('./data/seed-data/f1-2023-drivers.json');
+  await createRaces('./data/seed-data/f1-2023-races.json');
+  await createTeamsStandings('./data/seed-data/f1-2023-teams-standings.json');
+  await createDriversStandings(
     './data/seed-data/f1-2023-drivers-standings.json',
   );
-
-  await createTeamsDriverLineupsDataFromJSON(
+  await createTeamsDriverLineups(
     './data/seed-data/f1-2023-teams-drivers-lineups.json',
   );
+};
+
+async function main() {
+  const args = process.argv.slice(2);
+  const shouldWriteUserData = !args.includes('--no-write-user-data');
+
+  await createAdminUser();
+  await createFakeUsers(shouldWriteUserData);
+  await seedStaticData();
 }
 
 main()
   .then(async () => {
     await prisma.$disconnect();
+    console.log('🌱 Database seeding completed successfully.');
   })
   .catch(async (e) => {
-    console.error(e);
+    console.error('❌ An error occurred during database seeding:', e);
     await prisma.$disconnect();
     process.exit(1);
   });

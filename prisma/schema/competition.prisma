@@ -4,6 +4,7 @@ model Competition {
   country String?
   city    String?  @default("")
   circuit Circuit?
+  races   Race[]
 
   @@index([name])
   @@map("competitions")

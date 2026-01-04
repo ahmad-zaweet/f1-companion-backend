@@ -1,0 +1,29 @@
+services:
+  f1-companion-backend:
+    build: .
+    container_name: f1-companion-backend
+    ports:
+      - '3000:3000'
+    env_file:
+      - .env.local
+    depends_on:
+      - db
+    command: >
+      sh -c "
+        npx prisma generate --config prisma.config.ts --no-hints &&
+        npx prisma migrate deploy --config prisma.config.ts &&
+        npm run prisma:seed &&
+        npm run start:prod
+      "
+
+  db:
+    image: mariadb:lts
+    container_name: f1-db
+    restart: always
+    ports:
+      - '3305:3306'
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+volumes:
+  mariadb_data:

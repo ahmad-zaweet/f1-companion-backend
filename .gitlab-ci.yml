@@ -1,19 +1,17 @@
-stages:
-  - codequality
-
-codequality:
-  stage: codequality
-  image: node:22-alpine
+workflow:
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - when: on_success
-  before_script:
-    - npm ci
-  script:
-    - npx eslint --format gitlab
-  artifacts:
-    reports:
-      codequality: gl-codequality.json
-    expire_in: 1 week
-  allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+variables:
+  NODE_VERSION: 'lts-alpine'
+  DOCKER_VERSION: '20.10.16'
+
+include:
+  - local: '.gitlab/ci/code-quality.yml'
+  - local: '.gitlab/ci/docker-build.yml'
+
+stages:
+  - quality
+  - build

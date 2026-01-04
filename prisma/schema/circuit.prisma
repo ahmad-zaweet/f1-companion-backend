@@ -12,6 +12,7 @@ model Circuit {
   capacity       Int?        @db.UnsignedInt
   opened         Int?        @db.Year
   owner          String?
+  races          Race[]
 
   @@index([name])
   @@map("circuits")

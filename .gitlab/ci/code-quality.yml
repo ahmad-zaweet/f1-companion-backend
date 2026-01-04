@@ -1,0 +1,42 @@
+# Code Quality Pipeline
+# Runs linting and code quality checks
+
+.code_quality_base:
+  stage: quality
+  image: node:${NODE_VERSION}
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - node_modules/
+    policy: pull
+  before_script:
+    - npm ci --prefer-offline --no-audit
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: always
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: always
+    - when: manual
+      allow_failure: true
+
+eslint:
+  extends: .code_quality_base
+  script:
+    - npx eslint . --format gitlab --output-file gl-codequality.json || true
+    - npx eslint . --format stylish
+  artifacts:
+    reports:
+      codequality: gl-codequality.json
+    paths:
+      - gl-codequality.json
+    expire_in: 1 week
+    when: always
+  allow_failure: true
+
+prettier:
+  extends: .code_quality_base
+  script:
+    - npx prettier --check "src/**/*.ts" "test/**/*.ts"
+  allow_failure: true

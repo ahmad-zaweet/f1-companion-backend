@@ -17,6 +17,8 @@ model Driver {
   highestGridPosition Int                 @map("highest_grid_position") @db.UnsignedTinyInt
   careerPoints        Decimal             @map("career_points") @db.Decimal(8, 3)
   teams               TeamDriversLineup[]
+  driverStandings     DriverStandings[]
+  raceFastestLaps     RaceFastestLap[]
 
   @@index([abbreviation, number])
   @@map("drivers")

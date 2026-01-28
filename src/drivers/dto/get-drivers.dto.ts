@@ -1,6 +1,6 @@
-import { BaseGetEntitiesDto } from '../../base-dto/base-get-entities.dto';
 import { Prisma } from '@prisma/client';
 import {
+  IsBoolean,
   IsIn,
   IsInt,
   IsNotEmpty,
@@ -12,6 +12,7 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
+import { BaseGetEntitiesDto } from '../../base-dto/base-get-entities.dto';
 
 const columnsNames: string[] = Prisma.dmmf.datamodel.models
   .find((model) => model.name === 'Driver')!
@@ -103,4 +104,24 @@ export class GetDriversDto extends BaseGetEntitiesDto {
   @IsOptional()
   @IsIn(columnsNames)
   sortBy?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  includeCountry?: boolean = true;
+
+  @IsOptional()
+  @IsBoolean()
+  includeNationality?: boolean = true;
+
+  @IsOptional()
+  @IsBoolean()
+  includeTeams?: boolean = false;
+
+  @IsOptional()
+  @IsBoolean()
+  includeRaceFastestLaps?: boolean = false;
+
+  @IsOptional()
+  @IsBoolean()
+  includeDriverStandings?: boolean = false;
 }

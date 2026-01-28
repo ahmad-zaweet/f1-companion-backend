@@ -72,6 +72,7 @@ export class CircuitEntity implements Partial<Circuit> {
 
   @ApiPropertyOptional({
     description: 'The details of the competition associated with the circuit.',
+    type: () => CompetitionEntity,
   })
   competition: CompetitionEntity;
 }

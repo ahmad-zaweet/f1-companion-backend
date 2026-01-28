@@ -102,6 +102,10 @@ async function bootstrap() {
       configService.get('swagger.authTag.description') as string,
     )
     .addTag(
+      configService.get('swagger.competitionsTag.name') as string,
+      configService.get('swagger.competitionsTag.description') as string,
+    )
+    .addTag(
       configService.get('swagger.circuitsTag.name') as string,
       configService.get('swagger.circuitsTag.description') as string,
     )

@@ -17,6 +17,7 @@ export class CompetitionsService {
   async findMany(params: {
     skip?: number;
     take?: number;
+    include?: Prisma.CompetitionInclude;
     cursor?: Prisma.CompetitionWhereUniqueInput;
     where?: Prisma.CompetitionWhereInput;
     orderBy?: Prisma.CompetitionOrderByWithAggregationInput;

@@ -85,7 +85,7 @@ export class CircuitsController {
    * @param {string}[query.sortBy] - The field to sort the circuits by.
    * @param {string} [query.sortOrder] - The order to sort the circuits in.
    *
-   * @returns {Promise<CircuitEntity[]>} An array of all `Circuit` entries or an array of `Circuit` entries based on the provided filters.
+   * @returns {Promise<CircuitEntity[]>} A promise that resolves to an array of all `Circuit` entries or an array of `Circuit` entries based on the provided filters.
    *
    * @throws {ForbiddenResponse} A JSON object containing the status code,
    * error and the message of the Forbidden (403) response that is returned when a user is not authorized to access this endpoint.
@@ -356,7 +356,7 @@ export class CircuitsController {
    * The operation is restricted to users with `ADMIN` roles and requires authentication.
    *
    * @param {GetCircuitParams} params - The parameters for the circuit to be updated.
-   * @param {number} params.circuitID - The unique identifier of the circuit to be deleted.
+   * @param {number} params.circuitID - The unique identifier of the circuit to be updated.
    *
    * @param {UpdateCircuitDto} updateCircuitDto - The data to update the circuit with, including the lap record and other properties.
    *

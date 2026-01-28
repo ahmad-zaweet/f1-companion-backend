@@ -40,10 +40,10 @@ export class RaceEntity implements Partial<Race> {
   @ApiPropertyOptional()
   status?: Status;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ type: () => CompetitionEntity })
   competition: CompetitionEntity;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ type: () => CircuitEntity })
   circuit: CircuitEntity;
 
   @ApiPropertyOptional()

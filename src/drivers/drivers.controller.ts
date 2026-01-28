@@ -10,27 +10,92 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
+import {
+  ApiCookieAuth,
+  ApiCreatedResponse,
+  ApiForbiddenResponse,
+  ApiInternalServerErrorResponse,
+  ApiNotFoundResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
 import { Prisma, Role } from '@prisma/client';
 import { PrismaService } from 'nestjs-prisma';
 
-import { DriversService } from './drivers.service';
-import { CreateDriverDto } from './dto/create-driver.dto';
-import { GetDriverParams } from './dto/params/get-driver.params';
-import { DriverEntity } from './entities/driver.entity';
-import { AuthenticatedGuard } from '../auth/auth-guards/authenticated.guard';
-import { RolesGuard } from '../auth/roles.guard';
-import { Roles } from '../auth/roles.decorator';
-import { DriverWithNationalityAndCountry } from './types/driver-with-nationality-and-country';
-import { GetDriversDto } from './dto/get-drivers.dto';
-import { UpdateDriverDto } from './dto/update-driver.dto';
+import {
+  ForbiddenResponse,
+  NotFoundResponse,
+  InternalServerErrorResponse,
+} from '@/_types/Responses';
+import { AuthenticatedGuard } from '@/auth/auth-guards/authenticated.guard';
+import { Roles } from '@/auth/roles.decorator';
+import { RolesGuard } from '@/auth/roles.guard';
+import { DriversService } from '@/drivers/drivers.service';
+import { CreateDriverDto } from '@/drivers/dto/create-driver.dto';
+import { GetDriversDto } from '@/drivers/dto/get-drivers.dto';
+import { GetDriverParams } from '@/drivers/dto/params/get-driver.params';
+import { UpdateDriverDto } from '@/drivers/dto/update-driver.dto';
+import { DriverEntity } from '@/drivers/entities/driver.entity';
+import { DriverWithNationalityAndCountry } from '@/drivers/types/driver-with-nationality-and-country';
 
+@ApiTags('Drivers')
+@ApiCookieAuth()
 @Controller('drivers')
+/**
+ * Controller for managing drivers.
+ *
+ * @description
+ * This controller is repoonsible for handling HTTP requests related to drivers.
+ */
 export class DriversController {
+  /**
+   * Constructs a new instance of the DriversController class.
+   *
+   * @param {DriversService} driversService  - The DriversService instance used for handling driver-related operations.
+   * @param {PrismaService} prismaService  - The PrismaService instance used for handling operations to related Prisma models that part of the relations to the driver model.
+   */
   constructor(
     private readonly driversService: DriversService,
     private readonly prismaService: PrismaService,
   ) {}
 
+  /**
+   * Creates a new Driver.
+   * Validates country and nationality existence before creation.
+   *
+   * @description
+   * This endpoint allows for the creation of a driver with the provided data.
+   * This operation is restricted to users with `ADMIN` roles and requires authentication.
+   *
+   * @param  {CreateDriverDto} createDriverDto - Data for creating the driver.
+   * @returns {Promise<DriverEntity>} - The created driver entity.
+   */
+  @ApiOperation({
+    summary: 'Create a new driver (Admin only)',
+    description:
+      'This endpoint allows for the creation of a new driver with the provided data. This operation is restricted to users with `ADMIN` roles and requires authentication.',
+  })
+  @ApiCreatedResponse({
+    type: DriverEntity,
+    description: 'The created driver with the provided data.',
+  })
+  @ApiForbiddenResponse({
+    type: ForbiddenResponse,
+    description:
+      'A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated or does not have the required role.',
+  })
+  @ApiNotFoundResponse({
+    type: NotFoundResponse,
+    description:
+      'A JSON object containing the status code, error and the message of the Not Found (404) response ' +
+      'in case no nationality matching the specified nationality ID or no country matching the specified country ID that the driver to be related to exists.',
+  })
+  @ApiInternalServerErrorResponse({
+    type: InternalServerErrorResponse,
+    description:
+      'A JSON object containing the status code, error, and the message of the Internal Server Error (500) response that is returned when an unexpected condition was encountered and no more specific message is suitable.',
+  })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Post()
@@ -79,6 +144,14 @@ export class DriversController {
     return new DriverEntity(createdDriver);
   }
 
+  /**
+   * Retrieves a list of drivers based on query filters and sorting.
+   *
+   * @param query - Filtering and pagination parameters.
+   * @returns {Promise<DriverEntity[]>} - An array of driver entities.
+   */
+  @ApiOperation({ summary: 'Get all drivers with optional filtering' })
+  @ApiOkResponse({ type: DriverEntity, isArray: true })
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Get()
   async getDrivers(@Query() query: GetDriversDto): Promise<DriverEntity[]> {
@@ -100,6 +173,11 @@ export class DriversController {
       careerPointsMoreThan,
       sortBy,
       sortOrder,
+      includeCountry,
+      includeNationality,
+      includeTeams,
+      includeRaceFastestLaps,
+      includeDriverStandings,
     } = query;
 
     const grandsPrixEntries =
@@ -160,14 +238,26 @@ export class DriversController {
       where: filters,
       orderBy: order,
       include: {
-        country: true,
-        nationality: true,
+        country: includeCountry,
+        nationality: includeNationality,
+        teams: includeTeams,
+        raceFastestLaps: includeRaceFastestLaps,
+        driverStandings: includeDriverStandings,
       },
     });
 
     return drivers.map((driver) => new DriverEntity(driver));
   }
 
+  /**
+   * Retrieves a single driver by their unique ID.
+   *
+   * @param params - Contains the driverID.
+   * @returns {Promise<DriverEntity>} - The driver entity.
+   */
+  @ApiOperation({ summary: 'Get a driver by ID' })
+  @ApiOkResponse({ type: DriverEntity })
+  @ApiNotFoundResponse({ description: 'Driver not found.' })
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Get(':driverID')
   async getDriverByID(@Param() params: GetDriverParams): Promise<DriverEntity> {
@@ -191,6 +281,16 @@ export class DriversController {
     return new DriverEntity(driver);
   }
 
+  /**
+   * Updates an existing driver's information.
+   *
+   * @param params - Contains the driverID.
+   * @param updateDriverDto - The data to update.
+   * @returns {Promise<DriverEntity>} - The updated driver entity.
+   */
+  @ApiOperation({ summary: 'Update a driver (Admin only)' })
+  @ApiOkResponse({ type: DriverEntity })
+  @ApiNotFoundResponse({ description: 'Driver not found.' })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Patch(':driverID')
@@ -218,6 +318,15 @@ export class DriversController {
     return new DriverEntity(driver);
   }
 
+  /**
+   * Deletes a driver from the database.
+   *
+   * @param params - Contains the driverID.
+   * @returns {Promise<DriverEntity>} - The deleted driver entity.
+   */
+  @ApiOperation({ summary: 'Delete a driver (Admin only)' })
+  @ApiOkResponse({ type: DriverEntity })
+  @ApiNotFoundResponse({ description: 'Driver not found.' })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Delete(':driverID')

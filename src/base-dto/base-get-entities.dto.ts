@@ -1,5 +1,10 @@
-import { IsIn, IsInt, IsOptional } from 'class-validator';
+import { IsEnum, IsInt, IsOptional } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
+
+export enum SortOrder {
+  ASC = 'asc',
+  DESC = 'desc',
+}
 
 export abstract class BaseGetEntitiesDto {
   @ApiPropertyOptional({
@@ -26,10 +31,10 @@ export abstract class BaseGetEntitiesDto {
     name: 'sortOrder',
     description:
       'Specifies the direction of sorting the results. It can be `asc` (ascending) for sorting from the lowest to the highest value, or `desc` (descending) for sorting from the highest to the lowest value.',
-    enum: ['asc', 'desc'],
-    default: 'asc',
+    enum: SortOrder,
+    default: SortOrder.ASC,
   })
   @IsOptional()
-  @IsIn(['desc', 'asc'])
-  sortOrder?: string = 'asc';
+  @IsEnum(SortOrder)
+  sortOrder?: SortOrder = SortOrder.ASC;
 }

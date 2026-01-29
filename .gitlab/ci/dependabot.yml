@@ -1,6 +1,6 @@
 dependabot:
   image:
-    name: 'dependabot/dependabot-gitlab:latest'
+    name: 'ghcr.io/dependabot/dependabot-gitlab:latest'
     entrypoint: ['']
   stage: dependabot
   script:

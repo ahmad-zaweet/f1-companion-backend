@@ -8,9 +8,7 @@ updates:
       day: "monday"
       time: "09:00"
       timezone: "UTC"
-    open-merge-requests-limit: 5
-    rebase-strategy: "disabled"
-    versioning-strategy: "increase"
+    rebase-strategy: "auto"
     reviewers:
       - "AhmadZaweet"
     assignees:
@@ -41,8 +39,7 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
-    open-merge-requests-limit: 3
-    rebase-strategy: "disabled"
+    open-pull-requests-limit: 3
     reviewers:
       - "AhmadZaweet"
     assignees:
@@ -67,8 +64,7 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
-    open-merge-requests-limit: 3
-    rebase-strategy: "disabled"
+    open-pull-requests-limit: 3
     reviewers:
       - "AhmadZaweet"
     assignees:

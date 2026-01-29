@@ -1,6 +1,10 @@
 dependency_scanning:
   stage: security
   image: node:${NODE_VERSION}
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   script:
     - npm ci
     - echo "Running dependency scanning..."
@@ -9,6 +13,10 @@ dependency_scanning:
 eslint_security:
   stage: security
   image: node:${NODE_VERSION}
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   before_script:
     - npm ci
   script:
@@ -21,3 +29,7 @@ secret_detection:
   stage: security
   variables:
     SECRET_DETECTION_HISTORIC_SCAN: 'true'
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"

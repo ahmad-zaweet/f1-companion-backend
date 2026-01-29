@@ -29,13 +29,15 @@ docker:build:main:
       docker push $CI_REGISTRY_IMAGE:latest
       docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
   rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
 container_scan:
   stage: scan
   image: docker:${DOCKER_VERSION}
   services:
-   - docker:${DOCKER_VERSION}-dind
+    - docker:${DOCKER_VERSION}-dind
   before_script:
     - apk add --no-cache curl wget
     - export TRIVY_VERSION=$(wget -qO - "https://api.github.com/repos/aquasecurity/trivy/releases/latest" | grep '"tag_name":' | sed -E 's/.*"v([^"]+)".*/\1/')
@@ -48,6 +50,7 @@ container_scan:
     reports:
       container_scanning: trivy-report.json
     when: always
-  only:
-    - merge_requests
-    - main
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

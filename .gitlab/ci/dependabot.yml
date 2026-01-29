@@ -1,9 +1,14 @@
 dependabot:
-  image: ghcr.io/dependabot/dependabot-core:latest
+  image:
+    name: 'dependabot/dependabot-gitlab:latest'
+    entrypoint: ['']
   stage: dependabot
   script:
-    - bundle exec ruby /home/dependabot/dependabot-script.rb
+    - /entrypoint.sh
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
   variables:
+    GITLAB_ADDRESS: $CI_SERVER_URL
     GITLAB_ACCESS_TOKEN: $DEPENDABOT_GITLAB_TOKEN
+    PROJECT_PATH: $CI_PROJECT_PATH
+    FORK_MODE: 'true'

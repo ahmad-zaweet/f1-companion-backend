@@ -1,0 +1,12 @@
+stages:
+  - dependabot
+
+dependabot:
+  image: ghcr.io/dependabot/dependabot-core:latest
+  stage: dependabot
+  script:
+    - bundle exec ruby /home/dependabot/dependabot-script.rb
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+  variables:
+    GITLAB_ACCESS_TOKEN: $DEPENDABOT_GITLAB_TOKEN

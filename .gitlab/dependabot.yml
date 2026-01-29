@@ -1,65 +1,90 @@
 version: 2
 
-# Dependabot configuration for npm packages and Docker images
-
 updates:
-  # Monitor npm packages (package.json, package-lock.json)
-  - package-ecosystem: 'npm'
-    directory: '/'
+  - package-ecosystem: "npm"
+    directory: "/"
     schedule:
-      interval: 'weekly'
-      day: 'monday'
-      time: '09:00'
-      timezone: 'UTC'
-    open-merge-requests-limit: 10
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "UTC"
+    open-merge-requests-limit: 5
+    rebase-strategy: "disabled"
+    versioning-strategy: "increase"
     reviewers:
-      - 'AhmadZaweet'
+      - "AhmadZaweet"
     assignees:
-      - 'AhmadZaweet'
+      - "AhmadZaweet"
     labels:
-      - 'dependencies'
+      - "dependencies"
     commit-message:
-      prefix: 'chore(dependencies): npm'
-      prefix-development: 'chore(dependencies): npm(dev)'
-      include: 'scope'
-    # Group minor and patch updates together to reduce MR noise
+      prefix: "chore(dependencies): npm"
+      prefix-development: "chore(dependencies): npm(dev)"
+      include: "scope"
     groups:
       development-dependencies:
-        dependency-type: 'development'
+        dependency-type: "development"
         update-types:
-          - 'minor'
-          - 'patch'
+          - "minor"
+          - "patch"
       production-dependencies:
-        dependency-type: 'production'
+        dependency-type: "production"
         update-types:
-          - 'patch'
+          - "minor"
+          - "patch"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
 
-  # Monitor Docker images (Dockerfile, docker-compose.yml)
-  - package-ecosystem: 'docker'
-    directory: '/'
+  - package-ecosystem: "docker"
+    directory: "/"
     schedule:
-      interval: 'weekly'
-      day: 'monday'
-      time: '09:00'
-      timezone: 'UTC'
-    open-merge-requests-limit: 5
+      interval: "monthly"
+    open-merge-requests-limit: 3
+    rebase-strategy: "disabled"
     reviewers:
-      - 'AhmadZaweet'
+      - "AhmadZaweet"
     assignees:
-      - 'AhmadZaweet'
+      - "AhmadZaweet"
     labels:
-      - 'dependencies'
-      - 'docker'
-      - 'security'
+      - "dependencies"
+      - "docker"
+      - "security"
     commit-message:
-      prefix: 'chore(dependencies): docker'
-      include: 'scope'
-    # Group all Docker updates together
+      prefix: "chore(dependencies): docker"
+      include: "scope"
     groups:
       docker-images:
         patterns:
-          - '*'
-    # Ignore major version updates for stability
+          - "*"
     ignore:
-      - dependency-name: 'node'
-        update-types: ['version-update:semver-major']
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-merge-requests-limit: 3
+    rebase-strategy: "disabled"
+    reviewers:
+      - "AhmadZaweet"
+    assignees:
+      - "AhmadZaweet"
+    labels:
+      - "dependencies"
+      - "docker"
+      - "security"
+    commit-message:
+      prefix: "chore(dependencies): docker-compose"
+      include: "scope"
+    groups:
+      docker-compose:
+        patterns:
+          - "*"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"

@@ -13,10 +13,8 @@ include:
   - local: '.gitlab/ci/code-quality.yml'
   - local: '.gitlab/ci/docker-build.yml'
   - local: '.gitlab/ci/security.yml'
-  - local: '.gitlab/ci/dependabot.yml'
 
 stages:
-  - dependabot
   - quality
   - security
   - build

@@ -1,6 +1,7 @@
+import { CacheInterceptor, CacheModule } from "@nestjs/cache-manager"
 import { Global, Logger, Module } from "@nestjs/common"
-import { ConfigModule } from "@nestjs/config"
-import { APP_FILTER, APP_GUARD } from "@nestjs/core"
+import { ConfigModule, ConfigService } from "@nestjs/config"
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from "@nestjs/core"
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler"
 import swaggerConfig from "../config/swagger.config"
 import { AppController } from "./app.controller"
@@ -12,6 +13,7 @@ import { PrismaExceptionFilter } from "./common/prisma-exception.filter"
 import { CompetitionsModule } from "./competitions/competitions.module"
 import { DriversModule } from "./drivers/drivers.module"
 import { DriversStandingsModule } from "./drivers-standings/drivers-standings.module"
+import { HealthModule } from "./health/health.module"
 import { RacesModule } from "./races/races.module"
 import { TeamsModule } from "./teams/teams.module"
 import { TeamsDriversLineupsModule } from "./teams-drivers-lineups/teams-drivers-lineups.module"
@@ -29,11 +31,27 @@ import { UsersModule } from "./users/users.module"
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
     },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: CacheInterceptor,
+    },
     PrismaService,
     AppService,
     Logger,
   ],
   imports: [
+    ConfigModule.forRoot({
+      load: [swaggerConfig],
+    }),
+    CacheModule.registerAsync({
+      isGlobal: true,
+      imports: [ConfigModule],
+      useFactory: (configService: ConfigService) => ({
+        ttl: configService.get<number>("CACHE_TTL") ?? 300,
+        max: configService.get<number>("CACHE_MAX") ?? 100,
+      }),
+      inject: [ConfigService],
+    }),
     ThrottlerModule.forRoot([
       {
         name: "short",
@@ -51,9 +69,6 @@ import { UsersModule } from "./users/users.module"
         limit: 100,
       },
     ]),
-    ConfigModule.forRoot({
-      load: [swaggerConfig],
-    }),
     UsersModule,
     AuthModule,
     CompetitionsModule,
@@ -64,6 +79,7 @@ import { UsersModule } from "./users/users.module"
     TeamsStandingsModule,
     DriversStandingsModule,
     TeamsDriversLineupsModule,
+    HealthModule,
   ],
   controllers: [AppController],
   exports: [PrismaService],

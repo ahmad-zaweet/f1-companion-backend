@@ -12,6 +12,7 @@ describe("TeamsController", () => {
   let controller: TeamsController
   const mockTeamsService = {
     findMany: jest.fn(),
+    count: jest.fn().mockResolvedValue(1),
     findOne: jest.fn(),
     create: jest.fn(),
     update: jest.fn(),
@@ -58,7 +59,7 @@ describe("TeamsController", () => {
       mockTeamsService.findMany.mockResolvedValue([testTeam])
       const query: GetTeamsDto = {}
       const result = await controller.getTeams(query)
-      expect(result).toEqual([new TeamEntity(testTeam)])
+      expect(result.data).toEqual([new TeamEntity(testTeam)])
       expect(mockTeamsService.findMany).toHaveBeenCalledWith({
         skip: undefined,
         take: undefined,

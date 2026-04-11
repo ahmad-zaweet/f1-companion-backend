@@ -22,9 +22,10 @@ import {
   ApiParam,
   ApiTags,
 } from "@nestjs/swagger"
-
+import { ApiPaginatedResponse } from "@/common/decorators/api-paginated-response.decorator"
+import { PaginatedResponseDto } from "@/common/dto/paginated-response.dto"
+import { paginate } from "@/common/utils/paginate"
 import { Circuit, Competition, Prisma, Role } from "@/generated/prisma/client"
-
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,
@@ -99,11 +100,7 @@ export class CircuitsController {
     description:
       "This endpoint allows to query circuits with various filters such as `laps`, and `grandPrix`. It supports pagination through `skip` and `take` parameters, and sorting via `sortBy` and `sortOrder` parameters. It is protected and requires authentication.",
   })
-  @ApiOkResponse({
-    type: [CircuitEntity],
-    description:
-      "An array of all `Circuit` entries or an array of `Circuit` entries based on the provided filters.",
-  })
+  @ApiPaginatedResponse(CircuitEntity)
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
@@ -120,7 +117,7 @@ export class CircuitsController {
   @Get()
   async getCircuits(
     @Query() query: GetCircuitsQueryDto,
-  ): Promise<CircuitEntity[]> {
+  ): Promise<PaginatedResponseDto<CircuitEntity>> {
     try {
       const {
         includeCompetition,
@@ -166,16 +163,24 @@ export class CircuitsController {
           }
         : undefined
 
-      const circuits = await this.circuitsService.findMany({
-        skip: skip,
-        take: take,
-        where: filters,
-        include: {
-          competition: includeCompetition,
+      return await paginate<Circuit, CircuitEntity>(
+        {
+          skip,
+          take,
+          findMany: () =>
+            this.circuitsService.findMany({
+              skip,
+              take,
+              where: filters,
+              include: {
+                competition: includeCompetition,
+              },
+              orderBy: order,
+            }),
+          count: () => this.circuitsService.count({ where: filters }),
         },
-        orderBy: order,
-      })
-      return circuits.map((circuit) => new CircuitEntity(circuit))
+        (circuit) => new CircuitEntity(circuit),
+      )
     } catch {
       throw new InternalServerErrorException(
         `An error occurred in retrieving Circuits.`,

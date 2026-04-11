@@ -29,6 +29,9 @@ import {
 } from "@/_types/Responses"
 import { AuthenticatedGuard } from "@/auth/auth-guards/authenticated.guard"
 import { Roles } from "@/auth/roles.decorator"
+import { ApiPaginatedResponse } from "@/common/decorators/api-paginated-response.decorator"
+import { PaginatedResponseDto } from "@/common/dto/paginated-response.dto"
+import { paginate } from "@/common/utils/paginate"
 import { CompetitionsService } from "@/competitions/competitions.service"
 import { GetCompetitionsDto } from "@/competitions/dto/get-competitions.query.dto"
 import { Competition, Role } from "@/generated/prisma/client"
@@ -133,11 +136,7 @@ export class CompetitionsController {
     description:
       "This endpoint allows to query competitions with various filters such as `country` and `city`. It supports pagination through `skip` and `take` parameters, and sorting via `sortBy` and `sortOrder` parameters. It is protected and requires authentication.",
   })
-  @ApiOkResponse({
-    type: [CompetitionEntity],
-    description:
-      "An array of all `Competition` entries or an array of `Competition` entries based on the provided filters.",
-  })
+  @ApiPaginatedResponse(CompetitionEntity)
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
@@ -152,7 +151,7 @@ export class CompetitionsController {
   })
   async getCompetitions(
     @Query() query: GetCompetitionsDto,
-  ): Promise<CompetitionEntity[]> {
+  ): Promise<PaginatedResponseDto<CompetitionEntity>> {
     try {
       const {
         skip,
@@ -177,17 +176,23 @@ export class CompetitionsController {
           }
         : undefined
 
-      const competitions = await this.competitionsService.findMany({
-        skip: skip,
-        take: take,
-        where: filters,
-        include: {
-          races: includeRaces,
-          circuit: includeCircuit,
+      return await paginate<Competition, CompetitionEntity>(
+        {
+          skip,
+          take,
+          findMany: () =>
+            this.competitionsService.findMany({
+              skip,
+              take,
+              where: filters,
+              include: {
+                races: includeRaces,
+                circuit: includeCircuit,
+              },
+              orderBy: order,
+            }),
+          count: () => this.competitionsService.count({ where: filters }),
         },
-        orderBy: order,
-      })
-      return competitions.map(
         (competition) => new CompetitionEntity(competition),
       )
     } catch {

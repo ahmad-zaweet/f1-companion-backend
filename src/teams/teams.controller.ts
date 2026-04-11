@@ -10,6 +10,11 @@ import {
   Query,
   UseGuards,
 } from "@nestjs/common"
+import { ApiOperation } from "@nestjs/swagger"
+import { ApiPaginatedResponse } from "@/common/decorators/api-paginated-response.decorator"
+import { PaginatedResponseDto } from "@/common/dto/paginated-response.dto"
+import { paginate } from "@/common/utils/paginate"
+import { Team } from "@/generated/prisma/client"
 import { Role } from "@/generated/prisma/enums"
 import { AuthenticatedGuard } from "../auth/auth-guards/authenticated.guard"
 import { Roles } from "../auth/roles.decorator"
@@ -25,9 +30,13 @@ import { TeamsService } from "./teams.service"
 export class TeamsController {
   constructor(private readonly teamsService: TeamsService) {}
 
+  @ApiOperation({ summary: "Get all teams with optional filtering" })
+  @ApiPaginatedResponse(TeamEntity)
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Get()
-  async getTeams(@Query() query: GetTeamsDto): Promise<TeamEntity[]> {
+  async getTeams(
+    @Query() query: GetTeamsDto,
+  ): Promise<PaginatedResponseDto<TeamEntity>> {
     const {
       skip,
       take,
@@ -100,14 +109,21 @@ export class TeamsController {
         }
       : undefined
 
-    const teams = await this.teamsService.findMany({
-      skip: skip,
-      take: take,
-      where: filters,
-      orderBy: order,
-    })
-
-    return teams.map((team) => new TeamEntity(team))
+    return await paginate<Team, TeamEntity>(
+      {
+        skip,
+        take,
+        findMany: () =>
+          this.teamsService.findMany({
+            skip,
+            take,
+            where: filters,
+            orderBy: order,
+          }),
+        count: () => this.teamsService.count({ where: filters }),
+      },
+      (team) => new TeamEntity(team),
+    )
   }
 
   @UseGuards(AuthenticatedGuard, RolesGuard)

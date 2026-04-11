@@ -11,6 +11,7 @@ describe("TeamsStandingsController", () => {
   let controller: TeamsStandingsController
   const mockTeamsStandingsService = {
     findMany: jest.fn(),
+    count: jest.fn().mockResolvedValue(0),
     findOne: jest.fn(),
     create: jest.fn(),
     update: jest.fn(),
@@ -52,8 +53,8 @@ describe("TeamsStandingsController", () => {
         includeTeam: false,
         points: 0,
       } as GetTeamsStandingsQueryDto)
-      expect(result).toHaveLength(1)
-      expect(result[0]).toBeInstanceOf(TeamStandingEntity)
+      expect(result.data).toHaveLength(1)
+      expect(result.data[0]).toBeInstanceOf(TeamStandingEntity)
     })
 
     it("should build range filters for season and points", async () => {

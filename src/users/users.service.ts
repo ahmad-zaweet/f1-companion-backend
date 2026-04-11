@@ -107,6 +107,10 @@ export class UsersService {
     }
   }
 
+  async count(params: { where?: Prisma.UserWhereInput }): Promise<number> {
+    return await this.prismaService.client.user.count(params)
+  }
+
   /**
    * Retrieves a single user based on the unique identifier provided.
    *

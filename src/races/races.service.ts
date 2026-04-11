@@ -23,6 +23,10 @@ export class RacesService {
     return await this.prismaService.client.race.findMany(params)
   }
 
+  async count(params: { where?: Prisma.RaceWhereInput }): Promise<number> {
+    return await this.prismaService.client.race.count(params)
+  }
+
   async findOne(params: {
     where: Prisma.RaceWhereUniqueInput
     include?: Prisma.RaceInclude

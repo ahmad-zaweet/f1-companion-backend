@@ -50,6 +50,10 @@ export class CircuitsService {
     return await this.prismaService.client.circuit.findMany(params)
   }
 
+  async count(params: { where?: Prisma.CircuitWhereInput }): Promise<number> {
+    return await this.prismaService.client.circuit.count(params)
+  }
+
   /**
    * Retrieves a single Circuit from the database.
    *

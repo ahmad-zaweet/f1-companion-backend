@@ -12,6 +12,7 @@ describe("CircuitsController", () => {
   let controller: CircuitsController
   const mockCircuitsService = {
     findMany: jest.fn(),
+    count: jest.fn().mockResolvedValue(0),
     findOne: jest.fn(),
     create: jest.fn(),
     update: jest.fn(),
@@ -57,8 +58,8 @@ describe("CircuitsController", () => {
       mockCircuitsService.findMany.mockResolvedValue([testCircuit])
       const query: GetCircuitsQueryDto = {}
       const result = await controller.getCircuits(query)
-      expect(result).toHaveLength(1)
-      expect(result[0]).toBeInstanceOf(CircuitEntity)
+      expect(result.data).toHaveLength(1)
+      expect(result.data[0]).toBeInstanceOf(CircuitEntity)
     })
 
     it("should build range filters for firstGrandPrix", async () => {

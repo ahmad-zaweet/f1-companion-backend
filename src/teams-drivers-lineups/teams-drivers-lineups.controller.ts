@@ -22,6 +22,9 @@ import {
   ApiParam,
   ApiTags,
 } from "@nestjs/swagger"
+import { ApiPaginatedResponse } from "@/common/decorators/api-paginated-response.decorator"
+import { PaginatedResponseDto } from "@/common/dto/paginated-response.dto"
+import { paginate } from "@/common/utils/paginate"
 import {
   Driver,
   Role,
@@ -86,11 +89,7 @@ export class TeamsDriversLineupsController {
     description:
       "This endpoint allows to query teams drivers lineups with various filters such as `season`, `team`, and `driver` details. It supports pagination through `skip` and `take` parameters, and sorting via `sortBy` and `sortOrder` parameters. It is protected and requires authentication.",
   })
-  @ApiOkResponse({
-    type: [TeamDriversLineupEntity],
-    description:
-      "An array of all Teams Drivers Lineups or an array of Teams Drivers Lineups based on the provided filters.",
-  })
+  @ApiPaginatedResponse(TeamDriversLineupEntity)
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
@@ -108,7 +107,7 @@ export class TeamsDriversLineupsController {
   async getTeamsDriversLineups(
     @Query()
     query: GetTeamsDriversLineupQueryDto,
-  ): Promise<TeamDriversLineupEntity[]> {
+  ): Promise<PaginatedResponseDto<TeamDriversLineupEntity>> {
     const {
       includeTeam,
       includeDriver,
@@ -133,18 +132,24 @@ export class TeamsDriversLineupsController {
         ...(driverLineupsSeason && { season: driverLineupsSeason }),
       }
 
-      const teamsDriversLineups =
-        await this.teamsDriversLineupsService.findMany({
-          skip: skip,
-          take: take,
-          where: filters,
-          include: {
-            driver: includeDriver,
-            team: includeTeam,
-          },
-          orderBy: sortBy ? { [sortBy]: sortOrder } : undefined,
-        })
-      return teamsDriversLineups.map(
+      return await paginate<TeamDriversLineup, TeamDriversLineupEntity>(
+        {
+          skip,
+          take,
+          findMany: () =>
+            this.teamsDriversLineupsService.findMany({
+              skip,
+              take,
+              where: filters,
+              include: {
+                driver: includeDriver,
+                team: includeTeam,
+              },
+              orderBy: sortBy ? { [sortBy]: sortOrder } : undefined,
+            }),
+          count: () =>
+            this.teamsDriversLineupsService.count({ where: filters }),
+        },
         (lineup) => new TeamDriversLineupEntity(lineup),
       )
     } catch {

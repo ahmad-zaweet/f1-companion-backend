@@ -17,6 +17,7 @@ describe("UsersController", () => {
   let controller: UsersController
   const mockUsersService = {
     findMany: jest.fn(),
+    count: jest.fn().mockResolvedValue(0),
     findOne: jest.fn(),
     createUser: jest.fn(),
     updateUser: jest.fn(),
@@ -54,8 +55,8 @@ describe("UsersController", () => {
     it("should return an array of UserEntity", async () => {
       mockUsersService.findMany.mockResolvedValue([testUser])
       const result = await controller.getUsers({})
-      expect(result).toHaveLength(1)
-      expect(result[0]).toBeInstanceOf(UserEntity)
+      expect(result.data).toHaveLength(1)
+      expect(result.data[0]).toBeInstanceOf(UserEntity)
     })
 
     it("should throw InternalServerErrorException on service failure", async () => {

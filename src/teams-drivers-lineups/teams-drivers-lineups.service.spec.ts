@@ -1,20 +1,18 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { TeamsDriversLineupsService } from './teams-drivers-lineups.service';
+import { Test, TestingModule } from "@nestjs/testing"
+import { TeamsDriversLineupsService } from "./teams-drivers-lineups.service"
 
-describe('TeamsDriversLineupsService', () => {
-  let service: TeamsDriversLineupsService;
+describe("TeamsDriversLineupsService", () => {
+  let service: TeamsDriversLineupsService
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [TeamsDriversLineupsService],
-    }).compile();
+    }).compile()
 
-    service = module.get<TeamsDriversLineupsService>(
-      TeamsDriversLineupsService,
-    );
-  });
+    service = module.get<TeamsDriversLineupsService>(TeamsDriversLineupsService)
+  })
 
-  it('should be defined', () => {
-    expect(service).toBeDefined();
-  });
-});
+  it("should be defined", () => {
+    expect(service).toBeDefined()
+  })
+})

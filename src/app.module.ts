@@ -1,25 +1,21 @@
-import { APP_GUARD } from '@nestjs/core';
-import { Global, HttpStatus, Logger, Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
-import {
-  PrismaModule,
-  providePrismaClientExceptionFilter,
-} from 'nestjs-prisma';
-
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { AuthModule } from './auth/auth.module';
-import { UsersModule } from './users/users.module';
-import { CompetitionsModule } from './competitions/competitions.module';
-import { TeamsModule } from './teams/teams.module';
-import { CircuitsModule } from './circuits/circuits.module';
-import { DriversModule } from './drivers/drivers.module';
-import { RacesModule } from './races/races.module';
-import { TeamsStandingsModule } from './teams-standings/teams-standings.module';
-import { DriversStandingsModule } from './drivers-standings/drivers-standings.module';
-import { TeamsDriversLineupsModule } from './teams-drivers-lineups/teams-drivers-lineups.module';
-import swaggerConfig from '../config/swagger.config';
+import { Global, HttpStatus, Logger, Module } from "@nestjs/common"
+import { ConfigModule } from "@nestjs/config"
+import { APP_GUARD } from "@nestjs/core"
+import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler"
+import { PrismaModule, providePrismaClientExceptionFilter } from "nestjs-prisma"
+import swaggerConfig from "../config/swagger.config"
+import { AppController } from "./app.controller"
+import { AppService } from "./app.service"
+import { AuthModule } from "./auth/auth.module"
+import { CircuitsModule } from "./circuits/circuits.module"
+import { CompetitionsModule } from "./competitions/competitions.module"
+import { DriversModule } from "./drivers/drivers.module"
+import { DriversStandingsModule } from "./drivers-standings/drivers-standings.module"
+import { RacesModule } from "./races/races.module"
+import { TeamsModule } from "./teams/teams.module"
+import { TeamsDriversLineupsModule } from "./teams-drivers-lineups/teams-drivers-lineups.module"
+import { TeamsStandingsModule } from "./teams-standings/teams-standings.module"
+import { UsersModule } from "./users/users.module"
 
 @Global()
 @Module({
@@ -41,17 +37,17 @@ import swaggerConfig from '../config/swagger.config';
   imports: [
     ThrottlerModule.forRoot([
       {
-        name: 'short',
+        name: "short",
         ttl: 2000,
         limit: 3,
       },
       {
-        name: 'medium',
+        name: "medium",
         ttl: 10000,
         limit: 20,
       },
       {
-        name: 'long',
+        name: "long",
         ttl: 60000,
         limit: 100,
       },
@@ -63,7 +59,7 @@ import swaggerConfig from '../config/swagger.config';
       prismaServiceOptions: {
         explicitConnect: true,
         prismaOptions: {
-          errorFormat: 'minimal',
+          errorFormat: "minimal",
         },
       },
     }),

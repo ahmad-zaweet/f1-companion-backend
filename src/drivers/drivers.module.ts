@@ -1,7 +1,7 @@
-import { Module } from '@nestjs/common';
-import { DriversService } from './drivers.service';
-import { DriversController } from './drivers.controller';
-import { PrismaModule } from 'nestjs-prisma';
+import { Module } from "@nestjs/common"
+import { PrismaModule } from "nestjs-prisma"
+import { DriversController } from "./drivers.controller"
+import { DriversService } from "./drivers.service"
 
 @Module({
   imports: [PrismaModule],

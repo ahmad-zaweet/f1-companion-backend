@@ -1,6 +1,6 @@
-import { Injectable } from '@nestjs/common';
-import { PrismaService } from 'nestjs-prisma';
-import { Prisma, TeamDriversLineup } from '@prisma/client';
+import { Injectable } from "@nestjs/common"
+import { Prisma, TeamDriversLineup } from "@prisma/client"
+import { PrismaService } from "nestjs-prisma"
 
 @Injectable()
 export class TeamsDriversLineupsService {
@@ -22,18 +22,18 @@ export class TeamsDriversLineupsService {
      * @returns A promise that resolves to the created TeamDriversLineup record.
      */
 
-    return this.prismaService.teamDriversLineup.create({
+    return await this.prismaService.teamDriversLineup.create({
       data: { ...createTeamDriversLineupData },
-    });
+    })
   }
 
   async findMany(params: {
-    skip?: number;
-    take?: number;
-    include?: Prisma.TeamDriversLineupInclude;
-    cursor?: Prisma.TeamDriversLineupWhereUniqueInput;
-    where?: Prisma.TeamDriversLineupWhereInput;
-    orderBy?: Prisma.TeamDriversLineupOrderByWithAggregationInput;
+    skip?: number
+    take?: number
+    include?: Prisma.TeamDriversLineupInclude
+    cursor?: Prisma.TeamDriversLineupWhereUniqueInput
+    where?: Prisma.TeamDriversLineupWhereInput
+    orderBy?: Prisma.TeamDriversLineupOrderByWithAggregationInput
   }): Promise<TeamDriversLineup[]> {
     /**
      * Retrieves multiple TeamDriversLineup records from the database.
@@ -49,12 +49,12 @@ export class TeamsDriversLineupsService {
      * @returns A promise that resolves to an array of TeamDriversLineup records.
      */
 
-    return this.prismaService.teamDriversLineup.findMany(params);
+    return await this.prismaService.teamDriversLineup.findMany(params)
   }
 
   async findOne(params: {
-    where: Prisma.TeamDriversLineupWhereUniqueInput;
-    include?: Prisma.TeamDriversLineupInclude;
+    where: Prisma.TeamDriversLineupWhereUniqueInput
+    include?: Prisma.TeamDriversLineupInclude
   }): Promise<TeamDriversLineup | null> {
     /**
      * Retrieves a single TeamDriversLineup record from the database.
@@ -66,12 +66,12 @@ export class TeamsDriversLineupsService {
      * @returns A promise that resolves to the retrieved TeamDriversLineup record, or null if no record was found.
      */
 
-    return this.prismaService.teamDriversLineup.findUnique(params);
+    return await this.prismaService.teamDriversLineup.findUnique(params)
   }
 
   async update(params: {
-    data: Prisma.TeamDriversLineupUpdateInput;
-    where: Prisma.TeamDriversLineupWhereUniqueInput;
+    data: Prisma.TeamDriversLineupUpdateInput
+    where: Prisma.TeamDriversLineupWhereUniqueInput
   }): Promise<TeamDriversLineup | null> {
     /**
      * Updates a TeamDriversLineup record in the database.
@@ -83,7 +83,7 @@ export class TeamsDriversLineupsService {
      * @returns A promise that resolves to the updated TeamDriversLineup record, or null if no record was found.
      */
 
-    return this.prismaService.teamDriversLineup.update(params);
+    return await this.prismaService.teamDriversLineup.update(params)
   }
 
   async remove(
@@ -97,6 +97,6 @@ export class TeamsDriversLineupsService {
      * @returns A promise that resolves to the removed TeamDriversLineup record, or null if no record was found.
      */
 
-    return this.prismaService.teamDriversLineup.delete({ where });
+    return await this.prismaService.teamDriversLineup.delete({ where })
   }
 }

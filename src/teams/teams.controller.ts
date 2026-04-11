@@ -9,19 +9,19 @@ import {
   Post,
   Query,
   UseGuards,
-} from '@nestjs/common';
-import { TeamsService } from './teams.service';
-import { AuthenticatedGuard } from '../auth/auth-guards/authenticated.guard';
-import { RolesGuard } from '../auth/roles.guard';
-import { GetTeamsDto } from './dto/get-teams.dto';
-import { TeamEntity } from './entities/team.entity';
-import { GetTeamParams } from './dto/params/get-team.params';
-import { Roles } from '../auth/roles.decorator';
-import { Role } from '@prisma/client';
-import { CreateTeamDto } from './dto/create-team.dto';
-import { UpdateTeamDto } from './dto/update-team.dto';
+} from "@nestjs/common"
+import { Role } from "@prisma/client"
+import { AuthenticatedGuard } from "../auth/auth-guards/authenticated.guard"
+import { Roles } from "../auth/roles.decorator"
+import { RolesGuard } from "../auth/roles.guard"
+import { CreateTeamDto } from "./dto/create-team.dto"
+import { GetTeamsDto } from "./dto/get-teams.dto"
+import { GetTeamParams } from "./dto/params/get-team.params"
+import { UpdateTeamDto } from "./dto/update-team.dto"
+import { TeamEntity } from "./entities/team.entity"
+import { TeamsService } from "./teams.service"
 
-@Controller('teams')
+@Controller("teams")
 export class TeamsController {
   constructor(private readonly teamsService: TeamsService) {}
 
@@ -46,7 +46,7 @@ export class TeamsController {
       fastestLapsMoreThan,
       sortBy,
       sortOrder,
-    } = query;
+    } = query
 
     const firstEntry =
       firstTeamEntryBefore || firstTeamEntryAfter
@@ -54,7 +54,7 @@ export class TeamsController {
             ...(firstTeamEntryBefore && { lt: firstTeamEntryBefore }),
             ...(firstTeamEntryAfter && { gt: firstTeamEntryAfter }),
           }
-        : firstTeamEntry;
+        : firstTeamEntry
 
     const championships =
       worldChampionshipsLessThan || worldChampionshipsMoreThan
@@ -66,7 +66,7 @@ export class TeamsController {
               gt: worldChampionshipsMoreThan,
             }),
           }
-        : worldChampionships;
+        : worldChampionships
 
     const poles =
       polePositionsLessThan || polePositionsMoreThan
@@ -74,7 +74,7 @@ export class TeamsController {
             ...(polePositionsLessThan && { lt: polePositionsLessThan }),
             ...(polePositionsMoreThan && { gt: polePositionsMoreThan }),
           }
-        : polePositions;
+        : polePositions
 
     const laps =
       fastestLapsLessThan || fastestLapsMoreThan
@@ -82,7 +82,7 @@ export class TeamsController {
             ...(fastestLapsLessThan && { lt: fastestLapsLessThan }),
             ...(fastestLapsMoreThan && { gt: fastestLapsMoreThan }),
           }
-        : fastestLaps;
+        : fastestLaps
 
     const filters = {
       ...(base && { base: { contains: base } }),
@@ -90,7 +90,7 @@ export class TeamsController {
       ...(championships !== null && { worldChampionships: championships }),
       ...(poles !== null && { polePositions: poles }),
       ...(laps !== null && { fastestLaps: laps }),
-    };
+    }
 
     const order = sortBy
       ? {
@@ -98,72 +98,72 @@ export class TeamsController {
             [sortBy]: sortOrder,
           }),
         }
-      : undefined;
+      : undefined
 
     const teams = await this.teamsService.findMany({
       skip: skip,
       take: take,
       where: filters,
       orderBy: order,
-    });
+    })
 
-    return teams.map((team) => new TeamEntity(team));
+    return teams.map((team) => new TeamEntity(team))
   }
 
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Get(':teamID')
+  @Get(":teamID")
   async getTeamByID(@Param() params: GetTeamParams): Promise<TeamEntity> {
-    const { teamID } = params;
+    const { teamID } = params
 
-    const team = await this.teamsService.findOne({ id: teamID });
+    const team = await this.teamsService.findOne({ id: teamID })
     if (!team)
       throw new NotFoundException(
         `No team was found with the specified ID ${teamID}.`,
-      );
+      )
 
-    return new TeamEntity(team);
+    return new TeamEntity(team)
   }
 
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Post()
   async createTeam(@Body() createTeamDto: CreateTeamDto): Promise<TeamEntity> {
-    return new TeamEntity(await this.teamsService.create(createTeamDto));
+    return new TeamEntity(await this.teamsService.create(createTeamDto))
   }
 
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Patch(':teamID')
+  @Patch(":teamID")
   async updateTeam(
     @Param() params: GetTeamParams,
     @Body() updateTeamDto: UpdateTeamDto,
   ): Promise<TeamEntity> {
-    const { teamID } = params;
+    const { teamID } = params
 
     const team = await this.teamsService.update({
       data: updateTeamDto,
       where: { id: teamID },
-    });
+    })
     if (!team)
       throw new NotFoundException(
         `No team was found with the specified ID ${teamID}.`,
-      );
+      )
 
-    return new TeamEntity(team);
+    return new TeamEntity(team)
   }
 
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Delete(':teamID')
+  @Delete(":teamID")
   async deleteTeam(@Param() params: GetTeamParams): Promise<TeamEntity> {
-    const { teamID } = params;
+    const { teamID } = params
 
-    const team = await this.teamsService.remove({ id: teamID });
+    const team = await this.teamsService.remove({ id: teamID })
     if (!team)
       throw new NotFoundException(
         `No team was found with the specified ID ${teamID}.`,
-      );
+      )
 
-    return new TeamEntity(team);
+    return new TeamEntity(team)
   }
 }

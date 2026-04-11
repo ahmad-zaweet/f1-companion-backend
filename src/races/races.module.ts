@@ -1,10 +1,9 @@
-import { Module } from '@nestjs/common';
-import { PrismaModule } from 'nestjs-prisma';
-
-import { RacesService } from './races.service';
-import { RacesController } from './races.controller';
-import { CompetitionsService } from '../competitions/competitions.service';
-import { CircuitsService } from '../circuits/circuits.service';
+import { Module } from "@nestjs/common"
+import { PrismaModule } from "nestjs-prisma"
+import { CircuitsService } from "../circuits/circuits.service"
+import { CompetitionsService } from "../competitions/competitions.service"
+import { RacesController } from "./races.controller"
+import { RacesService } from "./races.service"
 
 @Module({
   imports: [PrismaModule],

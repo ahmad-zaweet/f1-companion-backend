@@ -1,51 +1,50 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Race, Status, Type } from '@prisma/client';
-import { Transform } from 'class-transformer';
-import Decimal from 'decimal.js';
-
-import { CompetitionEntity } from '../../competitions/entities/competition.entity';
-import { CircuitEntity } from '../../circuits/entities/circuit.entity';
-import { FastestLapEntity } from './fastestLap.entity';
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
+import { Race, Status, Type } from "@prisma/client"
+import { Transform } from "class-transformer"
+import Decimal from "decimal.js"
+import { CircuitEntity } from "../../circuits/entities/circuit.entity"
+import { CompetitionEntity } from "../../competitions/entities/competition.entity"
+import { FastestLapEntity } from "./fastestLap.entity"
 
 export class RaceEntity implements Partial<Race> {
   /**
    * Represents a RaceEntity.
    */
   constructor(partialRace: Partial<Race>) {
-    Object.assign(this, partialRace);
+    Object.assign(this, partialRace)
   }
 
   @ApiProperty()
-  id: number;
+  id: number
 
   @ApiPropertyOptional()
-  season?: number;
+  season?: number
 
   @ApiPropertyOptional()
-  type?: Type;
+  type?: Type
 
   @ApiPropertyOptional()
-  laps?: object;
+  laps?: object
 
   @ApiPropertyOptional()
   @Transform(({ value }) => Number(value))
-  distance?: Decimal;
+  distance?: Decimal
 
   @ApiPropertyOptional()
-  date?: Date;
+  date?: Date
 
   @ApiPropertyOptional()
-  weather?: string;
+  weather?: string
 
   @ApiPropertyOptional()
-  status?: Status;
+  status?: Status
 
   @ApiPropertyOptional({ type: () => CompetitionEntity })
-  competition: CompetitionEntity;
+  competition: CompetitionEntity
 
   @ApiPropertyOptional({ type: () => CircuitEntity })
-  circuit: CircuitEntity;
+  circuit: CircuitEntity
 
   @ApiPropertyOptional()
-  fastestLap: FastestLapEntity;
+  fastestLap: FastestLapEntity
 }

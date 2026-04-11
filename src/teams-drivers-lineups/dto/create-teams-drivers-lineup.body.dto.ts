@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from "@nestjs/swagger"
 import {
   IsDefined,
   IsInt,
@@ -6,14 +6,14 @@ import {
   IsPositive,
   Max,
   Min,
-} from 'class-validator';
-import { CURRENT_YEAR } from '../../_consts/constants';
+} from "class-validator"
+import { CURRENT_YEAR } from "../../_consts/constants"
 
 export class CreateTeamsDriversLineupBodyDto {
   @ApiProperty({
-    name: 'teamID',
+    name: "teamID",
     description:
-      'The unique identifier of the team to create a driver lineup for.',
+      "The unique identifier of the team to create a driver lineup for.",
     required: true,
     type: Number,
     minimum: 1,
@@ -23,12 +23,12 @@ export class CreateTeamsDriversLineupBodyDto {
   @IsNotEmpty()
   @IsInt()
   @IsPositive()
-  teamID: number;
+  teamID: number
 
   @ApiProperty({
-    name: 'driverID',
+    name: "driverID",
     description:
-      'The unique identifier of the driver to connect a team driver lineup for.',
+      "The unique identifier of the driver to connect a team driver lineup for.",
     required: true,
     type: Number,
     minimum: 1,
@@ -38,12 +38,12 @@ export class CreateTeamsDriversLineupBodyDto {
   @IsNotEmpty()
   @IsInt()
   @IsPositive()
-  driverID: number;
+  driverID: number
 
   @ApiProperty({
-    name: 'season',
+    name: "season",
     description:
-      'The year of the racing season for which the team and driver lineup is being created. Must be a year between 1900 and the current year.',
+      "The year of the racing season for which the team and driver lineup is being created. Must be a year between 1900 and the current year.",
     type: Number,
     minimum: 1900,
     maximum: CURRENT_YEAR,
@@ -54,5 +54,5 @@ export class CreateTeamsDriversLineupBodyDto {
   @IsPositive()
   @Min(1900)
   @Max(CURRENT_YEAR)
-  season: number;
+  season: number
 }

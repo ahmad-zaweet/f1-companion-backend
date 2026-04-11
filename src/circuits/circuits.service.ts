@@ -1,6 +1,6 @@
-import { Injectable } from '@nestjs/common';
-import { PrismaService } from 'nestjs-prisma';
-import { Circuit, Prisma } from '@prisma/client';
+import { Injectable } from "@nestjs/common"
+import { Circuit, Prisma } from "@prisma/client"
+import { PrismaService } from "nestjs-prisma"
 
 @Injectable()
 export class CircuitsService {
@@ -19,9 +19,9 @@ export class CircuitsService {
    * @returns {Promise<Circuit>} - A Promise that resolves to the created Circuit.
    */
   async create(createCircuitData: Prisma.CircuitCreateInput): Promise<Circuit> {
-    return this.prismaService.circuit.create({
+    return await this.prismaService.circuit.create({
       data: createCircuitData,
-    });
+    })
   }
 
   /**
@@ -38,14 +38,14 @@ export class CircuitsService {
    * @returns {Promise<Circuit[]>} - A Promise that resolves to an array of Circuit entities.
    */
   async findMany(params: {
-    skip?: number;
-    take?: number;
-    include?: Prisma.CircuitInclude;
-    cursor?: Prisma.CircuitWhereUniqueInput;
-    where?: Prisma.CircuitWhereInput;
-    orderBy?: Prisma.CircuitOrderByWithAggregationInput;
+    skip?: number
+    take?: number
+    include?: Prisma.CircuitInclude
+    cursor?: Prisma.CircuitWhereUniqueInput
+    where?: Prisma.CircuitWhereInput
+    orderBy?: Prisma.CircuitOrderByWithAggregationInput
   }): Promise<Circuit[]> {
-    return this.prismaService.circuit.findMany(params);
+    return await this.prismaService.circuit.findMany(params)
   }
 
   /**
@@ -58,10 +58,10 @@ export class CircuitsService {
    * @returns {Promise<Circuit | null>} - A Promise that resolves to the retrieved Circuit, or null if the Circuit does not exist.
    */
   async findOne(params: {
-    where: Prisma.CircuitWhereUniqueInput;
-    include?: Prisma.CircuitInclude;
+    where: Prisma.CircuitWhereUniqueInput
+    include?: Prisma.CircuitInclude
   }): Promise<Circuit | null> {
-    return this.prismaService.circuit.findUnique(params);
+    return await this.prismaService.circuit.findUnique(params)
   }
 
   /**
@@ -74,10 +74,10 @@ export class CircuitsService {
    * @returns {Promise<Circuit | null>} - A Promise that resolves to the updated Circuit, or null if the Circuit does not exist.
    */
   async update(params: {
-    data: Prisma.CircuitUpdateInput;
-    where: Prisma.CircuitWhereUniqueInput;
+    data: Prisma.CircuitUpdateInput
+    where: Prisma.CircuitWhereUniqueInput
   }): Promise<Circuit | null> {
-    return this.prismaService.circuit.update(params);
+    return await this.prismaService.circuit.update(params)
   }
 
   /**
@@ -88,8 +88,8 @@ export class CircuitsService {
    * @returns {Promise<Circuit>} - A Promise that resolves to the removed Circuit, or null if the Circuit does not exist.
    */
   async remove(params: {
-    where: Prisma.CircuitWhereUniqueInput;
+    where: Prisma.CircuitWhereUniqueInput
   }): Promise<Circuit | null> {
-    return this.prismaService.circuit.delete(params);
+    return await this.prismaService.circuit.delete(params)
   }
 }

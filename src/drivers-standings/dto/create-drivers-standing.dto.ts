@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
 import {
   IsDefined,
   IsInt,
@@ -8,11 +8,11 @@ import {
   IsPositive,
   Max,
   Min,
-} from 'class-validator';
+} from "class-validator"
 
 export class CreateDriversStandingDto {
   @ApiProperty({
-    description: 'The ID of the driver.',
+    description: "The ID of the driver.",
     example: 44,
     minimum: 1,
   })
@@ -20,10 +20,10 @@ export class CreateDriversStandingDto {
   @IsNotEmpty()
   @IsInt()
   @IsPositive()
-  driverID: number;
+  driverID: number
 
   @ApiProperty({
-    description: 'The season year.',
+    description: "The season year.",
     example: 2023,
     minimum: 1950,
     maximum: 2100,
@@ -33,17 +33,17 @@ export class CreateDriversStandingDto {
   @IsInt()
   @Min(1950)
   @Max(2100)
-  season: number;
+  season: number
 
-  @ApiProperty({ description: 'The ID of the team.', example: 9, minimum: 1 })
+  @ApiProperty({ description: "The ID of the team.", example: 9, minimum: 1 })
   @IsDefined()
   @IsNotEmpty()
   @IsInt()
   @IsPositive()
-  teamID: number;
+  teamID: number
 
   @ApiProperty({
-    description: 'Total points accumulated.',
+    description: "Total points accumulated.",
     example: 400.5,
     minimum: 0,
   })
@@ -51,10 +51,10 @@ export class CreateDriversStandingDto {
   @IsNotEmpty()
   @IsNumber()
   @Min(0)
-  points: number;
+  points: number
 
   @ApiProperty({
-    description: 'Number of wins in the season.',
+    description: "Number of wins in the season.",
     example: 10,
     minimum: 0,
   })
@@ -62,20 +62,20 @@ export class CreateDriversStandingDto {
   @IsNotEmpty()
   @IsInt()
   @Min(0)
-  wins: number;
+  wins: number
 
   @ApiPropertyOptional({
-    description: 'Points behind the leader.',
+    description: "Points behind the leader.",
     example: 50,
     minimum: 0,
   })
   @IsOptional()
   @IsInt()
   @Min(0)
-  behind: number | undefined;
+  behind: number | undefined
 
   @ApiProperty({
-    description: 'The standing position.',
+    description: "The standing position.",
     example: 1,
     minimum: 1,
   })
@@ -83,5 +83,5 @@ export class CreateDriversStandingDto {
   @IsNotEmpty()
   @IsInt()
   @IsPositive()
-  position: number;
+  position: number
 }

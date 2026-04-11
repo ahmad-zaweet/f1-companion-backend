@@ -1,5 +1,4 @@
-import { BaseGetEntitiesDto } from '../../base-dto/base-get-entities.dto';
-import { Prisma, Status, Type } from '@prisma/client';
+import { Prisma, Status, Type } from "@prisma/client"
 import {
   IsBoolean,
   IsDate,
@@ -11,88 +10,90 @@ import {
   IsString,
   Max,
   Min,
-} from 'class-validator';
+} from "class-validator"
+import { BaseGetEntitiesDto } from "../../base-dto/base-get-entities.dto"
 
-const columnsNames: string[] = Prisma.dmmf.datamodel.models
-  .find((model) => model.name === 'Race')!
-  .fields.map((field) => field.name);
+const columnsNames: string[] =
+  Prisma.dmmf.datamodel.models
+    .find((model) => model.name === "Race")
+    ?.fields.map((field) => field.name) ?? []
 
-const CURRENT_YEAR: number = new Date().getUTCFullYear();
+const CURRENT_YEAR: number = new Date().getUTCFullYear()
 
 export class GetRacesDto extends BaseGetEntitiesDto {
   @IsOptional()
   @IsBoolean()
-  includeCompetition: boolean = false;
+  includeCompetition: boolean = false
 
   @IsOptional()
   @IsBoolean()
-  includeCircuit: boolean = false;
+  includeCircuit: boolean = false
 
   @IsOptional()
   @IsBoolean()
-  includeFastestLap: boolean = true;
+  includeFastestLap: boolean = true
 
   @IsOptional()
   @IsInt()
   @Min(1900)
   @Max(CURRENT_YEAR)
-  season?: number;
+  season?: number
 
   @IsOptional()
   @IsInt()
   @Min(1900)
   @Max(CURRENT_YEAR)
-  seasonBefore?: number;
+  seasonBefore?: number
 
   @IsOptional()
   @IsInt()
   @Min(1900)
   @Max(CURRENT_YEAR)
-  seasonAfter?: number;
+  seasonAfter?: number
 
   @IsOptional()
   @IsString()
   @IsNotEmpty()
   @IsEnum(Type)
-  type?: Type;
+  type?: Type
 
   @IsOptional()
   @IsString()
   @IsNotEmpty()
   @IsEnum(Status)
-  status?: Status;
+  status?: Status
 
   @IsOptional()
   @IsInt()
   @Min(1)
   @Max(99_999.999)
-  distance?: number;
+  distance?: number
 
   @IsOptional()
   @IsInt()
   @Min(1)
   @Max(99_999.999)
-  distanceLessThan?: number;
+  distanceLessThan?: number
 
   @IsOptional()
   @IsInt()
   @Min(1)
   @Max(99_999.999)
-  distanceMoreThan?: number;
+  distanceMoreThan?: number
 
   @IsOptional()
   @IsDate()
-  date?: Date;
+  date?: Date
 
   @IsOptional()
   @IsDate()
-  dateAfter?: Date;
+  dateAfter?: Date
 
   @IsOptional()
   @IsDate()
-  dateBefore?: Date;
+  dateBefore?: Date
 
   @IsOptional()
   @IsIn(columnsNames)
-  sortBy?: string;
+  sortBy?: string
 }

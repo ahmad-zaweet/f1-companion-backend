@@ -1,50 +1,50 @@
-import { Competition } from '@prisma/client';
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { RaceEntity } from '@/races/entities/race.entity';
-import { CircuitEntity } from '@/circuits/entities/circuit.entity';
-import { IsPositive } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
+import { Competition } from "@prisma/client"
+import { IsPositive } from "class-validator"
+import { CircuitEntity } from "@/circuits/entities/circuit.entity"
+import { RaceEntity } from "@/races/entities/race.entity"
 
 export class CompetitionEntity implements Competition {
   constructor(competition: Competition) {
-    Object.assign(this, competition);
+    Object.assign(this, competition)
   }
 
   @ApiProperty({
-    description: 'Positive unique integer identifier for the competition.',
+    description: "Positive unique integer identifier for the competition.",
     uniqueItems: true,
     readOnly: true,
     example: 5,
   })
   @IsPositive()
-  id: number;
+  id: number
 
   @ApiProperty({
-    description: 'The official name of the competition.',
-    example: 'Netherlands Grand Prix',
+    description: "The official name of the competition.",
+    example: "Netherlands Grand Prix",
   })
-  name: string;
+  name: string
 
   @ApiPropertyOptional({
-    description: 'The country where the competition is held.',
-    example: 'Netherlands',
+    description: "The country where the competition is held.",
+    example: "Netherlands",
   })
-  country: string | null;
+  country: string | null
 
   @ApiPropertyOptional({
-    description: 'The city where the competition is held.',
-    example: 'Zandvoort',
+    description: "The city where the competition is held.",
+    example: "Zandvoort",
   })
-  city: string | null;
+  city: string | null
 
   @ApiPropertyOptional({
-    description: 'The details of the races associated with the competition.',
+    description: "The details of the races associated with the competition.",
     type: () => [RaceEntity],
   })
-  races: RaceEntity[];
+  races: RaceEntity[]
 
   @ApiPropertyOptional({
-    description: 'The details of the circuit associated with the competition.',
+    description: "The details of the circuit associated with the competition.",
     type: () => CircuitEntity,
   })
-  circuit: CircuitEntity;
+  circuit: CircuitEntity
 }

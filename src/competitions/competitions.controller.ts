@@ -10,7 +10,7 @@ import {
   Post,
   Query,
   UseGuards,
-} from '@nestjs/common';
+} from "@nestjs/common"
 import {
   ApiCookieAuth,
   ApiCreatedResponse,
@@ -21,28 +21,27 @@ import {
   ApiOperation,
   ApiParam,
   ApiTags,
-} from '@nestjs/swagger';
-
-import { CompetitionsService } from '@/competitions/competitions.service';
-import { AuthenticatedGuard } from '@/auth/auth-guards/authenticated.guard';
-import { GetCompetitionsDto } from '@/competitions/dto/get-competitions.query.dto';
-import { RolesGuard } from '../auth/roles.guard';
-import { CompetitionEntity } from './entities/competition.entity';
-import { GetCompetitionParams } from './dto/params/get-competiton.params';
-import { Roles } from '@/auth/roles.decorator';
-import { Role } from '@prisma/client';
-import { CreateCompetitionDto as CreateCompetitionBodyDto } from './dto/create-competition.dto';
-import { UpdateCompetitionDto } from './dto/update-competition.dto';
+} from "@nestjs/swagger"
+import { Competition, Role } from "@prisma/client"
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,
   NotFoundResponse,
-} from '@/_types/Responses';
-import { GetCompetitionQueryDto } from './dto/get-competition.query.dto';
+} from "@/_types/Responses"
+import { AuthenticatedGuard } from "@/auth/auth-guards/authenticated.guard"
+import { Roles } from "@/auth/roles.decorator"
+import { CompetitionsService } from "@/competitions/competitions.service"
+import { GetCompetitionsDto } from "@/competitions/dto/get-competitions.query.dto"
+import { RolesGuard } from "../auth/roles.guard"
+import { CreateCompetitionDto as CreateCompetitionBodyDto } from "./dto/create-competition.dto"
+import { GetCompetitionQueryDto } from "./dto/get-competition.query.dto"
+import { GetCompetitionParams } from "./dto/params/get-competiton.params"
+import { UpdateCompetitionDto } from "./dto/update-competition.dto"
+import { CompetitionEntity } from "./entities/competition.entity"
 
 @ApiCookieAuth()
-@ApiTags('Competitions')
-@Controller('competitions')
+@ApiTags("Competitions")
+@Controller("competitions")
 /**
  * Controller for managing competitions.
  *
@@ -72,23 +71,23 @@ export class CompetitionsController {
    */
 
   @ApiOperation({
-    summary: 'Create a new competition',
+    summary: "Create a new competition",
     description:
-      'This endpoint allows for the creation of a new competition with the provided data using HTTP `POST`.',
+      "This endpoint allows for the creation of a new competition with the provided data using HTTP `POST`.",
   })
   @ApiCreatedResponse({
     type: CompetitionEntity,
     description:
-      'The created competition that was created successfully with the provided data.',
+      "The created competition that was created successfully with the provided data.",
   })
   @ApiForbiddenResponse({
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated or does not have the required role.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated or does not have the required role.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error, and the message of the Internal Server Error (500) response that is returned when an unexpected condition was encountered and no more specific message is suitable.',
+      "A JSON object containing the status code, error, and the message of the Internal Server Error (500) response that is returned when an unexpected condition was encountered and no more specific message is suitable.",
   })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
@@ -99,11 +98,11 @@ export class CompetitionsController {
     try {
       return new CompetitionEntity(
         await this.competitionsService.create(createCompetitionDto),
-      );
+      )
     } catch {
       throw new InternalServerErrorException(
-        'An error occurred during creating the competition',
-      );
+        "An error occurred during creating the competition",
+      )
     }
   }
 
@@ -130,26 +129,26 @@ export class CompetitionsController {
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Get()
   @ApiOperation({
-    summary: 'Retrieves competitions based on the provided query parameters.',
+    summary: "Retrieves competitions based on the provided query parameters.",
     description:
-      'This endpoint allows to query competitions with various filters such as `country` and `city`. It supports pagination through `skip` and `take` parameters, and sorting via `sortBy` and `sortOrder` parameters. It is protected and requires authentication.',
+      "This endpoint allows to query competitions with various filters such as `country` and `city`. It supports pagination through `skip` and `take` parameters, and sorting via `sortBy` and `sortOrder` parameters. It is protected and requires authentication.",
   })
   @ApiOkResponse({
     type: [CompetitionEntity],
     description:
-      'An array of all `Competition` entries or an array of `Competition` entries based on the provided filters.',
+      "An array of all `Competition` entries or an array of `Competition` entries based on the provided filters.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response ' +
-      'that is returned when a user is not authorized to access this endpoint.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response " +
+      "that is returned when a user is not authorized to access this endpoint.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Internal Error (500) response ' +
-      'that is returned when an internal error occurred.',
+      "A JSON object containing the status code, error and the message of the Internal Error (500) response " +
+      "that is returned when an internal error occurred.",
   })
   async getCompetitions(
     @Query() query: GetCompetitionsDto,
@@ -164,19 +163,19 @@ export class CompetitionsController {
         sortOrder,
         includeCircuit,
         includeRaces,
-      } = query;
+      } = query
 
       const filters = {
         ...(city && { city: { contains: city, not: null } }),
         ...(country && { country: { contains: country, not: null } }),
-      };
+      }
       const order = sortBy
         ? {
             ...(sortBy && {
               [sortBy]: sortOrder,
             }),
           }
-        : undefined;
+        : undefined
 
       const competitions = await this.competitionsService.findMany({
         skip: skip,
@@ -187,14 +186,14 @@ export class CompetitionsController {
           circuit: includeCircuit,
         },
         orderBy: order,
-      });
+      })
       return competitions.map(
         (competition) => new CompetitionEntity(competition),
-      );
+      )
     } catch {
       throw new InternalServerErrorException(
-        'An error occurred while retrieving the competitions',
-      );
+        "An error occurred while retrieving the competitions",
+      )
     }
   }
 
@@ -213,45 +212,45 @@ export class CompetitionsController {
    */
 
   @ApiOperation({
-    summary: 'Retrieves a competition by its unique identifier.',
+    summary: "Retrieves a competition by its unique identifier.",
     description:
-      'This endpoint fetches a competition by its unique identifier. It supports the ability to include additional details about the related races details and related circuit details. This endpoint is protected and requires authentication.',
+      "This endpoint fetches a competition by its unique identifier. It supports the ability to include additional details about the related races details and related circuit details. This endpoint is protected and requires authentication.",
   })
   @ApiParam({
-    name: 'competitionID',
+    name: "competitionID",
     required: true,
     allowEmptyValue: false,
-    style: 'simple',
+    style: "simple",
     type: Number,
-    description: 'The unique identifier of the competition to be retrieved.',
+    description: "The unique identifier of the competition to be retrieved.",
   })
   @ApiOkResponse({
     type: CompetitionEntity,
-    description: 'The competition that matches the specified ID.',
+    description: "The competition that matches the specified ID.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.",
   })
   @ApiNotFoundResponse({
     type: NotFoundResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Not Found (404) response ' +
-      'in case no competition matching the specified ID exists.',
+      "A JSON object containing the status code, error and the message of the Not Found (404) response " +
+      "in case no competition matching the specified ID exists.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error, and the message of the Internal Server Error (500) response that is returned when an unexpected condition was encountered and no more specific message is suitable.',
+      "A JSON object containing the status code, error, and the message of the Internal Server Error (500) response that is returned when an unexpected condition was encountered and no more specific message is suitable.",
   })
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Get(':competitionID')
+  @Get(":competitionID")
   async getCompetitionByID(
     @Param() params: GetCompetitionParams,
     @Query() query: GetCompetitionQueryDto,
   ): Promise<CompetitionEntity> {
-    let competition;
+    let competition: Competition | null
     try {
       competition = await this.competitionsService.findOne({
         where: {
@@ -261,18 +260,18 @@ export class CompetitionsController {
           races: query.includeRaces,
           circuit: query.includeCircuit,
         },
-      });
+      })
     } catch {
       throw new InternalServerErrorException(
         `An error occurred in retrieving a competition that matches the specified ID ${params.competitionID}`,
-      );
+      )
     }
     if (!competition) {
       throw new NotFoundException(
         `No competition was found with the specified ID '${params.competitionID}'`,
-      );
+      )
     }
-    return new CompetitionEntity(competition);
+    return new CompetitionEntity(competition)
   }
 
   /**
@@ -293,51 +292,51 @@ export class CompetitionsController {
    */
 
   @ApiOperation({
-    summary: 'Updates an existing competition by its unique identifier.',
+    summary: "Updates an existing competition by its unique identifier.",
     description:
-      'This endpoint allows for the update of an existing competition with the provided data. This operation is restricted to users with `ADMIN` roles and requires authentication.',
+      "This endpoint allows for the update of an existing competition with the provided data. This operation is restricted to users with `ADMIN` roles and requires authentication.",
   })
   @ApiParam({
-    name: 'competitionID',
+    name: "competitionID",
     type: Number,
     required: true,
     allowEmptyValue: false,
-    style: 'simple',
-    description: 'The unique identifier an existing competition to be updated.',
+    style: "simple",
+    description: "The unique identifier an existing competition to be updated.",
   })
   @ApiOkResponse({
     type: CompetitionEntity,
     description:
-      'The competition has been successfully updated with the specified data.',
+      "The competition has been successfully updated with the specified data.",
   })
   @ApiNotFoundResponse({
-    description: 'The competition with the specified ID was not found.',
+    description: "The competition with the specified ID was not found.",
   })
   @ApiForbiddenResponse({
     description:
-      'Forbidden. The user is not authorized to perform this action.',
+      "Forbidden. The user is not authorized to perform this action.",
   })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Patch(':competitionID')
+  @Patch(":competitionID")
   async updateCompetition(
     @Param() params: GetCompetitionParams,
     @Body() updateCompetitionDto: UpdateCompetitionDto,
   ): Promise<CompetitionEntity> {
-    const { competitionID } = params;
+    const { competitionID } = params
     const competition = await this.competitionsService.update({
       data: updateCompetitionDto,
       where: {
         id: competitionID,
       },
-    });
+    })
 
     if (!competition)
       throw new NotFoundException(
         `No competition was found with the specified ID '${competitionID}'`,
-      );
+      )
 
-    return new CompetitionEntity(competition);
+    return new CompetitionEntity(competition)
   }
 
   /**
@@ -356,60 +355,60 @@ export class CompetitionsController {
    */
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Delete(':competitionID')
+  @Delete(":competitionID")
   @ApiOperation({
-    summary: 'Delete a competition',
+    summary: "Delete a competition",
     description:
-      'Deletes a competition with the specified unique identifier. This operation is restricted to users with `ADMIN` roles and requires authentication.',
+      "Deletes a competition with the specified unique identifier. This operation is restricted to users with `ADMIN` roles and requires authentication.",
   })
   @ApiParam({
-    name: 'competitionID',
+    name: "competitionID",
     type: Number,
     allowEmptyValue: false,
-    style: 'simple',
+    style: "simple",
     required: true,
-    description: 'The unique identifier of the competition to delete.',
+    description: "The unique identifier of the competition to delete.",
   })
   @ApiOkResponse({
     type: CompetitionEntity,
     description:
-      'The competition that matches the specified unique identifer has been successfully deleted.',
+      "The competition that matches the specified unique identifer has been successfully deleted.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error, and the message of the Forbidden (403) response in case the user is not authenticated or does not have the required role.',
+      "A JSON object containing the status code, error, and the message of the Forbidden (403) response in case the user is not authenticated or does not have the required role.",
   })
   @ApiNotFoundResponse({
     type: NotFoundResponse,
     description:
-      'A JSON object containing the status code, error, and the message of the Not Found (404) response in case no competition matching the provided competition ID was found.',
+      "A JSON object containing the status code, error, and the message of the Not Found (404) response in case no competition matching the provided competition ID was found.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorException,
     description:
-      'A JSON object containing the status code, error, and the message of the Internal Server Error (500) response that is returned when an unexpected condition was encountered.',
+      "A JSON object containing the status code, error, and the message of the Internal Server Error (500) response that is returned when an unexpected condition was encountered.",
   })
   async deleteCompetition(
     @Param() params: GetCompetitionParams,
   ): Promise<CompetitionEntity> {
-    const { competitionID } = params;
-    let competition;
+    const { competitionID } = params
+    let competition: Competition | null
     try {
       competition = await this.competitionsService.remove({
         id: competitionID,
-      });
+      })
     } catch {
       throw new InternalServerErrorException(
         `An error occurred during the deletion process for the competition. ` +
           `Failed to delete the competition with the ID ${competitionID}.`,
-      );
+      )
     }
 
     if (!competition)
       throw new NotFoundException(
         `No competition was found with the specified ID '${competitionID}'`,
-      );
-    return new CompetitionEntity(competition);
+      )
+    return new CompetitionEntity(competition)
   }
 }

@@ -12,10 +12,8 @@ variables:
 include:
   - local: '.gitlab/ci/code-quality.yml'
   - local: '.gitlab/ci/docker-build.yml'
-  - local: '.gitlab/ci/security.yml'
 
 stages:
   - quality
-  - security
   - build
   - scan

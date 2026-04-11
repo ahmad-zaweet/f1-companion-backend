@@ -9,23 +9,22 @@ import {
   Post,
   Query,
   UseGuards,
-} from '@nestjs/common';
+} from "@nestjs/common"
+import { Prisma, Role } from "@prisma/client"
+import { AuthenticatedGuard } from "../auth/auth-guards/authenticated.guard"
+import { Roles } from "../auth/roles.decorator"
+import { RolesGuard } from "../auth/roles.guard"
+import { CircuitsService } from "../circuits/circuits.service"
+import { CompetitionsService } from "../competitions/competitions.service"
+import { CreateRaceDto } from "./dto/create-race.dto"
+import { GetRaceDto } from "./dto/get-race.dto"
+import { GetRacesDto } from "./dto/get-races.dto"
+import { GetRaceParams } from "./dto/params/get-race.params"
+import { UpdateRaceDto } from "./dto/update-race.dto"
+import { RaceEntity } from "./entities/race.entity"
+import { RacesService } from "./races.service"
 
-import { RacesService } from './races.service';
-import { CreateRaceDto } from './dto/create-race.dto';
-import { CircuitsService } from '../circuits/circuits.service';
-import { CompetitionsService } from '../competitions/competitions.service';
-import { AuthenticatedGuard } from '../auth/auth-guards/authenticated.guard';
-import { RolesGuard } from '../auth/roles.guard';
-import { Prisma, Role } from '@prisma/client';
-import { Roles } from '../auth/roles.decorator';
-import { RaceEntity } from './entities/race.entity';
-import { GetRacesDto } from './dto/get-races.dto';
-import { GetRaceParams } from './dto/params/get-race.params';
-import { GetRaceDto } from './dto/get-race.dto';
-import { UpdateRaceDto } from './dto/update-race.dto';
-
-@Controller('races')
+@Controller("races")
 export class RacesController {
   /**
    * Controller responsible for handling race-related requests.
@@ -68,7 +67,7 @@ export class RacesController {
       dateAfter,
       sortBy,
       sortOrder,
-    } = query;
+    } = query
 
     const raceSeason =
       seasonBefore || seasonAfter
@@ -76,7 +75,7 @@ export class RacesController {
             ...(seasonBefore && { lt: seasonBefore }),
             ...(seasonAfter && { gt: seasonAfter }),
           }
-        : season;
+        : season
 
     const raceDistance =
       distanceLessThan || distanceMoreThan
@@ -84,7 +83,7 @@ export class RacesController {
             ...(distanceLessThan && { lt: distanceLessThan }),
             ...(distanceMoreThan && { gt: distanceMoreThan }),
           }
-        : distance;
+        : distance
 
     const raceDate =
       dateBefore || dateAfter
@@ -92,7 +91,7 @@ export class RacesController {
             ...(dateBefore && { lt: dateBefore }),
             ...(dateAfter && { gt: dateAfter }),
           }
-        : date;
+        : date
 
     const filters = {
       ...(type && { type: type }),
@@ -100,7 +99,7 @@ export class RacesController {
       ...(raceSeason && { season: raceSeason }),
       ...(raceDistance && { distance: raceDistance }),
       ...(raceDate && { date: raceDate }),
-    };
+    }
 
     const order = sortBy
       ? {
@@ -108,7 +107,7 @@ export class RacesController {
             [sortBy]: sortOrder,
           }),
         }
-      : undefined;
+      : undefined
 
     const includeLap = includeFastestLap
       ? {
@@ -118,7 +117,7 @@ export class RacesController {
             },
           }),
         }
-      : includeFastestLap;
+      : includeFastestLap
 
     const races = await this.racesService.findMany({
       skip: skip,
@@ -130,19 +129,19 @@ export class RacesController {
         circuit: includeCircuit,
         fastestLap: includeLap,
       },
-    });
+    })
 
-    return races.map((race) => new RaceEntity(race));
+    return races.map((race) => new RaceEntity(race))
   }
 
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Get(':raceID')
+  @Get(":raceID")
   async getRaceById(
     @Param() params: GetRaceParams,
     @Query() query: GetRaceDto,
   ): Promise<RaceEntity> {
-    const { raceID } = params;
-    const { includeCompetition, includeCircuit, includeFastestLap } = query;
+    const { raceID } = params
+    const { includeCompetition, includeCircuit, includeFastestLap } = query
 
     const race = await this.racesService.findOne({
       where: {
@@ -157,14 +156,14 @@ export class RacesController {
           },
         },
       },
-    });
+    })
     if (!race) {
       throw new NotFoundException(
         `No race was found with the specified ID ${raceID}.`,
-      );
+      )
     }
 
-    return new RaceEntity(race);
+    return new RaceEntity(race)
   }
 
   @Roles(Role.ADMIN)
@@ -172,27 +171,27 @@ export class RacesController {
   @Post()
   async createRace(@Body() createRaceDto: CreateRaceDto): Promise<RaceEntity> {
     const { competitionID, circuitID, fastestLap, laps, ...rest } =
-      createRaceDto;
+      createRaceDto
 
     const competition = await this.competitionsService.findOne({
       where: {
         id: competitionID,
       },
-    });
+    })
     if (!competition)
       throw new NotFoundException(
         `No competition was found matching the specified competition ID ${competitionID}.`,
-      );
+      )
 
     const circuit = await this.circuitsService.findOne({
       where: {
         id: circuitID,
       },
-    });
+    })
     if (!circuit)
       throw new NotFoundException(
         `No circuit was found matching the specified circuit ID ${circuitID}.`,
-      );
+      )
 
     const createdRace = await this.racesService.create({
       laps: <Prisma.JsonObject>(<unknown>laps),
@@ -213,21 +212,21 @@ export class RacesController {
         },
       },
       ...rest,
-    });
+    })
 
-    return new RaceEntity(createdRace);
+    return new RaceEntity(createdRace)
   }
 
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Patch(':raceID')
+  @Patch(":raceID")
   async updateRace(
     @Param() params: GetRaceParams,
     @Body() updateRaceDto: UpdateRaceDto,
   ): Promise<RaceEntity> {
-    const { raceID } = params;
+    const { raceID } = params
 
-    const { laps, fastestLap, ...rest } = updateRaceDto;
+    const { laps, fastestLap, ...rest } = updateRaceDto
     const race = await this.racesService.update({
       data: {
         laps: laps as unknown as Prisma.JsonObject,
@@ -237,33 +236,33 @@ export class RacesController {
       where: {
         id: raceID,
       },
-    });
+    })
 
     if (!race) {
       throw new NotFoundException(
         `No race was found with the specified ID ${raceID}.`,
-      );
+      )
     }
 
-    return new RaceEntity(race);
+    return new RaceEntity(race)
   }
 
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Delete(':raceID')
+  @Delete(":raceID")
   async deleteRace(@Param() params: GetRaceParams): Promise<RaceEntity> {
-    const { raceID } = params;
+    const { raceID } = params
 
     const race = await this.racesService.remove({
       id: raceID,
-    });
+    })
 
     if (!race) {
       throw new NotFoundException(
         `No race was found with the specified ID ${raceID}.`,
-      );
+      )
     }
 
-    return new RaceEntity(race);
+    return new RaceEntity(race)
   }
 }

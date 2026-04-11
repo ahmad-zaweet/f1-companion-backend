@@ -3,8 +3,7 @@
 
 echo "Running pre-commit hook..."
 
-# Run linting and formatting
-npm run format
-npm run lint
+# Run linting and formatting with Biome
+npx @biomejs/biome check --write
 
 echo "Pre-commit hook finished."

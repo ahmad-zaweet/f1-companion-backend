@@ -1,18 +1,18 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { TeamsStandingsService } from './teams-standings.service';
+import { Test, TestingModule } from "@nestjs/testing"
+import { TeamsStandingsService } from "./teams-standings.service"
 
-describe('TeamsStandingsService', () => {
-  let service: TeamsStandingsService;
+describe("TeamsStandingsService", () => {
+  let service: TeamsStandingsService
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       providers: [TeamsStandingsService],
-    }).compile();
+    }).compile()
 
-    service = module.get<TeamsStandingsService>(TeamsStandingsService);
-  });
+    service = module.get<TeamsStandingsService>(TeamsStandingsService)
+  })
 
-  it('should be defined', () => {
-    expect(service).toBeDefined();
-  });
-});
+  it("should be defined", () => {
+    expect(service).toBeDefined()
+  })
+})

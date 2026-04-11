@@ -1,7 +1,7 @@
-import { Inject, Injectable, Logger, LoggerService } from '@nestjs/common';
-import { PrismaService } from 'nestjs-prisma';
-import { Prisma, User } from '@prisma/client';
-import * as argon2 from 'argon2';
+import { Inject, Injectable, Logger, LoggerService } from "@nestjs/common"
+import { Prisma, User } from "@prisma/client"
+import * as argon2 from "argon2"
+import { PrismaService } from "nestjs-prisma"
 
 /**
  * Service responsible for handling user-related operations such as creating, finding, updating, and deleting users.
@@ -24,49 +24,49 @@ export class UsersService {
    */
 
   async createUser(createUserData: Prisma.UserCreateInput): Promise<User> {
-    const { username, password, name, role } = createUserData;
-    const hashedPassword = await argon2.hash(password);
+    const { username, password, name, role } = createUserData
+    const hashedPassword = await argon2.hash(password)
     this.loggerService.log(
       `Password hashing complete for user: ${username}.`,
       UsersService.name,
-    );
+    )
 
     createUserData = {
       username: username,
       password: hashedPassword,
       name: name,
       role: role,
-    };
+    }
 
     try {
       this.loggerService.log(
         `Creating a new user with username: ${createUserData.username}`,
         UsersService.name,
-      );
+      )
 
       const newUser = await this.prismaService.user.create({
         data: createUserData,
-      });
+      })
       this.loggerService.log(
         `User created successfully: ${newUser.username}`,
         UsersService.name,
-      );
-      return newUser;
+      )
+      return newUser
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError) {
-        if (error.code === 'P2002') {
+        if (error.code === "P2002") {
           this.loggerService.warn(
             `Cannot create user due to a unique constraint violation, a new user cannot be created with the provided username ${username}.`,
             UsersService.name,
-          );
-          throw error;
+          )
+          throw error
         }
       }
       this.loggerService.error(
         `An unknown error occurred in creating the user with the provided data.`,
         UsersService.name,
-      );
-      throw error;
+      )
+      throw error
     }
   }
 
@@ -83,27 +83,27 @@ export class UsersService {
    * @throws {any} Throws an error if there is an issue while fetching multiple users.
    */
   async findMany(params: {
-    skip?: number;
-    take?: number;
-    cursor?: Prisma.UserWhereUniqueInput;
-    where?: Prisma.UserWhereInput;
-    orderBy?: Prisma.UserOrderByWithAggregationInput;
+    skip?: number
+    take?: number
+    cursor?: Prisma.UserWhereUniqueInput
+    where?: Prisma.UserWhereInput
+    orderBy?: Prisma.UserOrderByWithAggregationInput
   }): Promise<User[]> {
-    const { skip, take, cursor, where, orderBy } = params;
+    const { skip, take, cursor, where, orderBy } = params
     try {
-      return this.prismaService.user.findMany({
+      return await this.prismaService.user.findMany({
         skip,
         take,
         cursor,
         where,
         orderBy,
-      });
+      })
     } catch (error) {
       this.loggerService.error(
-        'An error occurred in fetching multiple users.',
+        "An error occurred in fetching multiple users.",
         UsersService.name,
-      );
-      throw error;
+      )
+      throw error
     }
   }
 
@@ -118,15 +118,15 @@ export class UsersService {
     userWhereUniqueInput: Prisma.UserWhereUniqueInput,
   ): Promise<User | null> {
     try {
-      return this.prismaService.user.findUnique({
+      return await this.prismaService.user.findUnique({
         where: userWhereUniqueInput,
-      });
+      })
     } catch (error) {
       this.loggerService.error(
-        'An error occurred when fetching a single user based on the unique constraints.',
+        "An error occurred when fetching a single user based on the unique constraints.",
         UsersService.name,
-      );
-      throw error;
+      )
+      throw error
     }
   }
 
@@ -141,16 +141,16 @@ export class UsersService {
    * @throws {any} Throws an error if there is an issue while updating the user.
    */
   async updateUser(params: {
-    data: Prisma.UserUpdateInput;
-    where: Prisma.UserWhereUniqueInput;
+    data: Prisma.UserUpdateInput
+    where: Prisma.UserWhereUniqueInput
   }): Promise<User | null> {
     try {
-      return this.prismaService.user.update(params);
+      return await this.prismaService.user.update(params)
     } catch (error) {
       this.loggerService.error(
-        'An error occurred when attempting to update the specified user.',
-      );
-      throw error;
+        "An error occurred when attempting to update the specified user.",
+      )
+      throw error
     }
   }
 
@@ -164,13 +164,13 @@ export class UsersService {
    */
   async deleteUser(where: Prisma.UserWhereUniqueInput): Promise<User | null> {
     try {
-      return this.prismaService.user.delete({ where });
+      return await this.prismaService.user.delete({ where })
     } catch (error) {
       this.loggerService.error(
-        'An error occurred when attempting to delete user.',
+        "An error occurred when attempting to delete user.",
         UsersService.name,
-      );
-      throw error;
+      )
+      throw error
     }
   }
 }

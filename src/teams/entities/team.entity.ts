@@ -1,60 +1,60 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Team } from '@prisma/client';
-import { Transform } from 'class-transformer';
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
+import { Team } from "@prisma/client"
+import { Transform } from "class-transformer"
 
 interface HighestRaceFinish {
-  position: number;
-  number: number;
+  position: number
+  number: number
 }
 
 export class TeamEntity implements Partial<Team> {
   constructor(partialTeam: Partial<Team>) {
-    Object.assign(this, partialTeam);
+    Object.assign(this, partialTeam)
   }
 
   @ApiProperty()
-  id: number;
+  id: number
 
   @ApiPropertyOptional()
-  name?: string;
+  name?: string
 
   @ApiPropertyOptional()
-  base?: string;
+  base?: string
 
   @ApiPropertyOptional()
-  firstTeamEntry?: number;
+  firstTeamEntry?: number
 
   @ApiPropertyOptional()
-  worldChampionships?: number;
+  worldChampionships?: number
 
   @ApiPropertyOptional()
-  polePositions?: number;
+  polePositions?: number
 
   @ApiPropertyOptional()
-  fastestLaps?: number;
+  fastestLaps?: number
 
   @ApiPropertyOptional()
-  president?: string;
+  president?: string
 
   @ApiPropertyOptional()
-  director?: string;
+  director?: string
 
   @ApiPropertyOptional()
-  technicalManager?: string;
+  technicalManager?: string
 
   @ApiPropertyOptional()
-  chassis?: string;
+  chassis?: string
 
   @ApiPropertyOptional()
-  engine?: string;
+  engine?: string
 
   @ApiPropertyOptional()
-  tyres?: string;
+  tyres?: string
 
   @ApiPropertyOptional()
   @Transform(
     ({ value }: { value: HighestRaceFinish }) =>
       `${value.position}(x${value.number})`,
   )
-  highestRaceFinish?: string;
+  highestRaceFinish?: string
 }

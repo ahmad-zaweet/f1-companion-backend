@@ -1,6 +1,6 @@
-import { Inject, Injectable, Logger, LoggerService } from '@nestjs/common';
-import { Prisma, Team } from '@prisma/client';
-import { PrismaService } from 'nestjs-prisma';
+import { Inject, Injectable, Logger, LoggerService } from "@nestjs/common"
+import { Prisma, Team } from "@prisma/client"
+import { PrismaService } from "nestjs-prisma"
 
 /**
  * Service responsible for handling CRUD operations related to teams.
@@ -26,30 +26,30 @@ export class TeamsService {
       this.loggerService.log(
         `Creating a new team with name: ${createTeamData.name}`,
         TeamsService.name,
-      );
+      )
       const newTeam = await this.prismaService.team.create({
         data: createTeamData,
-      });
+      })
       this.loggerService.log(
         `Team created successfully: ${newTeam.name}.`,
         TeamsService.name,
-      );
-      return newTeam;
+      )
+      return newTeam
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError) {
-        if (error.code === 'P2002') {
+        if (error.code === "P2002") {
           this.loggerService.warn(
             `Cannot create team due to a unique constraint violation, a new team cannot be created with the provided name ${createTeamData.name}.`,
             TeamsService.name,
-          );
-          throw error;
+          )
+          throw error
         }
       }
       this.loggerService.error(
         `An unknown error occurred in creating the team with the provided data.`,
         TeamsService.name,
-      );
-      throw error;
+      )
+      throw error
     }
   }
 
@@ -66,20 +66,20 @@ export class TeamsService {
    * @throws {any} Throws an error if there is an issue while fetching multiple teams.
    */
   async findMany(params: {
-    skip?: number;
-    take?: number;
-    cursor?: Prisma.TeamWhereUniqueInput;
-    where?: Prisma.TeamWhereInput;
-    orderBy?: Prisma.TeamOrderByWithAggregationInput;
+    skip?: number
+    take?: number
+    cursor?: Prisma.TeamWhereUniqueInput
+    where?: Prisma.TeamWhereInput
+    orderBy?: Prisma.TeamOrderByWithAggregationInput
   }): Promise<Team[]> {
     try {
-      return this.prismaService.team.findMany(params);
+      return await this.prismaService.team.findMany(params)
     } catch (error) {
       this.loggerService.error(
-        'An error occurred in fetching multiple teams with the provided filters.',
+        "An error occurred in fetching multiple teams with the provided filters.",
         TeamsService.name,
-      );
-      throw error;
+      )
+      throw error
     }
   }
 
@@ -92,17 +92,16 @@ export class TeamsService {
   async findOne(
     teamWhereUniqueInput: Prisma.TeamWhereUniqueInput,
   ): Promise<Team | null> {
-    // return this.prismaService.team.findUnique({ where: teamWhereUniqueInput });
     try {
-      return this.prismaService.team.findUnique({
+      return await this.prismaService.team.findUnique({
         where: teamWhereUniqueInput,
-      });
+      })
     } catch (error) {
       this.loggerService.error(
-        'An error occurred when fetching a single team based on the unique constraints.',
+        "An error occurred when fetching a single team based on the unique constraints.",
         TeamsService.name,
-      );
-      throw error;
+      )
+      throw error
     }
   }
 
@@ -116,17 +115,16 @@ export class TeamsService {
    * @throws {any} Throws an error if there is an issue while updating the team.
    */
   async update(params: {
-    data: Prisma.TeamUpdateInput;
-    where: Prisma.TeamWhereUniqueInput;
+    data: Prisma.TeamUpdateInput
+    where: Prisma.TeamWhereUniqueInput
   }): Promise<Team | null> {
-    // return this.prismaService.team.update(params);
     try {
-      return this.prismaService.team.update(params);
+      return await this.prismaService.team.update(params)
     } catch (error) {
       this.loggerService.error(
-        'An error occurred when attempting to update the specified team.',
-      );
-      throw error;
+        "An error occurred when attempting to update the specified team.",
+      )
+      throw error
     }
   }
 
@@ -139,6 +137,6 @@ export class TeamsService {
    * @throws {any} Throws an error if there is an issue while removing the team.
    */
   async remove(where: Prisma.TeamWhereUniqueInput): Promise<Team | null> {
-    return this.prismaService.team.delete({ where });
+    return await this.prismaService.team.delete({ where })
   }
 }

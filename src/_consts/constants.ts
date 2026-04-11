@@ -1,1 +1,1 @@
-export const CURRENT_YEAR: number = new Date().getFullYear();
+export const CURRENT_YEAR: number = new Date().getFullYear()

@@ -1,8 +1,8 @@
 import { Test, TestingModule } from "@nestjs/testing"
 import { when } from "jest-when"
-import { Competition } from "@/generated/prisma"
-import { PrismaService } from "../common/prisma.service"
-import { CompetitionsService } from "./competitions.service"
+import { PrismaService } from "@/common/prisma.service"
+import { CompetitionsService } from "@/competitions/competitions.service"
+import { Competition } from "@/generated/prisma/client"
 
 const testCompetition: Competition = {
   id: 1,
@@ -73,7 +73,7 @@ describe("CompetitionsService", () => {
         CompetitionsService,
         {
           provide: PrismaService,
-          useValue: dbMock,
+          useValue: { client: dbMock },
         },
       ],
     }).compile()

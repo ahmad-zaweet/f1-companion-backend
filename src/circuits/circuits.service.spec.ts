@@ -302,7 +302,7 @@ describe("CircuitsService", () => {
       providers: [
         {
           provide: PrismaService,
-          useValue: db,
+          useValue: { client: db },
         },
         CircuitsService,
       ],

@@ -1,6 +1,6 @@
 import { Inject, Injectable, Logger, LoggerService } from "@nestjs/common"
+import { PrismaService } from "@/common/prisma.service"
 import { Prisma, Team } from "@/generated/prisma/client"
-import { PrismaService } from "../common/prisma.service"
 
 /**
  * Service responsible for handling CRUD operations related to teams.

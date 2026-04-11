@@ -3,6 +3,7 @@
 # F1® Companion Backend API
 
 [![pipeline status](https://gitlab.com/AhmadZaweet/f1-companion-backend/badges/main/pipeline.svg)](https://gitlab.com/AhmadZaweet/f1-companion-backend/-/commits/main)
+[![coverage report](https://gitlab.com/AhmadZaweet/f1-companion-backend/badges/main/coverage.svg)](https://gitlab.com/AhmadZaweet/f1-companion-backend/-/commits/main)
 
 ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
@@ -215,10 +216,10 @@ This project includes a variety of scripts to help with development, testing, an
 | Command               | Description                                     |
 | --------------------- | ----------------------------------------------- |
 | `npm run build`       | Build the application for production.           |
-| `npm run format`      | Format the codebase using Prettier.             |
+| `npm run format`      | Format the codebase using Biome.             |
 | `npm run start:dev`   | Start in development mode with hot-reloading.   |
 | `npm run start:prod`  | Start the built application in production mode. |
-| `npm run lint`        | Lint the codebase using ESLint.                 |
+| `npm run lint`        | Lint the codebase using Biome.                 |
 | `npm run test`        | Run all unit tests.                             |
 | `npm run test:e2e`    | Run all end-to-end tests.                       |
 | `npm run test:cov`    | Generate a test coverage report.                |
@@ -240,6 +241,8 @@ npm run test:e2e
 # Get a test coverage report
 npm run test:cov
 ```
+
+The CI pipeline enforces a minimum **50% coverage threshold** across statements, branches, functions, and lines. Pull requests that drop coverage below this threshold will fail the pipeline.
 
 ## 📄 API Documentation
 

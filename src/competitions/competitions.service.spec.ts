@@ -1,7 +1,7 @@
 import { Test, TestingModule } from "@nestjs/testing"
-import { Competition } from "@prisma/client"
 import { when } from "jest-when"
-import { PrismaService } from "nestjs-prisma"
+import { Competition } from "@/generated/prisma"
+import { PrismaService } from "../common/prisma.service"
 import { CompetitionsService } from "./competitions.service"
 
 const testCompetition: Competition = {

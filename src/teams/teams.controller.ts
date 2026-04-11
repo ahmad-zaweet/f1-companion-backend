@@ -10,7 +10,7 @@ import {
   Query,
   UseGuards,
 } from "@nestjs/common"
-import { Role } from "@prisma/client"
+import { Role } from "@/generated/prisma/enums"
 import { AuthenticatedGuard } from "../auth/auth-guards/authenticated.guard"
 import { Roles } from "../auth/roles.decorator"
 import { RolesGuard } from "../auth/roles.guard"

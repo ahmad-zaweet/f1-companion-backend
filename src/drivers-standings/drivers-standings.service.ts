@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common"
-import { DriverStandings, Prisma } from "@prisma/client"
-import { PrismaService } from "nestjs-prisma"
+import { DriverStandings, Prisma } from "@/generated/prisma/client"
+import { PrismaService } from "../common/prisma.service"
 
 @Injectable()
 /**
@@ -24,7 +24,7 @@ export class DriversStandingsService {
   async create(
     createDriversStandingData: Prisma.DriverStandingsCreateInput,
   ): Promise<DriverStandings> {
-    return await this.prismaService.driverStandings.create({
+    return await this.prismaService.client.driverStandings.create({
       data: createDriversStandingData,
     })
   }
@@ -50,7 +50,7 @@ export class DriversStandingsService {
     where?: Prisma.DriverStandingsWhereInput
     orderBy?: Prisma.DriverStandingsOrderByWithAggregationInput
   }): Promise<DriverStandings[]> {
-    return await this.prismaService.driverStandings.findMany(params)
+    return await this.prismaService.client.driverStandings.findMany(params)
   }
 
   /**
@@ -66,7 +66,7 @@ export class DriversStandingsService {
     where: Prisma.DriverStandingsWhereUniqueInput
     include?: Prisma.DriverStandingsInclude
   }): Promise<DriverStandings | null> {
-    return await this.prismaService.driverStandings.findUnique(params)
+    return await this.prismaService.client.driverStandings.findUnique(params)
   }
 
   /**
@@ -82,7 +82,7 @@ export class DriversStandingsService {
     data: Prisma.DriverStandingsUpdateInput
     where: Prisma.DriverStandingsWhereUniqueInput
   }): Promise<DriverStandings | null> {
-    return await this.prismaService.driverStandings.update(params)
+    return await this.prismaService.client.driverStandings.update(params)
   }
 
   /**
@@ -95,6 +95,6 @@ export class DriversStandingsService {
   async remove(params: {
     where: Prisma.DriverStandingsWhereUniqueInput
   }): Promise<DriverStandings | null> {
-    return await this.prismaService.driverStandings.delete(params)
+    return await this.prismaService.client.driverStandings.delete(params)
   }
 }

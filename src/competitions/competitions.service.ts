@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common"
-import { Competition, Prisma } from "@prisma/client"
-import { PrismaService } from "nestjs-prisma"
+import { PrismaService } from "@/common/prisma.service"
+import { Competition, Prisma } from "@/generated/prisma/client"
 
 @Injectable()
 export class CompetitionsService {
@@ -9,7 +9,7 @@ export class CompetitionsService {
   async create(
     createCompetitionData: Prisma.CompetitionCreateInput,
   ): Promise<Competition> {
-    return await this.prismaService.competition.create({
+    return await this.prismaService.client.competition.create({
       data: createCompetitionData,
     })
   }
@@ -22,26 +22,26 @@ export class CompetitionsService {
     where?: Prisma.CompetitionWhereInput
     orderBy?: Prisma.CompetitionOrderByWithAggregationInput
   }): Promise<Competition[]> {
-    return await this.prismaService.competition.findMany(params)
+    return await this.prismaService.client.competition.findMany(params)
   }
 
   async findOne(params: {
     where: Prisma.CompetitionWhereUniqueInput
     include?: Prisma.CompetitionInclude
   }): Promise<Competition | null> {
-    return await this.prismaService.competition.findUnique(params)
+    return await this.prismaService.client.competition.findUnique(params)
   }
 
   async update(params: {
     data: Prisma.CompetitionUpdateInput
     where: Prisma.CompetitionWhereUniqueInput
   }): Promise<Competition | null> {
-    return await this.prismaService.competition.update(params)
+    return await this.prismaService.client.competition.update(params)
   }
 
   async remove(
     where: Prisma.CompetitionWhereUniqueInput,
   ): Promise<Competition | null> {
-    return await this.prismaService.competition.delete({ where })
+    return await this.prismaService.client.competition.delete({ where })
   }
 }

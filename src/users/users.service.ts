@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger, LoggerService } from "@nestjs/common"
-import { Prisma, User } from "@prisma/client"
 import * as argon2 from "argon2"
-import { PrismaService } from "nestjs-prisma"
+import { Prisma, User } from "@/generated/prisma/client"
+import { PrismaService } from "../common/prisma.service"
 
 /**
  * Service responsible for handling user-related operations such as creating, finding, updating, and deleting users.
@@ -44,7 +44,7 @@ export class UsersService {
         UsersService.name,
       )
 
-      const newUser = await this.prismaService.user.create({
+      const newUser = await this.prismaService.client.user.create({
         data: createUserData,
       })
       this.loggerService.log(
@@ -91,7 +91,7 @@ export class UsersService {
   }): Promise<User[]> {
     const { skip, take, cursor, where, orderBy } = params
     try {
-      return await this.prismaService.user.findMany({
+      return await this.prismaService.client.user.findMany({
         skip,
         take,
         cursor,
@@ -118,7 +118,7 @@ export class UsersService {
     userWhereUniqueInput: Prisma.UserWhereUniqueInput,
   ): Promise<User | null> {
     try {
-      return await this.prismaService.user.findUnique({
+      return await this.prismaService.client.user.findUnique({
         where: userWhereUniqueInput,
       })
     } catch (error) {
@@ -145,7 +145,7 @@ export class UsersService {
     where: Prisma.UserWhereUniqueInput
   }): Promise<User | null> {
     try {
-      return await this.prismaService.user.update(params)
+      return await this.prismaService.client.user.update(params)
     } catch (error) {
       this.loggerService.error(
         "An error occurred when attempting to update the specified user.",
@@ -164,7 +164,7 @@ export class UsersService {
    */
   async deleteUser(where: Prisma.UserWhereUniqueInput): Promise<User | null> {
     try {
-      return await this.prismaService.user.delete({ where })
+      return await this.prismaService.client.user.delete({ where })
     } catch (error) {
       this.loggerService.error(
         "An error occurred when attempting to delete user.",

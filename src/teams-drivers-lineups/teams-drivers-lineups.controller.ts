@@ -22,7 +22,12 @@ import {
   ApiParam,
   ApiTags,
 } from "@nestjs/swagger"
-import { Driver, Role, Team, TeamDriversLineup } from "@prisma/client"
+import {
+  Driver,
+  Role,
+  Team,
+  TeamDriversLineup,
+} from "@/generated/prisma/client"
 import { CURRENT_YEAR } from "../_consts/constants"
 import {
   ForbiddenResponse,

@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger"
-import { Driver } from "@prisma/client"
+import { Driver } from "@/generated/prisma/client"
 
 export class FastestLapEntity implements Partial<FastestLapEntity> {
   /**

@@ -1,13 +1,13 @@
 import { Injectable } from "@nestjs/common"
-import { Prisma, Race } from "@prisma/client"
-import { PrismaService } from "nestjs-prisma"
+import { Prisma, Race } from "@/generated/prisma/client"
+import { PrismaService } from "../common/prisma.service"
 
 @Injectable()
 export class RacesService {
   constructor(private readonly prismaService: PrismaService) {}
 
   async create(createRaceData: Prisma.RaceCreateInput): Promise<Race> {
-    return await this.prismaService.race.create({
+    return await this.prismaService.client.race.create({
       data: { ...createRaceData },
     })
   }
@@ -20,24 +20,24 @@ export class RacesService {
     where?: Prisma.RaceWhereInput
     orderBy?: Prisma.RaceOrderByWithAggregationInput
   }): Promise<Race[]> {
-    return await this.prismaService.race.findMany(params)
+    return await this.prismaService.client.race.findMany(params)
   }
 
   async findOne(params: {
     where: Prisma.RaceWhereUniqueInput
     include?: Prisma.RaceInclude
   }): Promise<Race | null> {
-    return await this.prismaService.race.findUnique(params)
+    return await this.prismaService.client.race.findUnique(params)
   }
 
   async update(params: {
     data: Prisma.RaceUpdateInput
     where: Prisma.RaceWhereUniqueInput
   }): Promise<Race | null> {
-    return await this.prismaService.race.update(params)
+    return await this.prismaService.client.race.update(params)
   }
 
   async remove(where: Prisma.RaceWhereUniqueInput): Promise<Race | null> {
-    return await this.prismaService.race.delete({ where })
+    return await this.prismaService.client.race.delete({ where })
   }
 }

@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
-import { Circuit } from "@prisma/client"
 import { Transform } from "class-transformer"
 import Decimal from "decimal.js"
+import { Circuit } from "@/generated/prisma/client"
 import { CompetitionEntity } from "../../competitions/entities/competition.entity"
 
 export class CircuitEntity implements Partial<Circuit> {

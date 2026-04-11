@@ -22,7 +22,6 @@ import {
   ApiParam,
   ApiTags,
 } from "@nestjs/swagger"
-import { Competition, Role } from "@prisma/client"
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,
@@ -32,6 +31,7 @@ import { AuthenticatedGuard } from "@/auth/auth-guards/authenticated.guard"
 import { Roles } from "@/auth/roles.decorator"
 import { CompetitionsService } from "@/competitions/competitions.service"
 import { GetCompetitionsDto } from "@/competitions/dto/get-competitions.query.dto"
+import { Competition, Role } from "@/generated/prisma/client"
 import { RolesGuard } from "../auth/roles.guard"
 import { CreateCompetitionDto as CreateCompetitionBodyDto } from "./dto/create-competition.dto"
 import { GetCompetitionQueryDto } from "./dto/get-competition.query.dto"

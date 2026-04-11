@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
-import { Competition } from "@prisma/client"
 import { IsPositive } from "class-validator"
 import { CircuitEntity } from "@/circuits/entities/circuit.entity"
+import { Competition } from "@/generated/prisma/client"
 import { RaceEntity } from "@/races/entities/race.entity"
 
 export class CompetitionEntity implements Competition {

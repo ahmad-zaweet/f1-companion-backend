@@ -20,9 +20,6 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger"
-import { Prisma, Role } from "@prisma/client"
-import { PrismaService } from "nestjs-prisma"
-
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,
@@ -38,6 +35,8 @@ import { GetDriverParams } from "@/drivers/dto/params/get-driver.params"
 import { UpdateDriverDto } from "@/drivers/dto/update-driver.dto"
 import { DriverEntity } from "@/drivers/entities/driver.entity"
 import { DriverWithNationalityAndCountry } from "@/drivers/types/driver-with-nationality-and-country"
+import { Prisma, Role } from "@/generated/prisma/client"
+import { PrismaService } from "../common/prisma.service"
 
 @ApiTags("Drivers")
 @ApiCookieAuth()
@@ -105,7 +104,7 @@ export class DriversController {
     const { nationalityID, countryID, highestRaceFinish, ...rest } =
       createDriverDto
 
-    const country = await this.prismaService.country.findUnique({
+    const country = await this.prismaService.client.country.findUnique({
       where: { id: countryID },
     })
     if (!country) {
@@ -114,7 +113,7 @@ export class DriversController {
       )
     }
 
-    const nationality = await this.prismaService.nationality.findUnique({
+    const nationality = await this.prismaService.client.nationality.findUnique({
       where: { id: nationalityID },
     })
     if (!nationality) {

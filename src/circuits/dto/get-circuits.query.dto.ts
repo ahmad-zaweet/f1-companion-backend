@@ -1,5 +1,5 @@
 import { ApiPropertyOptional } from "@nestjs/swagger"
-import { Prisma } from "@prisma/client"
+
 import {
   IsBoolean,
   IsIn,
@@ -17,10 +17,20 @@ import { BaseGetEntitiesDto } from "../../base-dto/base-get-entities.dto"
 
 const CURRENT_YEAR: number = new Date().getUTCFullYear()
 
-const columnsNames =
-  Prisma.dmmf.datamodel.models
-    .find((model) => model.name === "Circuit")
-    ?.fields.map((field) => field.name) ?? []
+const columnsNames: string[] = [
+  "id",
+  "name",
+  "image",
+  "competitionID",
+  "firstGrandPrix",
+  "laps",
+  "length",
+  "raceDistance",
+  "lapRecord",
+  "capacity",
+  "opened",
+  "owner",
+]
 
 export class GetCircuitsQueryDto extends BaseGetEntitiesDto {
   @ApiPropertyOptional({

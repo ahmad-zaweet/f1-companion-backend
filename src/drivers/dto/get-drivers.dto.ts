@@ -1,4 +1,3 @@
-import { Prisma } from "@prisma/client"
 import {
   IsBoolean,
   IsIn,
@@ -14,10 +13,23 @@ import {
 } from "class-validator"
 import { BaseGetEntitiesDto } from "../../base-dto/base-get-entities.dto"
 
-const columnsNames: string[] =
-  Prisma.dmmf.datamodel.models
-    .find((model) => model.name === "Driver")
-    ?.fields.map((field) => field.name) ?? []
+const columnsNames: string[] = [
+  "id",
+  "name",
+  "abbreviation",
+  "image",
+  "nationalityID",
+  "countryID",
+  "birthdate",
+  "birthplace",
+  "number",
+  "grandsPrixEntered",
+  "worldChampionships",
+  "podiums",
+  "highestRaceFinish",
+  "highestGridPosition",
+  "careerPoints",
+]
 
 export class GetDriversDto extends BaseGetEntitiesDto {
   @IsOptional()

@@ -1,4 +1,3 @@
-import { Role } from "@prisma/client"
 import {
   IsEnum,
   IsOptional,
@@ -6,6 +5,7 @@ import {
   MaxLength,
   MinLength,
 } from "class-validator"
+import { Role } from "@/generated/prisma/client"
 
 export class CreateUserDto {
   @IsString()

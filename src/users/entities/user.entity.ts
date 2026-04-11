@@ -1,7 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger"
-import { Role, User } from "@prisma/client"
 import { Exclude } from "class-transformer"
 import { v4 as uuidv4 } from "uuid"
+import { Role, User } from "@/generated/prisma/client"
 
 export class UserEntity implements User {
   constructor(partialUser: Partial<UserEntity>) {

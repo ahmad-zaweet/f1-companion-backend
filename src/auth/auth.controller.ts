@@ -17,9 +17,9 @@ import {
   ApiTags,
   ApiUnauthorizedResponse,
 } from "@nestjs/swagger"
-import { Role, User } from "@prisma/client"
 import { Request } from "express"
 import { v4 as uuidv4 } from "uuid"
+import { Role, User } from "@/generated/prisma/client"
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,

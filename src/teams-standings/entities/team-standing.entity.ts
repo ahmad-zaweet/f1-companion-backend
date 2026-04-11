@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
-import { TeamStandings } from "@prisma/client"
 import { Transform } from "class-transformer"
 import Decimal from "decimal.js"
+import { TeamStandings } from "@/generated/prisma/client"
 import { TeamEntity } from "../../teams/entities/team.entity"
 
 export class TeamStandingEntity implements Partial<TeamStandings> {

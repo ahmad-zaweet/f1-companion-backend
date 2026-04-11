@@ -1,6 +1,8 @@
 import { Injectable } from "@nestjs/common"
-import { Circuit, Prisma } from "@prisma/client"
-import { PrismaService } from "nestjs-prisma"
+
+import { Circuit, Prisma } from "@/generated/prisma/client"
+
+import { PrismaService } from "../common/prisma.service"
 
 @Injectable()
 export class CircuitsService {
@@ -19,7 +21,7 @@ export class CircuitsService {
    * @returns {Promise<Circuit>} - A Promise that resolves to the created Circuit.
    */
   async create(createCircuitData: Prisma.CircuitCreateInput): Promise<Circuit> {
-    return await this.prismaService.circuit.create({
+    return await this.prismaService.client.circuit.create({
       data: createCircuitData,
     })
   }
@@ -45,7 +47,7 @@ export class CircuitsService {
     where?: Prisma.CircuitWhereInput
     orderBy?: Prisma.CircuitOrderByWithAggregationInput
   }): Promise<Circuit[]> {
-    return await this.prismaService.circuit.findMany(params)
+    return await this.prismaService.client.circuit.findMany(params)
   }
 
   /**
@@ -61,7 +63,7 @@ export class CircuitsService {
     where: Prisma.CircuitWhereUniqueInput
     include?: Prisma.CircuitInclude
   }): Promise<Circuit | null> {
-    return await this.prismaService.circuit.findUnique(params)
+    return await this.prismaService.client.circuit.findUnique(params)
   }
 
   /**
@@ -77,7 +79,7 @@ export class CircuitsService {
     data: Prisma.CircuitUpdateInput
     where: Prisma.CircuitWhereUniqueInput
   }): Promise<Circuit | null> {
-    return await this.prismaService.circuit.update(params)
+    return await this.prismaService.client.circuit.update(params)
   }
 
   /**
@@ -90,6 +92,6 @@ export class CircuitsService {
   async remove(params: {
     where: Prisma.CircuitWhereUniqueInput
   }): Promise<Circuit | null> {
-    return await this.prismaService.circuit.delete(params)
+    return await this.prismaService.client.circuit.delete(params)
   }
 }

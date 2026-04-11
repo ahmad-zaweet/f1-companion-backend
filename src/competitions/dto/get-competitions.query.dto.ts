@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
-import { Prisma } from "@prisma/client"
+
 import {
   IsBoolean,
   IsIn,
@@ -9,10 +9,7 @@ import {
 } from "class-validator"
 import { BaseGetEntitiesDto } from "../../base-dto/base-get-entities.dto"
 
-const columnsNames =
-  Prisma.dmmf.datamodel.models
-    .find((model) => model.name === "Competition")
-    ?.fields.map((field) => field.name) ?? []
+const columnsNames: string[] = ["id", "name", "country", "city"]
 
 export class GetCompetitionsDto extends BaseGetEntitiesDto {
   @IsOptional()

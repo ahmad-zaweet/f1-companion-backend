@@ -1,7 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
-import { Team, TeamDriversLineup } from "@prisma/client"
-
 import { Transform } from "class-transformer"
+import { Team, TeamDriversLineup } from "@/generated/prisma/client"
 import { DriverEntity } from "../../drivers/entities/driver.entity"
 import { DriverWithNationalityAndCountry } from "../../drivers/types/driver-with-nationality-and-country"
 import { TeamEntity } from "../../teams/entities/team.entity"

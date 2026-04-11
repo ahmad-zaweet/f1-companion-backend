@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
 import {
   IsInt,
   IsNotEmpty,
@@ -7,12 +7,12 @@ import {
   Matches,
   MaxLength,
   MinLength,
-} from 'class-validator';
+} from "class-validator"
 
 export class CreateCompetitionDto {
   @IsInt()
   @IsNotEmpty()
-  id: number;
+  id: number
 
   @IsString()
   @IsNotEmpty()
@@ -20,40 +20,40 @@ export class CreateCompetitionDto {
   @MaxLength(100)
   @ApiProperty({
     description:
-      'The official name of the Grand Prix. Length must not exceed 100 characters.',
-    example: 'Australian Grand Prix',
+      "The official name of the Grand Prix. Length must not exceed 100 characters.",
+    example: "Australian Grand Prix",
     minLength: 1,
     maxLength: 100,
   })
-  name: string;
+  name: string
 
   @IsOptional()
   @IsString()
   @IsNotEmpty()
   @MinLength(1)
   @MaxLength(100)
-  @Matches(/^[A-Z]/, { message: 'City must start with a capital letter' })
+  @Matches(/^[A-Z]/, { message: "City must start with a capital letter" })
   @ApiPropertyOptional({
-    description: 'The city where the Grand Prix is held',
-    example: 'Melbourne',
+    description: "The city where the Grand Prix is held",
+    example: "Melbourne",
     minLength: 1,
     maxLength: 100,
-    pattern: '^[A-Z].*',
+    pattern: "^[A-Z].*",
   })
-  city?: string;
+  city?: string
 
   @IsOptional()
   @IsString()
   @IsNotEmpty()
   @MinLength(1)
   @MaxLength(100)
-  @Matches(/^[A-Z]/, { message: 'Country must start with a capital letter' })
+  @Matches(/^[A-Z]/, { message: "Country must start with a capital letter" })
   @ApiPropertyOptional({
-    description: 'The country where the Grand Prix is held',
-    example: 'Australia',
+    description: "The country where the Grand Prix is held",
+    example: "Australia",
     minLength: 1,
     maxLength: 100,
-    pattern: '^[A-Z].*',
+    pattern: "^[A-Z].*",
   })
-  country?: string;
+  country?: string
 }

@@ -1,6 +1,6 @@
-import { Injectable } from '@nestjs/common';
-import { PrismaService } from 'nestjs-prisma';
-import { Prisma, DriverStandings } from '@prisma/client';
+import { Injectable } from "@nestjs/common"
+import { DriverStandings, Prisma } from "@prisma/client"
+import { PrismaService } from "nestjs-prisma"
 
 @Injectable()
 /**
@@ -24,9 +24,9 @@ export class DriversStandingsService {
   async create(
     createDriversStandingData: Prisma.DriverStandingsCreateInput,
   ): Promise<DriverStandings> {
-    return this.prismaService.driverStandings.create({
+    return await this.prismaService.driverStandings.create({
       data: createDriversStandingData,
-    });
+    })
   }
 
   /**
@@ -43,14 +43,14 @@ export class DriversStandingsService {
    * @returns A Promise that resolves to an array of DriverStandings records.
    */
   async findMany(params: {
-    skip?: number;
-    take?: number;
-    include?: Prisma.DriverStandingsInclude;
-    cursor?: Prisma.DriverStandingsWhereUniqueInput;
-    where?: Prisma.DriverStandingsWhereInput;
-    orderBy?: Prisma.DriverStandingsOrderByWithAggregationInput;
+    skip?: number
+    take?: number
+    include?: Prisma.DriverStandingsInclude
+    cursor?: Prisma.DriverStandingsWhereUniqueInput
+    where?: Prisma.DriverStandingsWhereInput
+    orderBy?: Prisma.DriverStandingsOrderByWithAggregationInput
   }): Promise<DriverStandings[]> {
-    return this.prismaService.driverStandings.findMany(params);
+    return await this.prismaService.driverStandings.findMany(params)
   }
 
   /**
@@ -63,10 +63,10 @@ export class DriversStandingsService {
    * @returns A Promise that resolves to the retrieved record, or null if not found.
    */
   async findOne(params: {
-    where: Prisma.DriverStandingsWhereUniqueInput;
-    include?: Prisma.DriverStandingsInclude;
+    where: Prisma.DriverStandingsWhereUniqueInput
+    include?: Prisma.DriverStandingsInclude
   }): Promise<DriverStandings | null> {
-    return this.prismaService.driverStandings.findUnique(params);
+    return await this.prismaService.driverStandings.findUnique(params)
   }
 
   /**
@@ -79,10 +79,10 @@ export class DriversStandingsService {
    * @returns A Promise that resolves to the updated record, or null if not found.
    */
   async update(params: {
-    data: Prisma.DriverStandingsUpdateInput;
-    where: Prisma.DriverStandingsWhereUniqueInput;
+    data: Prisma.DriverStandingsUpdateInput
+    where: Prisma.DriverStandingsWhereUniqueInput
   }): Promise<DriverStandings | null> {
-    return this.prismaService.driverStandings.update(params);
+    return await this.prismaService.driverStandings.update(params)
   }
 
   /**
@@ -93,8 +93,8 @@ export class DriversStandingsService {
    * @returns A Promise that resolves to the removed record, or null if not found.
    */
   async remove(params: {
-    where: Prisma.DriverStandingsWhereUniqueInput;
+    where: Prisma.DriverStandingsWhereUniqueInput
   }): Promise<DriverStandings | null> {
-    return this.prismaService.driverStandings.delete(params);
+    return await this.prismaService.driverStandings.delete(params)
   }
 }

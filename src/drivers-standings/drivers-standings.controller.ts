@@ -13,7 +13,7 @@ import {
   Post,
   Query,
   UseGuards,
-} from '@nestjs/common';
+} from "@nestjs/common"
 import {
   ApiCookieAuth,
   ApiCreatedResponse,
@@ -25,28 +25,28 @@ import {
   ApiParam,
   ApiQuery,
   ApiTags,
-} from '@nestjs/swagger';
-import { Role } from '@prisma/client';
-import { DriversService } from 'src/drivers/drivers.service';
-import { TeamsService } from 'src/teams/teams.service';
-import { AuthenticatedGuard } from '../auth/auth-guards/authenticated.guard';
-import { Roles } from '../auth/roles.decorator';
-import { RolesGuard } from '../auth/roles.guard';
+} from "@nestjs/swagger"
+import { Role } from "@prisma/client"
+import { DriversService } from "src/drivers/drivers.service"
+import { TeamsService } from "src/teams/teams.service"
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,
   NotFoundResponse,
-} from '../_types/Responses';
-import { DriversStandingsService } from './drivers-standings.service';
-import { CreateDriversStandingDto } from './dto/create-drivers-standing.dto';
-import { GetDriversStandingsDto } from './dto/get-drivers-standings.dto';
-import { GetDriverStandingInSpecifiedSeasonParams } from './dto/params/get-driver-standing-in-specified-season.params';
-import { UpdateDriversStandingDto } from './dto/update-drivers-standing.dto';
-import { DriversStandingEntity } from './entities/drivers-standing.entity';
+} from "../_types/Responses"
+import { AuthenticatedGuard } from "../auth/auth-guards/authenticated.guard"
+import { Roles } from "../auth/roles.decorator"
+import { RolesGuard } from "../auth/roles.guard"
+import { DriversStandingsService } from "./drivers-standings.service"
+import { CreateDriversStandingDto } from "./dto/create-drivers-standing.dto"
+import { GetDriversStandingsDto } from "./dto/get-drivers-standings.dto"
+import { GetDriverStandingInSpecifiedSeasonParams } from "./dto/params/get-driver-standing-in-specified-season.params"
+import { UpdateDriversStandingDto } from "./dto/update-drivers-standing.dto"
+import { DriversStandingEntity } from "./entities/drivers-standing.entity"
 
 @ApiCookieAuth()
-@ApiTags('Drivers Standings')
-@Controller('drivers-standings')
+@ApiTags("Drivers Standings")
+@Controller("drivers-standings")
 /**
  * Controller for managing drivers standings.
  *
@@ -74,24 +74,24 @@ export class DriversStandingsController {
    * @throws {InternalServerErrorException} - If an error occurs during the creation process.
    */
   @ApiOperation({
-    summary: 'Create a new driver standing',
+    summary: "Create a new driver standing",
     description:
-      'This endpoint is for creating a new driver standing for a specified season.',
+      "This endpoint is for creating a new driver standing for a specified season.",
   })
   @ApiCreatedResponse({
-    description: 'The driver standing has been successfully created.',
+    description: "The driver standing has been successfully created.",
     type: DriversStandingEntity,
   })
   @ApiNotFoundResponse({
-    description: 'The specified driver or team was not found.',
+    description: "The specified driver or team was not found.",
     type: NotFoundResponse,
   })
   @ApiForbiddenResponse({
-    description: 'The user is not authorized to perform this action.',
+    description: "The user is not authorized to perform this action.",
     type: ForbiddenResponse,
   })
   @ApiInternalServerErrorResponse({
-    description: 'An internal server error occurred.',
+    description: "An internal server error occurred.",
     type: InternalServerErrorResponse,
   })
   @Roles(Role.ADMIN)
@@ -100,29 +100,29 @@ export class DriversStandingsController {
   async create(
     @Body() createDriversStandingDto: CreateDriversStandingDto,
   ): Promise<DriversStandingEntity> {
-    const { driverID, teamID, ...rest } = createDriversStandingDto;
+    const { driverID, teamID, ...rest } = createDriversStandingDto
 
     try {
       const driver = await this.driversService.findOne({
         where: {
           id: driverID,
         },
-      });
+      })
 
       if (!driver) {
         throw new NotFoundException(
           `No driver was found with the specified driver ID '${driverID}'.`,
-        );
+        )
       }
 
       const team = await this.teamsService.findOne({
         id: teamID,
-      });
+      })
 
       if (!team) {
         throw new NotFoundException(
           `No team was found with the specified team ID '${teamID}'.`,
-        );
+        )
       }
       return new DriversStandingEntity(
         await this.driversStandingsService.create({
@@ -138,18 +138,18 @@ export class DriversStandingsController {
           },
           ...rest,
         }),
-      );
+      )
     } catch (error) {
       if (error instanceof NotFoundException) {
-        throw error;
+        throw error
       }
       this.loggerService.error(
-        'An error occurred during the creation of a driver standing.',
+        "An error occurred during the creation of a driver standing.",
         error,
-      );
+      )
       throw new InternalServerErrorException(
-        'An error occurred during the creation of a driver standing.',
-      );
+        "An error occurred during the creation of a driver standing.",
+      )
     }
   }
 
@@ -165,64 +165,64 @@ export class DriversStandingsController {
    * @throws {InternalServerErrorException} - If an error occurs while retrieving the driver standings.
    */
   @ApiOperation({
-    summary: 'Get all driver standings',
-    description: 'This endpoint is for retrieving all driver standings.',
+    summary: "Get all driver standings",
+    description: "This endpoint is for retrieving all driver standings.",
   })
   @ApiOkResponse({
-    description: 'The driver standings have been successfully retrieved.',
+    description: "The driver standings have been successfully retrieved.",
     type: [DriversStandingEntity],
   })
   @ApiForbiddenResponse({
-    description: 'The user is not authorized to perform this action.',
+    description: "The user is not authorized to perform this action.",
     type: ForbiddenResponse,
   })
   @ApiInternalServerErrorResponse({
-    description: 'An internal server error occurred.',
+    description: "An internal server error occurred.",
     type: InternalServerErrorResponse,
   })
   @ApiQuery({
-    name: 'season',
+    name: "season",
     required: false,
     type: Number,
-    description: 'The season to filter by.',
+    description: "The season to filter by.",
   })
   @ApiQuery({
-    name: 'position',
+    name: "position",
     required: false,
     type: Number,
-    description: 'The position to filter by.',
+    description: "The position to filter by.",
   })
   @ApiQuery({
-    name: 'points',
+    name: "points",
     required: false,
     type: Number,
-    description: 'The points to filter by.',
+    description: "The points to filter by.",
   })
   @ApiQuery({
-    name: 'wins',
+    name: "wins",
     required: false,
     type: Number,
-    description: 'The number of wins to filter by.',
+    description: "The number of wins to filter by.",
   })
   @ApiQuery({
-    name: 'sortBy',
+    name: "sortBy",
     required: false,
     type: String,
-    description: 'The field to sort by.',
+    description: "The field to sort by.",
   })
   @ApiQuery({
-    name: 'includeDriver',
+    name: "includeDriver",
     required: false,
     type: Boolean,
     description:
-      'A boolean flag that specifies whether the related driver details to be included in the response or not.',
+      "A boolean flag that specifies whether the related driver details to be included in the response or not.",
   })
   @ApiQuery({
-    name: 'includeTeam',
+    name: "includeTeam",
     required: false,
     type: Boolean,
     description:
-      'A boolean flag that specifies whether the related team details to be included in the response or not.',
+      "A boolean flag that specifies whether the related team details to be included in the response or not.",
   })
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Get()
@@ -241,20 +241,20 @@ export class DriversStandingsController {
         sortOrder,
         includeDriver,
         includeTeam,
-      } = query;
+      } = query
 
       const filters = {
         ...(season && { season }),
         ...(position && { position }),
         ...(points && { points }),
         ...(wins && { wins }),
-      };
+      }
 
       const orderBy = sortBy
         ? {
             [sortBy]: sortOrder,
           }
-        : undefined;
+        : undefined
 
       const driversStandings = await this.driversStandingsService.findMany({
         skip,
@@ -265,16 +265,16 @@ export class DriversStandingsController {
           driver: includeDriver,
           team: includeTeam,
         },
-      });
-      return driversStandings.map((ds) => new DriversStandingEntity(ds));
+      })
+      return driversStandings.map((ds) => new DriversStandingEntity(ds))
     } catch (error) {
       this.loggerService.error(
-        'An error occurred while retrieving driver standings.',
+        "An error occurred while retrieving driver standings.",
         error,
-      );
+      )
       throw new InternalServerErrorException(
-        'An error occurred while retrieving driver standings.',
-      );
+        "An error occurred while retrieving driver standings.",
+      )
     }
   }
 
@@ -293,54 +293,54 @@ export class DriversStandingsController {
    *
    */
   @ApiOperation({
-    summary: 'Get a driver standing by season and driver ID',
+    summary: "Get a driver standing by season and driver ID",
     description:
-      'This endpoint is for retrieving a driver standing for a specified season and driver ID.',
+      "This endpoint is for retrieving a driver standing for a specified season and driver ID.",
   })
   @ApiOkResponse({
-    description: 'The driver standing has been successfully retrieved.',
+    description: "The driver standing has been successfully retrieved.",
     type: DriversStandingEntity,
   })
   @ApiNotFoundResponse({
-    description: 'The specified driver standing was not found.',
+    description: "The specified driver standing was not found.",
     type: NotFoundResponse,
   })
   @ApiForbiddenResponse({
-    description: 'The user is not authorized to perform this action.',
+    description: "The user is not authorized to perform this action.",
     type: ForbiddenResponse,
   })
   @ApiInternalServerErrorResponse({
-    description: 'An internal server error occurred.',
+    description: "An internal server error occurred.",
     type: InternalServerErrorResponse,
   })
   @ApiParam({
-    name: 'season',
+    name: "season",
     required: true,
     type: Number,
-    description: 'The season of the driver standing.',
+    description: "The season of the driver standing.",
   })
   @ApiParam({
-    name: 'driverID',
+    name: "driverID",
     required: true,
     type: Number,
-    description: 'The ID of the driver.',
+    description: "The ID of the driver.",
   })
   @ApiQuery({
-    name: 'includeDriver',
+    name: "includeDriver",
     required: false,
     type: Boolean,
     description:
-      'A boolean flag that specifies whether the related driver details to be included in the response or not.',
+      "A boolean flag that specifies whether the related driver details to be included in the response or not.",
   })
   @ApiQuery({
-    name: 'includeTeam',
+    name: "includeTeam",
     required: false,
     type: Boolean,
     description:
-      'A boolean flag that specifies whether the related team details to be included in the response or not.',
+      "A boolean flag that specifies whether the related team details to be included in the response or not.",
   })
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Get(':season/:driverID')
+  @Get(":season/:driverID")
   async getDriverStandingBySeasonAndDriverID(
     @Param() { driverID, season }: GetDriverStandingInSpecifiedSeasonParams,
     @Query() { includeDriver, includeTeam }: GetDriversStandingsDto,
@@ -358,25 +358,25 @@ export class DriversStandingsController {
             driver: includeDriver,
             team: includeTeam,
           },
-        });
+        })
 
       if (!driversStandingInSpecifiedSeason) {
         throw new NotFoundException(
           `No driver's standing result was found with the specified driver ID '${driverID}' in the season '${season}'.`,
-        );
+        )
       }
-      return new DriversStandingEntity(driversStandingInSpecifiedSeason);
+      return new DriversStandingEntity(driversStandingInSpecifiedSeason)
     } catch (error) {
       if (error instanceof NotFoundException) {
-        throw error;
+        throw error
       }
       this.loggerService.error(
-        'An error occurred while retrieving a driver standing.',
+        "An error occurred while retrieving a driver standing.",
         error,
-      );
+      )
       throw new InternalServerErrorException(
-        'An error occurred while retrieving a driver standing.',
-      );
+        "An error occurred while retrieving a driver standing.",
+      )
     }
   }
 
@@ -394,40 +394,40 @@ export class DriversStandingsController {
    * @throws {InternalServerErrorException} - If an error occurs during the update process.
    */
   @ApiOperation({
-    summary: 'Update a driver standing',
-    description: 'This endpoint is for updating a driver standing.',
+    summary: "Update a driver standing",
+    description: "This endpoint is for updating a driver standing.",
   })
   @ApiOkResponse({
-    description: 'The driver standing has been successfully updated.',
+    description: "The driver standing has been successfully updated.",
     type: DriversStandingEntity,
   })
   @ApiNotFoundResponse({
-    description: 'The specified driver standing was not found.',
+    description: "The specified driver standing was not found.",
     type: NotFoundResponse,
   })
   @ApiForbiddenResponse({
-    description: 'The user is not authorized to perform this action.',
+    description: "The user is not authorized to perform this action.",
     type: ForbiddenResponse,
   })
   @ApiInternalServerErrorResponse({
-    description: 'An internal server error occurred.',
+    description: "An internal server error occurred.",
     type: InternalServerErrorResponse,
   })
   @ApiParam({
-    name: 'season',
+    name: "season",
     required: true,
     type: Number,
-    description: 'The season of the driver standing.',
+    description: "The season of the driver standing.",
   })
   @ApiParam({
-    name: 'driverID',
+    name: "driverID",
     required: true,
     type: Number,
-    description: 'The ID of the driver.',
+    description: "The ID of the driver.",
   })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Patch(':season/:driverID')
+  @Patch(":season/:driverID")
   async update(
     @Param() { driverID, season }: GetDriverStandingInSpecifiedSeasonParams,
     @Body() updateDriversStandingDto: UpdateDriversStandingDto,
@@ -441,24 +441,24 @@ export class DriversStandingsController {
           },
         },
         data: updateDriversStandingDto,
-      });
+      })
       if (!standing) {
         throw new NotFoundException(
           `No driver's standing result was found with the specified driver ID '${driverID}' in the season '${season}'.`,
-        );
+        )
       }
-      return new DriversStandingEntity(standing);
+      return new DriversStandingEntity(standing)
     } catch (error) {
       if (error instanceof NotFoundException) {
-        throw error;
+        throw error
       }
       this.loggerService.error(
-        'An error occurred while updating a driver standing.',
+        "An error occurred while updating a driver standing.",
         error,
-      );
+      )
       throw new InternalServerErrorException(
-        'An error occurred while updating a driver standing.',
-      );
+        "An error occurred while updating a driver standing.",
+      )
     }
   }
 
@@ -475,40 +475,40 @@ export class DriversStandingsController {
    * @throws {InternalServerErrorException} - If an error occurs during the deletion process.
    */
   @ApiOperation({
-    summary: 'Delete a driver standing',
-    description: 'This endpoint is for deleting a driver standing.',
+    summary: "Delete a driver standing",
+    description: "This endpoint is for deleting a driver standing.",
   })
   @ApiOkResponse({
-    description: 'The driver standing has been successfully deleted.',
+    description: "The driver standing has been successfully deleted.",
     type: DriversStandingEntity,
   })
   @ApiNotFoundResponse({
-    description: 'The specified driver standing was not found.',
+    description: "The specified driver standing was not found.",
     type: NotFoundResponse,
   })
   @ApiForbiddenResponse({
-    description: 'The user is not authorized to perform this action.',
+    description: "The user is not authorized to perform this action.",
     type: ForbiddenResponse,
   })
   @ApiInternalServerErrorResponse({
-    description: 'An internal server error occurred.',
+    description: "An internal server error occurred.",
     type: InternalServerErrorResponse,
   })
   @ApiParam({
-    name: 'season',
+    name: "season",
     required: true,
     type: Number,
-    description: 'The season of the driver standing.',
+    description: "The season of the driver standing.",
   })
   @ApiParam({
-    name: 'driverID',
+    name: "driverID",
     required: true,
     type: Number,
-    description: 'The ID of the driver.',
+    description: "The ID of the driver.",
   })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Delete(':season/:driverID')
+  @Delete(":season/:driverID")
   async remove(
     @Param() { driverID, season }: GetDriverStandingInSpecifiedSeasonParams,
   ): Promise<DriversStandingEntity> {
@@ -520,25 +520,25 @@ export class DriversStandingsController {
             season: season,
           },
         },
-      });
+      })
 
       if (!standing) {
         throw new NotFoundException(
           `No driver's standing result was found with the specified driver ID '${driverID}' in the season '${season}'.`,
-        );
+        )
       }
-      return new DriversStandingEntity(standing);
+      return new DriversStandingEntity(standing)
     } catch (error) {
       if (error instanceof NotFoundException) {
-        throw error;
+        throw error
       }
       this.loggerService.error(
-        'An error occurred while deleting a driver standing.',
+        "An error occurred while deleting a driver standing.",
         error,
-      );
+      )
       throw new InternalServerErrorException(
-        'An error occurred while deleting a driver standing.',
-      );
+        "An error occurred while deleting a driver standing.",
+      )
     }
   }
 }

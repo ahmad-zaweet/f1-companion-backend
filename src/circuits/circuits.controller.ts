@@ -10,7 +10,7 @@ import {
   Post,
   Query,
   UseGuards,
-} from '@nestjs/common';
+} from "@nestjs/common"
 import {
   ApiCookieAuth,
   ApiCreatedResponse,
@@ -21,29 +21,28 @@ import {
   ApiOperation,
   ApiParam,
   ApiTags,
-} from '@nestjs/swagger';
-import { Prisma, Role } from '@prisma/client';
-
-import { AuthenticatedGuard } from '../auth/auth-guards/authenticated.guard';
-import { RolesGuard } from '../auth/roles.guard';
-import { Roles } from '../auth/roles.decorator';
-import { CircuitsService } from './circuits.service';
-import { CompetitionsService } from '../competitions/competitions.service';
-import { CreateCircuitBodyDto } from './dto/create-circuit.body.dto';
-import { GetCircuitQueryDto } from './dto/get-circuit.query.dto';
-import { GetCircuitsQueryDto } from './dto/get-circuits.query.dto';
-import { GetCircuitParams } from './dto/params/get-circuit.params';
-import { CircuitEntity } from './entities/circuit.entity';
-import { UpdateCircuitDto } from './dto/update-circuit.dto';
+} from "@nestjs/swagger"
+import { Circuit, Competition, Prisma, Role } from "@prisma/client"
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,
   NotFoundResponse,
-} from '../_types/Responses';
+} from "../_types/Responses"
+import { AuthenticatedGuard } from "../auth/auth-guards/authenticated.guard"
+import { Roles } from "../auth/roles.decorator"
+import { RolesGuard } from "../auth/roles.guard"
+import { CompetitionsService } from "../competitions/competitions.service"
+import { CircuitsService } from "./circuits.service"
+import { CreateCircuitBodyDto } from "./dto/create-circuit.body.dto"
+import { GetCircuitQueryDto } from "./dto/get-circuit.query.dto"
+import { GetCircuitsQueryDto } from "./dto/get-circuits.query.dto"
+import { GetCircuitParams } from "./dto/params/get-circuit.params"
+import { UpdateCircuitDto } from "./dto/update-circuit.dto"
+import { CircuitEntity } from "./entities/circuit.entity"
 
 @ApiCookieAuth()
-@ApiTags('Circuits')
-@Controller('circuits')
+@ApiTags("Circuits")
+@Controller("circuits")
 /**
  * Controller for managing circuits.
  *
@@ -94,26 +93,26 @@ export class CircuitsController {
    */
 
   @ApiOperation({
-    summary: 'Retrieves circuits based on the provided query parameters.',
+    summary: "Retrieves circuits based on the provided query parameters.",
     description:
-      'This endpoint allows to query circuits with various filters such as `laps`, and `grandPrix`. It supports pagination through `skip` and `take` parameters, and sorting via `sortBy` and `sortOrder` parameters. It is protected and requires authentication.',
+      "This endpoint allows to query circuits with various filters such as `laps`, and `grandPrix`. It supports pagination through `skip` and `take` parameters, and sorting via `sortBy` and `sortOrder` parameters. It is protected and requires authentication.",
   })
   @ApiOkResponse({
     type: [CircuitEntity],
     description:
-      'An array of all `Circuit` entries or an array of `Circuit` entries based on the provided filters.',
+      "An array of all `Circuit` entries or an array of `Circuit` entries based on the provided filters.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response ' +
-      'that is returned when a user is not authorized to access this endpoint.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response " +
+      "that is returned when a user is not authorized to access this endpoint.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Internal Error (500) response ' +
-      'that is returned when an internal error occurred.',
+      "A JSON object containing the status code, error and the message of the Internal Error (500) response " +
+      "that is returned when an internal error occurred.",
   })
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Get()
@@ -134,7 +133,7 @@ export class CircuitsController {
         lapsMoreThan,
         sortBy,
         sortOrder,
-      } = query;
+      } = query
 
       const firstGP =
         firstGrandPrixBefore || firstGrandPrixAfter
@@ -142,7 +141,7 @@ export class CircuitsController {
               ...(firstGrandPrixBefore && { lt: firstGrandPrixBefore }),
               ...(firstGrandPrixAfter && { gt: firstGrandPrixAfter }),
             }
-          : firstGrandPrix;
+          : firstGrandPrix
 
       const numberOfLaps =
         lapsLessThan || lapsMoreThan
@@ -150,20 +149,20 @@ export class CircuitsController {
               ...(lapsLessThan && { lt: lapsLessThan }),
               ...(lapsMoreThan && { gt: lapsMoreThan }),
             }
-          : laps;
+          : laps
 
       const filters = {
         ...(name && { name: { contains: name } }),
         ...(firstGP && { firstGrandPrix: firstGP }),
         ...(numberOfLaps && { laps: numberOfLaps }),
-      };
+      }
       const order = sortBy
         ? {
             ...(sortBy && {
               [sortBy]: sortOrder,
             }),
           }
-        : undefined;
+        : undefined
 
       const circuits = await this.circuitsService.findMany({
         skip: skip,
@@ -173,12 +172,12 @@ export class CircuitsController {
           competition: includeCompetition,
         },
         orderBy: order,
-      });
-      return circuits.map((circuit) => new CircuitEntity(circuit));
+      })
+      return circuits.map((circuit) => new CircuitEntity(circuit))
     } catch {
       throw new InternalServerErrorException(
         `An error occurred in retrieving Circuits.`,
-      );
+      )
     }
   }
 
@@ -199,46 +198,46 @@ export class CircuitsController {
    */
 
   @ApiOperation({
-    summary: 'Retrieves a circuit by its unique identifier.',
+    summary: "Retrieves a circuit by its unique identifier.",
     description:
-      'This endpoint fetches a circuit by its unique identifier. It supports the ability to include additional details about the related competition details. This endpoint is protected and requires authentication.',
+      "This endpoint fetches a circuit by its unique identifier. It supports the ability to include additional details about the related competition details. This endpoint is protected and requires authentication.",
   })
   @ApiParam({
-    name: 'circuitID',
+    name: "circuitID",
     required: true,
     type: Number,
     allowEmptyValue: false,
-    description: 'The unique identifier of the circuit to be retrieved.',
+    description: "The unique identifier of the circuit to be retrieved.",
   })
   @ApiOkResponse({
     type: CircuitEntity,
-    description: 'The circuit that matches the specified ID.',
+    description: "The circuit that matches the specified ID.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.",
   })
   @ApiNotFoundResponse({
     type: NotFoundResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Not Found (404) response ' +
-      'in case no circuit matching the specified ID exists.',
+      "A JSON object containing the status code, error and the message of the Not Found (404) response " +
+      "in case no circuit matching the specified ID exists.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error, and the message of the Internal Server Error (500) response that is returned when an unexpected condition was encountered and no more specific message is suitable.',
+      "A JSON object containing the status code, error, and the message of the Internal Server Error (500) response that is returned when an unexpected condition was encountered and no more specific message is suitable.",
   })
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Get(':circuitID')
+  @Get(":circuitID")
   async getCircuitByID(
     @Param() params: GetCircuitParams,
     @Query() query: GetCircuitQueryDto,
   ): Promise<CircuitEntity> {
-    const { circuitID } = params;
-    const { includeCompetition } = query;
-    let circuit;
+    const { circuitID } = params
+    const { includeCompetition } = query
+    let circuit: Circuit | null
     try {
       circuit = await this.circuitsService.findOne({
         where: {
@@ -247,18 +246,18 @@ export class CircuitsController {
         include: {
           competition: includeCompetition,
         },
-      });
+      })
     } catch {
       throw new InternalServerErrorException(
         `An error occurred in retrieving a circuit that matches the specified ID ${circuitID}.`,
-      );
+      )
     }
     if (!circuit) {
       throw new NotFoundException(
         `No circuit was found with the specified ID ${circuitID}.`,
-      );
+      )
     }
-    return new CircuitEntity(circuit);
+    return new CircuitEntity(circuit)
   }
 
   /**
@@ -278,29 +277,29 @@ export class CircuitsController {
    */
 
   @ApiOperation({
-    summary: 'Creates a new circuit.',
+    summary: "Creates a new circuit.",
     description:
-      'This endpoint allows for the creation of a new circuit with the provided data. This operation is restricted to users with `ADMIN` roles and requires authentication.',
+      "This endpoint allows for the creation of a new circuit with the provided data. This operation is restricted to users with `ADMIN` roles and requires authentication.",
   })
   @ApiCreatedResponse({
     type: CircuitEntity,
-    description: 'The created circuit with the provided data.',
+    description: "The created circuit with the provided data.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated or does not have the required role.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated or does not have the required role.",
   })
   @ApiNotFoundResponse({
     type: NotFoundResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Not Found (404) response ' +
-      'in case no competition matching the specified competition ID that the circuit to be related tp exists.',
+      "A JSON object containing the status code, error and the message of the Not Found (404) response " +
+      "in case no competition matching the specified competition ID that the circuit to be related tp exists.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error, and the message of the Internal Server Error (500) response that is returned when an unexpected condition was encountered and no more specific message is suitable.',
+      "A JSON object containing the status code, error, and the message of the Internal Server Error (500) response that is returned when an unexpected condition was encountered and no more specific message is suitable.",
   })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
@@ -308,26 +307,26 @@ export class CircuitsController {
   async create(
     @Body() createCircuitDto: CreateCircuitBodyDto,
   ): Promise<CircuitEntity> {
-    const { competitionID, lapRecord, ...rest } = createCircuitDto;
+    const { competitionID, lapRecord, ...rest } = createCircuitDto
 
-    let competition;
+    let competition: Competition | null
 
     try {
       competition = await this.competitionsService.findOne({
         where: {
           id: competitionID,
         },
-      });
+      })
     } catch {
       throw new InternalServerErrorException(
         `An error occurred in retrieving a competition with the specified ID ${competitionID}.`,
-      );
+      )
     }
 
     if (!competition) {
       throw new NotFoundException(
         `No competition was found with the specified competition ID '${competitionID}'.`,
-      );
+      )
     }
     try {
       return new CircuitEntity(
@@ -340,11 +339,11 @@ export class CircuitsController {
           lapRecord: <Prisma.JsonObject>(<unknown>lapRecord),
           ...rest,
         }),
-      );
+      )
     } catch {
       throw new InternalServerErrorException(
         `An error occurred during creating the circuit.`,
-      );
+      )
     }
   }
 
@@ -367,51 +366,51 @@ export class CircuitsController {
    */
 
   @ApiOperation({
-    summary: 'Updates an existing circuit by its unique identifier.',
+    summary: "Updates an existing circuit by its unique identifier.",
     description:
-      'This endpoint allows for the update of an existing circuit with the provided data. This operation is restricted to users with `ADMIN` roles and requires authentication.',
+      "This endpoint allows for the update of an existing circuit with the provided data. This operation is restricted to users with `ADMIN` roles and requires authentication.",
   })
   @ApiParam({
-    name: 'circuitID',
+    name: "circuitID",
     type: Number,
     required: true,
     allowEmptyValue: false,
-    style: 'simple',
-    description: 'The unique identifier of an existing circuit.',
+    style: "simple",
+    description: "The unique identifier of an existing circuit.",
   })
   @ApiOkResponse({
     type: CircuitEntity,
-    description: 'The updated circuit with the specified data.',
+    description: "The updated circuit with the specified data.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated or does not have the required role.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated or does not have the required role.",
   })
   @ApiNotFoundResponse({
     type: NotFoundResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Not Found (404) response ' +
-      'in case no circuit matching the provided circuit ID was found.',
+      "A JSON object containing the status code, error and the message of the Not Found (404) response " +
+      "in case no circuit matching the provided circuit ID was found.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Internal Error (500) response ' +
-      'that is returned when an internal error occurred.',
+      "A JSON object containing the status code, error and the message of the Internal Error (500) response " +
+      "that is returned when an internal error occurred.",
   })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Patch(':circuitID')
+  @Patch(":circuitID")
   async updateCircuit(
     @Param() params: GetCircuitParams,
     @Body() updateCircuitDto: UpdateCircuitDto,
   ): Promise<CircuitEntity> {
-    const { circuitID } = params;
+    const { circuitID } = params
 
-    const { lapRecord, ...rest } = updateCircuitDto;
+    const { lapRecord, ...rest } = updateCircuitDto
 
-    let circuit;
+    let circuit: Circuit | null
     try {
       circuit = await this.circuitsService.update({
         data: {
@@ -419,20 +418,20 @@ export class CircuitsController {
           ...rest,
         },
         where: { id: circuitID },
-      });
+      })
     } catch {
       throw new InternalServerErrorException(
         `An error occurred during the update process for the circuit. ` +
           `Failed to update the circuit with the ID ${circuitID}.`,
-      );
+      )
     }
 
     if (!circuit)
       throw new NotFoundException(
         `No circuit was with the specified ID ${circuitID}.`,
-      );
+      )
 
-    return new CircuitEntity(circuit);
+    return new CircuitEntity(circuit)
   }
 
   /**
@@ -450,60 +449,60 @@ export class CircuitsController {
    * @throws {InternalServerErrorException} - If an error occurred during the deletion process.
    */
   @ApiOperation({
-    summary: 'Deletes a circuit by its unique identifier.',
+    summary: "Deletes a circuit by its unique identifier.",
     description:
-      'Deletes a circuit with the specified unique identifier. This operation is restricted to users with `ADMIN` roles and requires authentication.',
+      "Deletes a circuit with the specified unique identifier. This operation is restricted to users with `ADMIN` roles and requires authentication.",
   })
   @ApiParam({
-    name: 'circuitID',
+    name: "circuitID",
     required: true,
     type: Number,
-    description: 'The unique identifier of the circuit to be deleted.',
+    description: "The unique identifier of the circuit to be deleted.",
   })
   @ApiOkResponse({
     type: CircuitEntity,
-    description: 'The circuit that has been deleted.',
+    description: "The circuit that has been deleted.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error, and the message of the Forbidden (403) response in case the user is not authenticated or does not have the required role.',
+      "A JSON object containing the status code, error, and the message of the Forbidden (403) response in case the user is not authenticated or does not have the required role.",
   })
   @ApiNotFoundResponse({
     type: NotFoundResponse,
     description:
-      'A JSON object containing the status code, error, and the message of the Not Found (404) response in case no circuit matching the provided circuit ID was found.',
+      "A JSON object containing the status code, error, and the message of the Not Found (404) response in case no circuit matching the provided circuit ID was found.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorException,
     description:
-      'A JSON object containing the status code, error, and the message of the Internal Server Error (500) response that is returned when an unexpected condition was encountered.',
+      "A JSON object containing the status code, error, and the message of the Internal Server Error (500) response that is returned when an unexpected condition was encountered.",
   })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Delete(':circuitID')
+  @Delete(":circuitID")
   async deleteCircuit(
     @Param() params: GetCircuitParams,
   ): Promise<CircuitEntity> {
-    const { circuitID } = params;
-    let circuit;
+    const { circuitID } = params
+    let circuit: Circuit | null
     try {
       circuit = await this.circuitsService.remove({
         where: {
           id: circuitID,
         },
-      });
+      })
     } catch {
       throw new InternalServerErrorException(
         `An error occurred during the deletion process for the circuit. ` +
           `Failed to delete the circuit with the ID ${circuitID}.`,
-      );
+      )
     }
     if (!circuit)
       throw new NotFoundException(
         `No circuit was with the specified ID ${circuitID}.`,
-      );
+      )
 
-    return new CircuitEntity(circuit);
+    return new CircuitEntity(circuit)
   }
 }

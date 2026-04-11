@@ -1,30 +1,32 @@
-import { GetTeamsDriversLineupQueryDto } from './get-teams-drivers-lineup.query.dto';
-import { IsBoolean, IsOptional } from 'class-validator';
-import { ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiPropertyOptional } from "@nestjs/swagger"
+import { IsBoolean, IsOptional } from "class-validator"
+import { GetTeamsDriversLineupQueryDto } from "./get-teams-drivers-lineup.query.dto"
 
-export class GetTeamDriverInSpecificSeasonQueryDto implements Partial<GetTeamsDriversLineupQueryDto> {
+export class GetTeamDriverInSpecificSeasonQueryDto
+  implements Partial<GetTeamsDriversLineupQueryDto>
+{
   constructor(partial: Partial<GetTeamsDriversLineupQueryDto>) {
-    const { includeDriver, includeTeam } = partial;
-    Object.assign(this, { includeDriver, includeTeam });
+    const { includeDriver, includeTeam } = partial
+    Object.assign(this, { includeDriver, includeTeam })
   }
 
   @ApiPropertyOptional({
-    name: 'includeDriver',
+    name: "includeDriver",
     description:
-      'A boolean flag that specifies whether the driver details are to be included in the response.',
+      "A boolean flag that specifies whether the driver details are to be included in the response.",
     default: true,
   })
   @IsOptional()
   @IsBoolean()
-  includeDriver: boolean = true;
+  includeDriver: boolean = true
 
   @ApiPropertyOptional({
-    name: 'includeTeam',
+    name: "includeTeam",
     description:
-      'A boolean flag that specifies whether the team details are to be included in the response.',
+      "A boolean flag that specifies whether the team details are to be included in the response.",
     default: true,
   })
   @IsOptional()
   @IsBoolean()
-  includeTeam: boolean = true;
+  includeTeam: boolean = true
 }

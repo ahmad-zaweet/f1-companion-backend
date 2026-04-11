@@ -1,39 +1,15 @@
-# Code Quality Pipeline
-# Runs linting and code quality checks
+# Define pipeline stages
+stages:
+  - quality
 
-.code_quality_base:
-  stage: quality
-  image: node:${NODE_VERSION}
-  cache:
-    key:
-      files:
-        - package-lock.json
-    paths:
-      - node_modules/
-    policy: pull
-  before_script:
-    - npm ci --prefer-offline --no-audit
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-      when: never
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    
-eslint:
-  extends: .code_quality_base
-  script:
-    - npx eslint . --format gitlab --output-file gl-codequality.json || true
-    - npx eslint . --format stylish
-  artifacts:
-    reports:
-      codequality: gl-codequality.json
-    paths:
-      - gl-codequality.json
-    expire_in: 1 week
-    when: always
-  allow_failure: false
-
-prettier:
-  extends: .code_quality_base
-  script:
-    - npx prettier --check "src/**/*.ts" "test/**/*.ts"
-  allow_failure: false
+# Lint job configuration: runs code quality checks using Biome
+lint:
+    image:
+      name: ghcr.io/biomejs/biome:latest  # Use the latest Biome Docker image
+      entrypoint: [""]                    # This is required for the image to work in GitLab CI
+    stage: quality                        # Run in the quality stage
+    script:
+        - biome ci --reporter=gitlab --colors="off"
+    rules:
+        - if: $CI_COMMIT_BRANCH           # Run job for commits on branches
+        - if: $CI_MERGE_REQUEST_ID        # Run job for merge requests

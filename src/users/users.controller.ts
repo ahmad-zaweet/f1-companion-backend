@@ -15,7 +15,7 @@ import {
   Query,
   Req,
   UseGuards,
-} from '@nestjs/common';
+} from "@nestjs/common"
 import {
   ApiCookieAuth,
   ApiCreatedResponse,
@@ -27,30 +27,29 @@ import {
   ApiParam,
   ApiQuery,
   ApiTags,
-} from '@nestjs/swagger';
-import { Role, User } from '@prisma/client';
-import { Request } from 'express';
-import { v4 as uuidv4 } from 'uuid';
-
-import { UsersService } from './users.service';
-import { CreateUserDto } from './dto/create-user.dto';
-import { GetUsersDto } from './dto/get-users.dto';
-import { UpdateUserDto } from './dto/update-user.dto';
-import { GetUserParams } from './dto/params/get-user.params';
-import { FindUserParams } from './dto/params/find-user.params';
-import { Roles } from '../auth/roles.decorator';
-import { RolesGuard } from '../auth/roles.guard';
-import { AuthenticatedGuard } from '../auth/auth-guards/authenticated.guard';
-import { UserEntity } from './entities/user.entity';
+} from "@nestjs/swagger"
+import { Role, User } from "@prisma/client"
+import { Request } from "express"
+import { v4 as uuidv4 } from "uuid"
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,
   NotFoundResponse,
-} from '../_types/Responses';
+} from "../_types/Responses"
+import { AuthenticatedGuard } from "../auth/auth-guards/authenticated.guard"
+import { Roles } from "../auth/roles.decorator"
+import { RolesGuard } from "../auth/roles.guard"
+import { CreateUserDto } from "./dto/create-user.dto"
+import { GetUsersDto } from "./dto/get-users.dto"
+import { FindUserParams } from "./dto/params/find-user.params"
+import { GetUserParams } from "./dto/params/get-user.params"
+import { UpdateUserDto } from "./dto/update-user.dto"
+import { UserEntity } from "./entities/user.entity"
+import { UsersService } from "./users.service"
 
 @ApiCookieAuth()
-@ApiTags('Users')
-@Controller('users')
+@ApiTags("Users")
+@Controller("users")
 export class UsersController {
   constructor(
     private readonly usersService: UsersService,
@@ -68,42 +67,42 @@ export class UsersController {
    * @throws InternalServerErrorException if an error occurs during the retrieval process.
    */
   @ApiOperation({
-    summary: 'Retrieves multiple users based on the provided query parameters.',
+    summary: "Retrieves multiple users based on the provided query parameters.",
     description:
-      'This endpoint allows to query users with various filters. It supports pagination through `skip` and `take` parameters, and sorting via `sortBy` and `sortOrder` parameters. It is protected and requires authentication and `ADMIN` role.',
+      "This endpoint allows to query users with various filters. It supports pagination through `skip` and `take` parameters, and sorting via `sortBy` and `sortOrder` parameters. It is protected and requires authentication and `ADMIN` role.",
   })
   @ApiOkResponse({
     type: [UserEntity],
     description:
-      'An array of all Users or an array of Users based on the provided filters.',
+      "An array of all Users or an array of Users based on the provided filters.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response ' +
-      'that is returned when a user is not authorized to access this endpoint.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response " +
+      "that is returned when a user is not authorized to access this endpoint.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Internal Error (500) response ' +
-      'that is returned when an internal error occurred.',
+      "A JSON object containing the status code, error and the message of the Internal Error (500) response " +
+      "that is returned when an internal error occurred.",
   })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Get()
   async getUsers(@Query() query: GetUsersDto): Promise<UserEntity[]> {
     try {
-      const users = await this.usersService.findMany(query);
-      return users.map((user) => new UserEntity(user));
+      const users = await this.usersService.findMany(query)
+      return users.map((user) => new UserEntity(user))
     } catch {
       this.loggerService.error(
-        'An error occurred when attempting to retrieve multiple users.',
+        "An error occurred when attempting to retrieve multiple users.",
         UsersController.name,
-      );
+      )
       throw new InternalServerErrorException(
-        'An error occurred in retrieving users.',
-      );
+        "An error occurred in retrieving users.",
+      )
     }
   }
 
@@ -116,31 +115,31 @@ export class UsersController {
    * or if an unknown error occurs during user creation.
    */
   @ApiOperation({
-    summary: 'Creates a new user with the provided user data.',
+    summary: "Creates a new user with the provided user data.",
     description:
-      'This endpoint allows for creating a new user with the specified username, password, name and role. It is protected and requires authentication and `ADMIN` role.',
+      "This endpoint allows for creating a new user with the specified username, password, name and role. It is protected and requires authentication and `ADMIN` role.",
   })
   @ApiCreatedResponse({
     type: UserEntity,
-    description: 'The user was successfully created with the provided data.',
+    description: "The user was successfully created with the provided data.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response ' +
-      'that is returned when a user is not authorized to access this endpoint.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response " +
+      "that is returned when a user is not authorized to access this endpoint.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Internal Error (500) response ' +
-      'that is returned when an internal error occurred.',
+      "A JSON object containing the status code, error and the message of the Internal Error (500) response " +
+      "that is returned when an internal error occurred.",
   })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Post()
   async createUser(@Body() createUserDto: CreateUserDto): Promise<UserEntity> {
-    return new UserEntity(await this.usersService.createUser(createUserDto));
+    return new UserEntity(await this.usersService.createUser(createUserDto))
   }
 
   /**
@@ -152,46 +151,46 @@ export class UsersController {
    * @throws {NotFoundException} Throws a NotFoundException if no user is found with the specified ID.
    */
   @ApiOperation({
-    summary: 'Retrieves a user by their unique ID.',
+    summary: "Retrieves a user by their unique ID.",
     description:
       "This endpoint allows for retrieving an existing user's information such as username, name and role. It requires the the ID of the user. This operation is restricted to users with `ADMIN` roles and requires authentication.",
   })
   @ApiParam({
-    name: 'userID',
+    name: "userID",
     required: true,
     type: String,
-    description: 'The unique identifier of the user to update.',
+    description: "The unique identifier of the user to update.",
     example: uuidv4(),
   })
   @ApiOkResponse({
     type: UserEntity,
-    description: 'The user entity that matches the specified user ID.',
+    description: "The user entity that matches the specified user ID.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response ' +
-      'that is returned when a user is not authorized to access this endpoint.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response " +
+      "that is returned when a user is not authorized to access this endpoint.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Internal Error (500) response ' +
-      'that is returned when an internal error occurred.',
+      "A JSON object containing the status code, error and the message of the Internal Error (500) response " +
+      "that is returned when an internal error occurred.",
   })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Get(':userID')
+  @Get(":userID")
   async getUserByID(@Param() params: GetUserParams): Promise<UserEntity> {
-    const { userID } = params;
+    const { userID } = params
 
-    const user = await this.usersService.findOne({ id: userID });
+    const user = await this.usersService.findOne({ id: userID })
     if (!user) {
       throw new NotFoundException(
         `No user was found with the specified ID '${userID}'.`,
-      );
+      )
     }
-    return new UserEntity(user);
+    return new UserEntity(user)
   }
 
   /**
@@ -203,49 +202,49 @@ export class UsersController {
    * @throws {NotFoundException} Throws a NotFoundException if no user is found with the specified ID.
    */
   @ApiOperation({
-    summary: 'Update a user based on the provided data and unique identifier.',
+    summary: "Update a user based on the provided data and unique identifier.",
     description:
       "This endpoint allows for updating an existing user's information such as username, name and role. It requires the the ID of the user. This operation is restricted to users with `ADMIN` roles and requires authentication.",
   })
   @ApiParam({
-    name: 'userID',
+    name: "userID",
     required: true,
     type: String,
-    description: 'The unique identifier of the user to update.',
+    description: "The unique identifier of the user to update.",
     example: uuidv4(),
   })
   @ApiOkResponse({
     type: UserEntity,
     description:
-      'The updated `UserEntity` object representing the user with the updated data.',
+      "The updated `UserEntity` object representing the user with the updated data.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response ' +
-      'that is returned when a user is not authorized to access this endpoint.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response " +
+      "that is returned when a user is not authorized to access this endpoint.",
   })
   @ApiNotFoundResponse({
     type: NotFoundResponse,
     description:
-      'A JSON object containing the status code and the message of the Not Found (404) response ' +
-      'that is returned when no user was found with an ID matching the ID provided in the path parameters.',
+      "A JSON object containing the status code and the message of the Not Found (404) response " +
+      "that is returned when no user was found with an ID matching the ID provided in the path parameters.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Internal Error (500) response ' +
-      'that is returned when an internal error occurred.',
+      "A JSON object containing the status code, error and the message of the Internal Error (500) response " +
+      "that is returned when an internal error occurred.",
   })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Patch(':userID')
+  @Patch(":userID")
   async updateUser(
     @Param() params: GetUserParams,
     @Body() updateUserDto: UpdateUserDto,
   ): Promise<UserEntity> {
-    const { userID } = params;
-    const { username, name, role } = updateUserDto;
+    const { userID } = params
+    const { username, name, role } = updateUserDto
     const user = await this.usersService.updateUser({
       data: {
         username: username,
@@ -255,15 +254,15 @@ export class UsersController {
       where: {
         id: userID,
       },
-    });
+    })
 
     if (!user) {
       throw new NotFoundException(
         `No user was found with the specified ID '${userID}'.`,
-      );
+      )
     }
 
-    return new UserEntity(user);
+    return new UserEntity(user)
   }
 
   /**
@@ -277,39 +276,39 @@ export class UsersController {
    */
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Delete(':userID')
+  @Delete(":userID")
   @ApiOperation({
-    summary: 'Deletes a user based on the provided user ID.',
+    summary: "Deletes a user based on the provided user ID.",
     description:
-      'This endpoint allows for deleting a user by their unique ID. It is restricted to users with `ADMIN` role and requires authentication.',
+      "This endpoint allows for deleting a user by their unique ID. It is restricted to users with `ADMIN` role and requires authentication.",
   })
   @ApiParam({
-    name: 'userID',
+    name: "userID",
     required: true,
     allowEmptyValue: false,
     type: String,
-    description: 'The unique identifier of the user to delete.',
+    description: "The unique identifier of the user to delete.",
     example: uuidv4(),
   })
   @ApiOkResponse({
     type: UserEntity,
     description:
-      'The deleted `UserEntity` object that represents the users that was deleted.',
+      "The deleted `UserEntity` object that represents the users that was deleted.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error, and message of the Forbidden (403) response that is returned when a user is not authorized to access this endpoint.',
+      "A JSON object containing the status code, error, and message of the Forbidden (403) response that is returned when a user is not authorized to access this endpoint.",
   })
   @ApiNotFoundResponse({
     type: NotFoundResponse,
     description:
-      'A JSON object containing the status code and the message of the Not Found (404) response that is returned when no user was found with the specified ID.',
+      "A JSON object containing the status code and the message of the Not Found (404) response that is returned when no user was found with the specified ID.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error, and the message of the Internal Error (500) response that is returned when an internal error occurred.',
+      "A JSON object containing the status code, error, and the message of the Internal Error (500) response that is returned when an internal error occurred.",
   })
   async deleteUser(
     @Param() params: GetUserParams,
@@ -317,18 +316,18 @@ export class UsersController {
   ): Promise<UserEntity> {
     if ((request.user as User).id === params.userID) {
       throw new ConflictException(
-        'Cannot delete user that is currently being used.',
-      );
+        "Cannot delete user that is currently being used.",
+      )
     }
-    const { userID } = params;
-    const user = await this.usersService.deleteUser({ id: userID });
+    const { userID } = params
+    const user = await this.usersService.deleteUser({ id: userID })
 
     if (!user) {
       throw new NotFoundException(
         `No user was found with the specified ID '${userID}'.`,
-      );
+      )
     }
-    return new UserEntity(user);
+    return new UserEntity(user)
   }
 
   /**
@@ -342,53 +341,53 @@ export class UsersController {
    */
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Get('/find/by')
+  @Get("/find/by")
   @ApiOperation({
-    summary: 'Retrieve a user based on the provided username.',
+    summary: "Retrieve a user based on the provided username.",
     description:
       "This endpoint allows for fetching an existing user's information by their registered username. It requires the username of the user as a query parameter. This operation is restricted to users with `ADMIN` roles and requires authentication.",
   })
   @ApiQuery({
-    name: 'username',
+    name: "username",
     required: true,
     type: String,
-    example: 'jane_doe',
-    description: 'The unique username of the user to be searched for.',
+    example: "jane_doe",
+    description: "The unique username of the user to be searched for.",
   })
   @ApiOkResponse({
     type: UserEntity,
-    description: 'The user entity that matches the specified username.',
+    description: "The user entity that matches the specified username.",
   })
   @ApiNotFoundResponse({
     type: NotFoundResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Not Found (404) response ' +
-      'that is returned when no user is found matching the username that was provided or no user was found with a username containing a substring of the provided username.',
+      "A JSON object containing the status code, error and the message of the Not Found (404) response " +
+      "that is returned when no user is found matching the username that was provided or no user was found with a username containing a substring of the provided username.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response ' +
-      'that is returned when a user is not authorized to access this endpoint.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response " +
+      "that is returned when a user is not authorized to access this endpoint.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Internal Error (500) response ' +
-      'that is returned when an internal error occurred.',
+      "A JSON object containing the status code, error and the message of the Internal Error (500) response " +
+      "that is returned when an internal error occurred.",
   })
   async getUserByUsername(
     @Query() params: FindUserParams,
   ): Promise<UserEntity | null> {
-    const { username } = params;
+    const { username } = params
 
-    const user = await this.usersService.findOne({ username: username });
+    const user = await this.usersService.findOne({ username: username })
     if (!user) {
       throw new NotFoundException(
-        'No user was found the matches the provided filter.',
-      );
+        "No user was found the matches the provided filter.",
+      )
     } else {
-      return new UserEntity(user);
+      return new UserEntity(user)
     }
   }
 }

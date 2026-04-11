@@ -1,75 +1,78 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Transform } from 'class-transformer';
-import Decimal from 'decimal.js';
-import { DriverWithNationalityAndCountry } from '../types/driver-with-nationality-and-country';
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
+import { Transform } from "class-transformer"
+import Decimal from "decimal.js"
+import { DriverWithNationalityAndCountry } from "../types/driver-with-nationality-and-country"
 
 interface HighestRaceFinish {
-  position: number;
-  number: number;
+  position: number
+  number: number
 }
 
-export class DriverEntity implements Omit<
-  Partial<DriverWithNationalityAndCountry>,
-  'nationalityID' | 'countryID' | 'nationality' | 'country' | 'birthdate'
-> {
+export class DriverEntity
+  implements
+    Omit<
+      Partial<DriverWithNationalityAndCountry>,
+      "nationalityID" | "countryID" | "nationality" | "country" | "birthdate"
+    >
+{
   constructor(partialDriver: Partial<DriverWithNationalityAndCountry>) {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { nationalityID, countryID, ...rest } = partialDriver;
-    Object.assign(this, rest);
+    const { nationalityID, countryID, ...rest } = partialDriver
+    Object.assign(this, rest)
   }
 
   @ApiProperty()
-  id: number;
+  id: number
 
   @ApiProperty()
-  name: string;
+  name: string
 
   @ApiProperty()
-  abbreviation: string;
+  abbreviation: string
 
   @ApiPropertyOptional()
-  image?: string;
+  image?: string
 
   @ApiProperty()
   @Transform(({ value }: { value: { name: string } }) => `${value.name}`)
-  nationality: string;
+  nationality: string
 
   @ApiProperty()
   @Transform(({ value }: { value: { name: string } }) => `${value.name}`)
-  country: string;
+  country: string
 
   @ApiProperty()
   @Transform(
-    ({ value }: { value: Date }) => `${value.toISOString().split('T')[0]}`,
+    ({ value }: { value: Date }) => `${value.toISOString().split("T")[0]}`,
   )
-  birthdate: string;
+  birthdate: string
 
   @ApiProperty()
-  birthplace: string;
+  birthplace: string
 
   @ApiProperty()
-  number: number;
+  number: number
 
   @ApiProperty()
-  grandsPrixEntered: number;
+  grandsPrixEntered: number
 
   @ApiProperty()
-  worldChampionships: number;
+  worldChampionships: number
 
   @ApiProperty()
-  podiums: number;
+  podiums: number
 
   @ApiProperty()
   @Transform(
     ({ value }: { value: HighestRaceFinish }) =>
       `${value.position}(x${value.number})`,
   )
-  highestRaceFinish: string;
+  highestRaceFinish: string
 
   @ApiProperty()
-  highestGridPosition: number;
+  highestGridPosition: number
 
   @ApiProperty()
   @Transform(({ value }) => Number(value))
-  careerPoints: Decimal;
+  careerPoints: Decimal
 }

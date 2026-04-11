@@ -1,47 +1,47 @@
-import { registerAs } from '@nestjs/config';
+import { registerAs } from "@nestjs/config"
 
-export default registerAs('swagger', () => ({
-  title: 'F1® Companion Backend API',
+export default registerAs("swagger", () => ({
+  title: "F1® Companion Backend API",
   description:
-    'The F1® Companion Backend API, built with NestJS framework and leveraging Prisma for ORM, ' +
-    'is designed to power the F1® Companion website, a comprehensive platform for Formula 1® enthusiasts.' +
-    'This API provides data on F1® races, including detailed schedules, driver profiles, ' +
-    'constructor information, current standings and circuits information. ' +
-    'Our API serves as your gateway to the thrilling world of Formula 1®.',
-  version: '1.0.0',
+    "The F1® Companion Backend API, built with NestJS framework and leveraging Prisma for ORM, " +
+    "is designed to power the F1® Companion website, a comprehensive platform for Formula 1® enthusiasts." +
+    "This API provides data on F1® races, including detailed schedules, driver profiles, " +
+    "constructor information, current standings and circuits information. " +
+    "Our API serves as your gateway to the thrilling world of Formula 1®.",
+  version: "1.0.0",
   authTag: {
-    name: 'Auth',
+    name: "Auth",
     description:
-      'Manage all authentication and authorization operations within the API. It includes endpoints for user registration, user login, and security measures to ensure that API access is restricted to authorized users only. It is crucial for managing access control and securing user data.',
+      "Manage all authentication and authorization operations within the API. It includes endpoints for user registration, user login, and security measures to ensure that API access is restricted to authorized users only. It is crucial for managing access control and securing user data.",
   },
   circuitsTag: {
-    name: 'Circuits',
+    name: "Circuits",
     description:
-      'Manage circuits, including creating, updating, retrieving, and deleting circuits records. It provides endpoints for various operations related to circuits, ensuring that users can interact with circuits data effectively.',
+      "Manage circuits, including creating, updating, retrieving, and deleting circuits records. It provides endpoints for various operations related to circuits, ensuring that users can interact with circuits data effectively.",
   },
   competitionsTag: {
-    name: 'Competitions',
+    name: "Competitions",
     description:
-      'Manage competitions including creating, updating, retrieving and deleting competitions records. It provides endpoints for various operations related to competitions, ensuring that users can interact with competitions data effectively.',
+      "Manage competitions including creating, updating, retrieving and deleting competitions records. It provides endpoints for various operations related to competitions, ensuring that users can interact with competitions data effectively.",
   },
   driversStandingsTag: {
-    name: 'Drivers Standings',
+    name: "Drivers Standings",
     description:
-      'Manage driver standings, including creating, updating, retrieving, and deleting driver standings records. It provides endpoints for various operations related to driver standings, ensuring that users can interact with driver standings data effectively.',
+      "Manage driver standings, including creating, updating, retrieving, and deleting driver standings records. It provides endpoints for various operations related to driver standings, ensuring that users can interact with driver standings data effectively.",
   },
   teamsStandingsTag: {
-    name: 'Teams Standings',
+    name: "Teams Standings",
     description:
-      'Manage team standings, including creating, updating, retrieving, and deleting team standings records. It provides endpoints for various operations related to team standings, ensuring that users can interact with team standings data effectively.',
+      "Manage team standings, including creating, updating, retrieving, and deleting team standings records. It provides endpoints for various operations related to team standings, ensuring that users can interact with team standings data effectively.",
   },
   teamsDriversLineupsTag: {
-    name: 'Teams Drivers Lineups',
+    name: "Teams Drivers Lineups",
     description:
-      'Manage teams drivers lineups, including creating, updating, retrieving, and deleting team standings records. It provides endpoints for various operations related to teams drivers lineups, ensuring that users can interact with teams drivers lineups data effectively.',
+      "Manage teams drivers lineups, including creating, updating, retrieving, and deleting team standings records. It provides endpoints for various operations related to teams drivers lineups, ensuring that users can interact with teams drivers lineups data effectively.",
   },
   usersTag: {
-    name: 'Users',
+    name: "Users",
     description:
-      'Manage users, including creating, updating, retrieving and deleting users. It provides endpoints for various operation related operations related to users, ensuring that user data are properly managed.',
+      "Manage users, including creating, updating, retrieving and deleting users. It provides endpoints for various operation related operations related to users, ensuring that user data are properly managed.",
   },
-}));
+}))

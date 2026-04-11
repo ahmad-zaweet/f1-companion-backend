@@ -10,7 +10,7 @@ import {
   Post,
   Query,
   UseGuards,
-} from '@nestjs/common';
+} from "@nestjs/common"
 import {
   ApiBody,
   ApiCookieAuth,
@@ -22,29 +22,29 @@ import {
   ApiOperation,
   ApiParam,
   ApiTags,
-} from '@nestjs/swagger';
-import { Role } from '@prisma/client';
+} from "@nestjs/swagger"
+import { Role, Team, TeamStandings } from "@prisma/client"
 
-import { CURRENT_YEAR } from '../_consts/constants';
+import { CURRENT_YEAR } from "../_consts/constants"
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,
   NotFoundResponse,
-} from '../_types/Responses';
-import { AuthenticatedGuard } from '../auth/auth-guards/authenticated.guard';
-import { Roles } from '../auth/roles.decorator';
-import { RolesGuard } from '../auth/roles.guard';
-import { TeamsService } from '../teams/teams.service';
-import { CreateTeamStandingBodyDto } from './dto/create-team-standing.body.dto';
-import { GetTeamsStandingsQueryDto } from './dto/get-teams-standings.query.dto';
-import { GetTeamStandingInSpecifiedSeasonParams } from './dto/params/get-team-standing-in-specified-season.params';
-import { UpdateTeamStandingBodyDto } from './dto/update-team-standing.body.dto';
-import { TeamStandingEntity } from './entities/team-standing.entity';
-import { TeamsStandingsService } from './teams-standings.service';
+} from "../_types/Responses"
+import { AuthenticatedGuard } from "../auth/auth-guards/authenticated.guard"
+import { Roles } from "../auth/roles.decorator"
+import { RolesGuard } from "../auth/roles.guard"
+import { TeamsService } from "../teams/teams.service"
+import { CreateTeamStandingBodyDto } from "./dto/create-team-standing.body.dto"
+import { GetTeamsStandingsQueryDto } from "./dto/get-teams-standings.query.dto"
+import { GetTeamStandingInSpecifiedSeasonParams } from "./dto/params/get-team-standing-in-specified-season.params"
+import { UpdateTeamStandingBodyDto } from "./dto/update-team-standing.body.dto"
+import { TeamStandingEntity } from "./entities/team-standing.entity"
+import { TeamsStandingsService } from "./teams-standings.service"
 
 @ApiCookieAuth()
-@ApiTags('Teams Standings')
-@Controller('teams-standings')
+@ApiTags("Teams Standings")
+@Controller("teams-standings")
 export class TeamsStandingsController {
   /**
    * Controller responsible for handling requests related to teams standings.
@@ -64,24 +64,24 @@ export class TeamsStandingsController {
 
   @ApiOperation({
     description:
-      'Retrieves an array of team standings based on provided filters such as `season`, `points`, `team ID`, and more. It supports pagination through `skip` and `take` parameters and allows sorting by a specified column in ascending or descending order.',
+      "Retrieves an array of team standings based on provided filters such as `season`, `points`, `team ID`, and more. It supports pagination through `skip` and `take` parameters and allows sorting by a specified column in ascending or descending order.",
   })
   @ApiOkResponse({
     type: [TeamStandingEntity],
     description:
-      'An array of all Teams Standings or an array of Teams Standings based on the provided filters.',
+      "An array of all Teams Standings or an array of Teams Standings based on the provided filters.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response ' +
-      'that is returned when a user is not authorized to access this endpoint.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response " +
+      "that is returned when a user is not authorized to access this endpoint.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Internal Error (500) response ' +
-      'that is returned when an internal error occurred.',
+      "A JSON object containing the status code, error and the message of the Internal Error (500) response " +
+      "that is returned when an internal error occurred.",
   })
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Get()
@@ -131,7 +131,7 @@ export class TeamsStandingsController {
               ...(seasonBefore && { lt: seasonBefore }),
               ...(seasonAfter && { gt: seasonAfter }),
             }
-          : season;
+          : season
 
       const teamStandingsPoints =
         pointsLessThan || pointsMoreThan
@@ -139,7 +139,7 @@ export class TeamsStandingsController {
               ...(pointsLessThan && { lt: pointsLessThan }),
               ...(pointsMoreThan && { gt: pointsMoreThan }),
             }
-          : points;
+          : points
 
       const filters = {
         ...(teamStandingsSeason && { season: teamStandingsSeason }),
@@ -152,7 +152,7 @@ export class TeamsStandingsController {
             },
           },
         }),
-      };
+      }
 
       const teamsStandings = await this.teamsStandingsService.findMany({
         skip: skip,
@@ -162,55 +162,55 @@ export class TeamsStandingsController {
           team: includeTeam,
         },
         orderBy: sortBy ? { [sortBy]: sortOrder } : undefined,
-      });
-      return teamsStandings.map((standing) => new TeamStandingEntity(standing));
+      })
+      return teamsStandings.map((standing) => new TeamStandingEntity(standing))
     } catch {
       throw new InternalServerErrorException(
-        'An error occurred in retrieving Teams Standings.',
-      );
+        "An error occurred in retrieving Teams Standings.",
+      )
     }
   }
 
   @ApiOperation({
     description:
-      'Fetches a specific team standing record based on the given season and team ID. It optionally includes team details in the response.',
+      "Fetches a specific team standing record based on the given season and team ID. It optionally includes team details in the response.",
   })
   @ApiParam({
-    name: 'season',
+    name: "season",
     type: Number,
-    description: 'The season in which the standing currently is in.',
+    description: "The season in which the standing currently is in.",
     example: CURRENT_YEAR,
   })
   @ApiParam({
-    name: 'teamID',
+    name: "teamID",
     type: Number,
-    description: 'The team ID for the team which their standing to be fetched.',
+    description: "The team ID for the team which their standing to be fetched.",
     example: 1,
   })
   @ApiOkResponse({
     type: TeamStandingEntity,
     description:
-      'The team standing entity that matches the specified team ID and season.',
+      "The team standing entity that matches the specified team ID and season.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.",
   })
   @ApiNotFoundResponse({
     type: NotFoundResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Not Found (404) response ' +
-      'in case no team standing matching the specified season and team ID exists.',
+      "A JSON object containing the status code, error and the message of the Not Found (404) response " +
+      "in case no team standing matching the specified season and team ID exists.",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Internal Error (500) response ' +
-      'that is returned when an internal error occurred.',
+      "A JSON object containing the status code, error and the message of the Internal Error (500) response " +
+      "that is returned when an internal error occurred.",
   })
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Get(':season/:teamID')
+  @Get(":season/:teamID")
   async getTeamStandingInSpecifiedSeason(
     @Param() { teamID, season }: GetTeamStandingInSpecifiedSeasonParams,
     @Query() { includeTeam }: GetTeamsStandingsQueryDto,
@@ -227,7 +227,7 @@ export class TeamsStandingsController {
      * @throws {NotFoundException} if no team standing result is found for the specified team ID and season.
      * @throws {InternalServerErrorException} if an error occurs while retrieving the team standings result.
      */
-    let teamStandingInSpecifiedSeason;
+    let teamStandingInSpecifiedSeason: TeamStandings | null
     try {
       teamStandingInSpecifiedSeason = await this.teamsStandingsService.findOne({
         where: {
@@ -239,39 +239,39 @@ export class TeamsStandingsController {
         include: {
           team: includeTeam,
         },
-      });
+      })
     } catch {
       throw new InternalServerErrorException(
-        'An error occurred in retrieving team standings result.',
-      );
+        "An error occurred in retrieving team standings result.",
+      )
     }
 
     if (!teamStandingInSpecifiedSeason) {
       throw new NotFoundException(`No team standings result was found
-      matching the team ID ${teamID} in the season ${season}.`);
+      matching the team ID ${teamID} in the season ${season}.`)
     }
 
-    return new TeamStandingEntity(teamStandingInSpecifiedSeason);
+    return new TeamStandingEntity(teamStandingInSpecifiedSeason)
   }
 
   @ApiOperation({
     description:
-      'Creates a new team standing record with details such as team ID, season, and points. This endpoint is restricted to users with the `ADMIN` role.',
+      "Creates a new team standing record with details such as team ID, season, and points. This endpoint is restricted to users with the `ADMIN` role.",
   })
   @ApiBody({
     type: CreateTeamStandingBodyDto,
     description:
-      'The data of the team standing to be created, which includes the Team ID to connect to the Team Standing, the season' +
-      ' of the standing and the number of points that the team has accumulated.',
+      "The data of the team standing to be created, which includes the Team ID to connect to the Team Standing, the season" +
+      " of the standing and the number of points that the team has accumulated.",
   })
   @ApiCreatedResponse({
     type: TeamStandingEntity,
-    description: 'The created team standing entity.',
+    description: "The created team standing entity.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.",
   })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
@@ -292,21 +292,22 @@ export class TeamsStandingsController {
      * @throws {InternalServerErrorException} if an error occurs during fetching the team that
      * corresponds to the specified ID or creating the team standings result.
      */
-    let team, createdTeamStandings;
+    let team: Team | null
+    let createdTeamStandings: TeamStandings
     try {
       team = await this.teamsService.findOne({
         id: teamID,
-      });
+      })
     } catch {
       throw new InternalServerErrorException(
         `An error occurred during fetching the team that ` +
           `matches the specified team ID ${teamID}.`,
-      );
+      )
     }
     if (!team)
       throw new NotFoundException(
         `No team was found matching the specified team ID ${teamID}.`,
-      );
+      )
 
     try {
       createdTeamStandings = await this.teamsStandingsService.create({
@@ -317,45 +318,45 @@ export class TeamsStandingsController {
         },
         points: points,
         season: season,
-      });
+      })
 
-      return new TeamStandingEntity(createdTeamStandings);
+      return new TeamStandingEntity(createdTeamStandings)
     } catch {
       throw new InternalServerErrorException(
         `An error occurred during creating team standings result.`,
-      );
+      )
     }
   }
 
   @ApiOperation({
     description:
-      'Updates an existing team standing record for a specified season and team ID with new values for points and/or season. This operation is limited to `ADMIN` users.',
+      "Updates an existing team standing record for a specified season and team ID with new values for points and/or season. This operation is limited to `ADMIN` users.",
   })
   @ApiParam({
-    name: 'season',
+    name: "season",
     type: Number,
-    description: 'The season in which the standing currently is in.',
+    description: "The season in which the standing currently is in.",
     example: CURRENT_YEAR,
   })
   @ApiParam({
-    name: 'teamID',
+    name: "teamID",
     type: Number,
-    description: 'The team ID for the team which their standing to be fetched.',
+    description: "The team ID for the team which their standing to be fetched.",
     example: 1,
   })
   @ApiBody({
     type: UpdateTeamStandingBodyDto,
-    description: 'Data required to update an existing team standing.',
+    description: "Data required to update an existing team standing.",
     examples: {
       firstExample: {
-        summary: 'Update points and season',
+        summary: "Update points and season",
         value: {
           points: 42,
           season: 2022,
         },
       },
       secondExample: {
-        summary: 'Update points',
+        summary: "Update points",
         value: {
           points: 36,
         },
@@ -364,22 +365,22 @@ export class TeamsStandingsController {
   })
   @ApiOkResponse({
     type: TeamStandingEntity,
-    description: 'The updated team standing entity.',
+    description: "The updated team standing entity.",
   })
   @ApiNotFoundResponse({
     type: NotFoundResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Not Found (404) response ' +
-      'in case no team standing matching the specified season and team ID exists.',
+      "A JSON object containing the status code, error and the message of the Not Found (404) response " +
+      "in case no team standing matching the specified season and team ID exists.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response in case the user is not authenticated.",
   })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Patch(':season/:teamID')
+  @Patch(":season/:teamID")
   async updateTeamStandingInSpecifiedSeason(
     @Param() { teamID, season }: GetTeamStandingInSpecifiedSeasonParams,
     @Body() updateTeamStandingDto: UpdateTeamStandingBodyDto,
@@ -395,7 +396,7 @@ export class TeamsStandingsController {
      * @throws {NotFoundException} - If no team standings result is found matching the team ID and season.
      * @throws {InternalServerErrorException} - If an internal error occurs during the update process.
      */
-    let teamStanding;
+    let teamStanding: TeamStandings | null = null
     try {
       teamStanding = await this.teamsStandingsService.update({
         data: updateTeamStandingDto,
@@ -405,58 +406,58 @@ export class TeamsStandingsController {
             season: season,
           },
         },
-      });
+      })
     } catch {
       throw new InternalServerErrorException(
         `An error occurred during the update process for team standings. ` +
           `Failed to update standings for team ID ${teamID} in season ${season}. `,
-      );
+      )
     }
 
     if (!teamStanding)
       throw new NotFoundException(
         `No team standings result was found ` +
           `matching the team ID ${teamID} in the season ${season}.`,
-      );
+      )
 
-    return new TeamStandingEntity(teamStanding);
+    return new TeamStandingEntity(teamStanding)
   }
 
   @ApiOperation({
     description:
-      'Deletes a team standing record for the given season and team ID. This action is permitted only for users with the `ADMIN` role.',
+      "Deletes a team standing record for the given season and team ID. This action is permitted only for users with the `ADMIN` role.",
   })
   @ApiParam({
-    name: 'season',
+    name: "season",
     type: Number,
-    description: 'The season in which the standing currently is in.',
+    description: "The season in which the standing currently is in.",
     example: CURRENT_YEAR,
   })
   @ApiParam({
-    name: 'teamID',
+    name: "teamID",
     type: Number,
-    description: 'The team ID for the team which their standing to be fetched.',
+    description: "The team ID for the team which their standing to be fetched.",
     example: 1,
   })
   @ApiOkResponse({
     type: TeamStandingEntity,
-    description: 'The team standing entity that was deleted.',
+    description: "The team standing entity that was deleted.",
   })
   @ApiNotFoundResponse({
     type: NotFoundResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Not Found (404) response ' +
-      'in case no team standing matching the specified season and team ID exists.',
+      "A JSON object containing the status code, error and the message of the Not Found (404) response " +
+      "in case no team standing matching the specified season and team ID exists.",
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response ' +
-      'in case the user is not authenticated.',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response " +
+      "in case the user is not authenticated.",
   })
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
-  @Delete(':season/:teamID')
+  @Delete(":season/:teamID")
   async deleteTeamStandingInSpecifiedSeason(
     @Param() { season, teamID }: GetTeamStandingInSpecifiedSeasonParams,
   ): Promise<TeamStandingEntity> {
@@ -471,7 +472,7 @@ export class TeamsStandingsController {
      * @throws {NotFoundException} if no team standing result is found for the specified team ID and season.
      * @throws {InternalServerErrorException} if an error occurs during the delete process for team standings.
      */
-    let teamStanding;
+    let teamStanding: TeamStandings | null = null
 
     try {
       teamStanding = await this.teamsStandingsService.remove({
@@ -479,17 +480,17 @@ export class TeamsStandingsController {
           teamID: teamID,
           season: season,
         },
-      });
+      })
     } catch {
       throw new InternalServerErrorException(`An error occurred during the delete process for team standings.
-      Failed to delete standings for team ID ${teamID} in season ${season}.`);
+      Failed to delete standings for team ID ${teamID} in season ${season}.`)
     }
 
     if (!teamStanding) {
       throw new NotFoundException(`No team standings result was found
-      matching the team ID ${teamID} in the season ${season}.`);
+      matching the team ID ${teamID} in the season ${season}.`)
     }
 
-    return new TeamStandingEntity(teamStanding);
+    return new TeamStandingEntity(teamStanding)
   }
 }

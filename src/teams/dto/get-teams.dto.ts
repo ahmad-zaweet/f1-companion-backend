@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client"
 import {
   IsAlpha,
   IsIn,
@@ -8,101 +9,101 @@ import {
   IsString,
   Max,
   Min,
-} from 'class-validator';
-import { Prisma } from '@prisma/client';
-import { BaseGetEntitiesDto } from '../../base-dto/base-get-entities.dto';
+} from "class-validator"
+import { BaseGetEntitiesDto } from "../../base-dto/base-get-entities.dto"
 
-const CURRENT_YEAR: number = new Date().getUTCFullYear();
+const CURRENT_YEAR: number = new Date().getUTCFullYear()
 
-const columnsNames = Prisma.dmmf.datamodel.models
-  .find((model) => model.name === 'Team')!
-  .fields.map((field) => field.name);
+const columnsNames =
+  Prisma.dmmf.datamodel.models
+    .find((model) => model.name === "Team")
+    ?.fields.map((field) => field.name) ?? []
 
 export class GetTeamsDto extends BaseGetEntitiesDto {
   @IsOptional()
   @IsString()
   @IsAlpha()
   @IsNotEmpty()
-  base?: string;
+  base?: string
 
   @IsOptional()
   @IsInt()
   @Min(1900)
   @Max(CURRENT_YEAR)
-  firstTeamEntry?: number;
+  firstTeamEntry?: number
 
   @IsOptional()
   @IsInt()
   @Min(1900)
   @Max(CURRENT_YEAR)
-  firstTeamEntryBefore?: number;
+  firstTeamEntryBefore?: number
 
   @IsOptional()
   @IsInt()
   @Min(1900)
   @Max(CURRENT_YEAR)
-  firstTeamEntryAfter?: number;
+  firstTeamEntryAfter?: number
 
   @IsOptional()
   @IsInt()
   @Min(0)
   @Max(100)
-  worldChampionships?: number;
+  worldChampionships?: number
 
   @IsOptional()
   @IsInt()
   @IsPositive()
   @Min(1)
   @Max(100)
-  worldChampionshipsLessThan?: number;
+  worldChampionshipsLessThan?: number
 
   @IsOptional()
   @IsInt()
   @Min(0)
   @Max(100)
-  worldChampionshipsMoreThan?: number;
+  worldChampionshipsMoreThan?: number
 
   @IsOptional()
   @IsInt()
   @IsPositive()
   @Min(0)
   @Max(999)
-  polePositions?: number;
+  polePositions?: number
 
   @IsOptional()
   @IsInt()
   @IsPositive()
   @Min(1)
   @Max(999)
-  polePositionsLessThan?: number;
+  polePositionsLessThan?: number
 
   @IsOptional()
   @IsInt()
   @Min(0)
   @Max(999)
-  polePositionsMoreThan?: number;
+  polePositionsMoreThan?: number
 
   @IsOptional()
   @IsInt()
   @IsPositive()
   @Min(1)
   @Max(999)
-  fastestLaps?: number;
+  fastestLaps?: number
 
   @IsOptional()
   @IsInt()
   @IsPositive()
   @Min(1)
   @Max(999)
-  fastestLapsMoreThan?: number;
+  fastestLapsMoreThan?: number
 
   @IsOptional()
   @IsInt()
   @Min(0)
   @Max(999)
-  fastestLapsLessThan?: number;
+  fastestLapsLessThan?: number
 
   @IsOptional()
   @IsIn(columnsNames)
-  sortBy?: string;
+  sortBy?: string
 }

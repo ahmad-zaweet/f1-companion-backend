@@ -1,20 +1,20 @@
-import { NestFactory, Reflector } from '@nestjs/core';
-import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { PrismaClient } from '@prisma/client';
-import helmet from 'helmet';
-import * as session from 'express-session';
-import * as passport from 'passport';
-import { PrismaSessionStore } from '@quixo3/prisma-session-store';
-import * as winston from 'winston';
+import { ClassSerializerInterceptor, ValidationPipe } from "@nestjs/common"
+import { ConfigService } from "@nestjs/config"
+import { NestFactory, Reflector } from "@nestjs/core"
+import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger"
+import { PrismaClient } from "@prisma/client"
+import { PrismaSessionStore } from "@quixo3/prisma-session-store"
+import * as session from "express-session"
+import helmet from "helmet"
 import {
   utilities as nestWinstonModuleUtilities,
   WinstonModule,
-} from 'nest-winston';
-import { SwaggerTheme, SwaggerThemeName } from 'swagger-themes';
+} from "nest-winston"
+import * as passport from "passport"
+import { SwaggerTheme, SwaggerThemeName } from "swagger-themes"
+import * as winston from "winston"
 
-import { AppModule } from './app.module';
+import { AppModule } from "./app.module"
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -25,7 +25,7 @@ async function bootstrap() {
           format: winston.format.combine(
             winston.format.timestamp(),
             winston.format.ms(),
-            nestWinstonModuleUtilities.format.nestLike('f1-companion-backend', {
+            nestWinstonModuleUtilities.format.nestLike("f1-companion-backend", {
               colors: true,
               prettyPrint: true,
             }),
@@ -33,12 +33,12 @@ async function bootstrap() {
         }),
       ],
     }),
-  });
+  })
   app.enableCors({
-    origin: process.env.ALLOWED_ORIGINS?.split(',') || 'http://localhost:3000',
+    origin: process.env.ALLOWED_ORIGINS?.split(",") || "http://localhost:3000",
     credentials: true,
-  });
-  app.setGlobalPrefix('api/v1');
+  })
+  app.setGlobalPrefix("api/v1")
   app.useGlobalPipes(
     new ValidationPipe({
       transform: true,
@@ -48,10 +48,10 @@ async function bootstrap() {
       forbidUnknownValues: true,
       forbidNonWhitelisted: true,
     }),
-  );
-  app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
+  )
+  app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)))
 
-  app.enableShutdownHooks();
+  app.enableShutdownHooks()
   app.use(
     helmet({
       contentSecurityPolicy: {
@@ -59,7 +59,7 @@ async function bootstrap() {
           defaultSrc: ["'self'"],
           styleSrc: ["'self'", "'unsafe-inline'"],
           scriptSrc: ["'self'"],
-          imgSrc: ["'self'", 'data:', 'https:'],
+          imgSrc: ["'self'", "data:", "https:"],
         },
       },
       hsts: {
@@ -68,13 +68,13 @@ async function bootstrap() {
         preload: true,
       },
     }),
-  );
+  )
 
-  const configService = app.get(ConfigService);
+  const configService = app.get(ConfigService)
 
   app.use(
     session({
-      secret: <string>configService.get('API_SECRET'),
+      secret: <string>configService.get("API_SECRET"),
       resave: false,
       saveUninitialized: false,
       cookie: {
@@ -82,7 +82,7 @@ async function bootstrap() {
       },
       store: new PrismaSessionStore(
         new PrismaClient({
-          errorFormat: 'minimal',
+          errorFormat: "minimal",
         }),
         {
           checkPeriod: 2 * 60 * 1000, //ms
@@ -91,60 +91,60 @@ async function bootstrap() {
         },
       ),
     }),
-  );
+  )
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle(configService.get('swagger.title') as string)
-    .setDescription(configService.get('swagger.description') as string)
-    .setVersion(configService.get('swagger.version') as string)
+    .setTitle(configService.get("swagger.title") as string)
+    .setDescription(configService.get("swagger.description") as string)
+    .setVersion(configService.get("swagger.version") as string)
     .addTag(
-      configService.get('swagger.authTag.name') as string,
-      configService.get('swagger.authTag.description') as string,
+      configService.get("swagger.authTag.name") as string,
+      configService.get("swagger.authTag.description") as string,
     )
     .addTag(
-      configService.get('swagger.competitionsTag.name') as string,
-      configService.get('swagger.competitionsTag.description') as string,
+      configService.get("swagger.competitionsTag.name") as string,
+      configService.get("swagger.competitionsTag.description") as string,
     )
     .addTag(
-      configService.get('swagger.circuitsTag.name') as string,
-      configService.get('swagger.circuitsTag.description') as string,
+      configService.get("swagger.circuitsTag.name") as string,
+      configService.get("swagger.circuitsTag.description") as string,
     )
     .addTag(
-      configService.get('swagger.driversStandingsTag.name') as string,
-      configService.get('swagger.driversStandingsTag.description') as string,
+      configService.get("swagger.driversStandingsTag.name") as string,
+      configService.get("swagger.driversStandingsTag.description") as string,
     )
     .addTag(
-      configService.get('swagger.teamsStandingsTag.name') as string,
-      configService.get('swagger.teamsStandingsTag.description') as string,
+      configService.get("swagger.teamsStandingsTag.name") as string,
+      configService.get("swagger.teamsStandingsTag.description") as string,
     )
     .addTag(
-      configService.get('swagger.teamsDriversLineupsTag.name') as string,
-      configService.get('swagger.teamsDriversLineupsTag.description'),
+      configService.get("swagger.teamsDriversLineupsTag.name") as string,
+      configService.get("swagger.teamsDriversLineupsTag.description"),
     )
     .addTag(
-      configService.get('swagger.usersTag.name') as string,
-      configService.get('swagger.usersTag.description'),
+      configService.get("swagger.usersTag.name") as string,
+      configService.get("swagger.usersTag.description"),
     )
-    .addCookieAuth('connect.sid')
-    .build();
+    .addCookieAuth("connect.sid")
+    .build()
 
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  const theme = new SwaggerTheme();
+  const document = SwaggerModule.createDocument(app, swaggerConfig)
+  const theme = new SwaggerTheme()
   const options = {
     explorer: false,
-    customSiteTitle: 'F1 Companion Backend API Swagger Docs',
-    customCss: theme.getBuffer(<SwaggerThemeName>'dracula'),
-  };
-  SwaggerModule.setup('docs', app, document, options);
+    customSiteTitle: "F1 Companion Backend API Swagger Docs",
+    customCss: theme.getBuffer(<SwaggerThemeName>"dracula"),
+  }
+  SwaggerModule.setup("docs", app, document, options)
 
-  app.use(passport.initialize());
-  app.use(passport.session());
+  app.use(passport.initialize())
+  app.use(passport.session())
 
-  await app.listen(3000);
+  await app.listen(3000)
 }
 
 bootstrap().catch((e) => {
   console.error(
     `Failed to bootstrap appliction due to the following error: ${e}`,
-  );
-});
+  )
+})

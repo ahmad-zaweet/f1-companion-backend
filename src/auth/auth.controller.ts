@@ -8,7 +8,7 @@ import {
   Post,
   Req,
   UseGuards,
-} from '@nestjs/common';
+} from "@nestjs/common"
 import {
   ApiForbiddenResponse,
   ApiInternalServerErrorResponse,
@@ -16,24 +16,23 @@ import {
   ApiOperation,
   ApiTags,
   ApiUnauthorizedResponse,
-} from '@nestjs/swagger';
-import { Request } from 'express';
-import { v4 as uuidv4 } from 'uuid';
-
-import { Role, User } from '@prisma/client';
+} from "@nestjs/swagger"
+import { Role, User } from "@prisma/client"
+import { Request } from "express"
+import { v4 as uuidv4 } from "uuid"
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,
-} from '../_types/Responses';
-import { AuthenticatedGuard } from './auth-guards/authenticated.guard';
-import { LocalAuthGuard } from './auth-guards/local-auth.guard';
+} from "../_types/Responses"
+import { AuthenticatedGuard } from "./auth-guards/authenticated.guard"
+import { LocalAuthGuard } from "./auth-guards/local-auth.guard"
 
 interface RequestWithUser extends Request {
-  user: Omit<User, 'password'>;
+  user: Omit<User, "password">
 }
 
-@ApiTags('Auth')
-@Controller('auth')
+@ApiTags("Auth")
+@Controller("auth")
 /**
  * AuthController is responsible for handling authentication-related requests.
  *
@@ -55,43 +54,43 @@ export class AuthController {
   ) {}
 
   @ApiOperation({
-    summary: 'Logs in a user',
+    summary: "Logs in a user",
     description:
-      'Authenticates the user credentials and returns the user details along with a success message.',
+      "Authenticates the user credentials and returns the user details along with a success message.",
   })
   @ApiOkResponse({
-    description: 'User successfully logged in.',
+    description: "User successfully logged in.",
     schema: {
       example: {
         user: {
           id: uuidv4(),
-          username: 'john_doe',
-          name: 'John Doe',
+          username: "john_doe",
+          name: "John Doe",
           role: Role.USER,
           createdAt: new Date(),
           updatedAt: new Date(),
         },
-        message: 'User logged in.',
+        message: "User logged in.",
       },
     },
   })
   @ApiUnauthorizedResponse({
-    description: 'Access denied. Invalid credentials provided.',
+    description: "Access denied. Invalid credentials provided.",
     schema: {
       example: {
         statusCode: 401,
-        message: 'Unauthorized',
+        message: "Unauthorized",
       },
     },
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Internal Error (500) response ' +
-      'that is returned when an internal error occurred.',
+      "A JSON object containing the status code, error and the message of the Internal Error (500) response " +
+      "that is returned when an internal error occurred.",
   })
   @UseGuards(LocalAuthGuard)
-  @Post('login')
+  @Post("login")
   /**
    * Logs in a user.
    *
@@ -103,49 +102,49 @@ export class AuthController {
       this.loggerService.log(
         `User "${req.user.username}" logged in.`,
         AuthController.name,
-      );
+      )
 
       return {
         user: req.user,
-        message: 'User logged in.',
-      };
+        message: "User logged in.",
+      }
     } catch {
       this.loggerService.error(
         `An error occurred in the login request for the user ${req.user.username}.`,
         AuthController.name,
-      );
+      )
       throw new InternalServerErrorException(
-        'An error occurred when attempting to log in.',
-      );
+        "An error occurred when attempting to log in.",
+      )
     }
   }
 
   @ApiOperation({
-    summary: 'Logs out a user',
+    summary: "Logs out a user",
     description:
-      'Ends the user session and logs the user out of the application.',
+      "Ends the user session and logs the user out of the application.",
   })
   @ApiOkResponse({
-    description: 'User successfully logged out.',
+    description: "User successfully logged out.",
     schema: {
       example: {
-        message: 'The user session has ended.',
+        message: "The user session has ended.",
       },
     },
   })
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
-      'A JSON object containing the status code, error and the message of the Forbidden (403) response ' +
-      'that is returned when a user is not authorized to access this endpoint (Not logged in).',
+      "A JSON object containing the status code, error and the message of the Forbidden (403) response " +
+      "that is returned when a user is not authorized to access this endpoint (Not logged in).",
   })
   @ApiInternalServerErrorResponse({
     type: InternalServerErrorResponse,
     description:
-      'A JSON object containing the status code, error, and the message of the Internal Error (500) response that might be returned if an internal error occurs during logout.',
+      "A JSON object containing the status code, error, and the message of the Internal Error (500) response that might be returned if an internal error occurs during logout.",
   })
   @UseGuards(AuthenticatedGuard)
-  @Get('logout')
+  @Get("logout")
   /**
    * Logs out a user.
    *
@@ -156,29 +155,29 @@ export class AuthController {
     this.loggerService.log(
       `User "${req.user.username}" logged out.`,
       AuthController.name,
-    );
+    )
     req.session.destroy((err) => {
       if (err) {
         this.loggerService.error(
           `An error occurred during logout for user ${req.user.username}.`,
           AuthController.name,
-        );
+        )
       }
-    });
-    return { msg: 'The user session has ended' };
+    })
+    return { msg: "The user session has ended" }
   }
 
   @ApiOperation({
-    summary: 'Retrieve user profile',
-    description: 'Fetches the profile details of the authenticated user.',
+    summary: "Retrieve user profile",
+    description: "Fetches the profile details of the authenticated user.",
   })
   @ApiOkResponse({
-    description: 'Profile retrieved successfully.',
+    description: "Profile retrieved successfully.",
     schema: {
       example: {
         id: uuidv4(),
-        username: 'john_doe',
-        name: 'John Doe',
+        username: "john_doe",
+        name: "John Doe",
         role: Role.USER,
         createdAt: new Date(),
         updatedAt: new Date(),
@@ -186,16 +185,16 @@ export class AuthController {
     },
   })
   @ApiUnauthorizedResponse({
-    description: 'Unauthorized access, user must be logged in.',
+    description: "Unauthorized access, user must be logged in.",
     schema: {
       example: {
         statusCode: 401,
-        message: 'Unauthorized',
+        message: "Unauthorized",
       },
     },
   })
   @UseGuards(AuthenticatedGuard)
-  @Get('profile')
+  @Get("profile")
   /**
    * Retrieves the user profile.
    *
@@ -206,7 +205,7 @@ export class AuthController {
     this.loggerService.log(
       `Fetching profile details of the authenticated "${req.user.username}" user.`,
       AuthController.name,
-    );
-    return req.user;
+    )
+    return req.user
   }
 }

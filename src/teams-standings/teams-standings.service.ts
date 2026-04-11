@@ -1,6 +1,6 @@
-import { Injectable } from '@nestjs/common';
-import { PrismaService } from 'nestjs-prisma';
-import { Prisma, TeamStandings } from '@prisma/client';
+import { Injectable } from "@nestjs/common"
+import { Prisma, TeamStandings } from "@prisma/client"
+import { PrismaService } from "nestjs-prisma"
 
 @Injectable()
 export class TeamsStandingsService {
@@ -15,18 +15,18 @@ export class TeamsStandingsService {
      * @param createTeamStandingsData - The data for creating the team standings entry.
      * @returns A promise that resolves to the created team standings entry.
      */
-    return this.prismaService.teamStandings.create({
+    return await this.prismaService.teamStandings.create({
       data: { ...createTeamStandingsData },
-    });
+    })
   }
 
   async findMany(params: {
-    skip?: number;
-    take?: number;
-    include?: Prisma.TeamStandingsInclude;
-    cursor?: Prisma.TeamStandingsWhereUniqueInput;
-    where?: Prisma.TeamStandingsWhereInput;
-    orderBy?: Prisma.TeamStandingsOrderByWithAggregationInput;
+    skip?: number
+    take?: number
+    include?: Prisma.TeamStandingsInclude
+    cursor?: Prisma.TeamStandingsWhereUniqueInput
+    where?: Prisma.TeamStandingsWhereInput
+    orderBy?: Prisma.TeamStandingsOrderByWithAggregationInput
   }): Promise<TeamStandings[]> {
     /**
      * Retrieves multiple team standings entries based on the provided parameters.
@@ -35,12 +35,12 @@ export class TeamsStandingsService {
      * @returns A promise that resolves to an array of team standings entries.
      */
 
-    return this.prismaService.teamStandings.findMany(params);
+    return await this.prismaService.teamStandings.findMany(params)
   }
 
   async findOne(params: {
-    where: Prisma.TeamStandingsWhereUniqueInput;
-    include?: Prisma.TeamStandingsInclude;
+    where: Prisma.TeamStandingsWhereUniqueInput
+    include?: Prisma.TeamStandingsInclude
   }): Promise<TeamStandings | null> {
     /**
      * Retrieves a single team standings entry based on the provided parameters.
@@ -51,12 +51,12 @@ export class TeamsStandingsService {
      * @returns A promise that resolves to the retrieved team standings entry, or null if not found.
      */
 
-    return this.prismaService.teamStandings.findUnique(params);
+    return await this.prismaService.teamStandings.findUnique(params)
   }
 
   async update(params: {
-    data: Prisma.TeamStandingsUpdateInput;
-    where: Prisma.TeamStandingsWhereUniqueInput;
+    data: Prisma.TeamStandingsUpdateInput
+    where: Prisma.TeamStandingsWhereUniqueInput
   }): Promise<TeamStandings | null> {
     /**
      * Updates a team standings entry.
@@ -66,7 +66,7 @@ export class TeamsStandingsService {
      * @param params.where - The unique identifier of the team standings entry to update.
      * @returns A promise that resolves to the updated team standings entry, or null if not found.
      */
-    return this.prismaService.teamStandings.update(params);
+    return await this.prismaService.teamStandings.update(params)
   }
 
   async remove(
@@ -79,6 +79,6 @@ export class TeamsStandingsService {
      * @returns A promise that resolves to the removed team standings entry, or null if not found.
      */
 
-    return this.prismaService.teamStandings.delete({ where });
+    return await this.prismaService.teamStandings.delete({ where })
   }
 }

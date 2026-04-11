@@ -1,3 +1,4 @@
+import { Type } from "class-transformer"
 import {
   IsDefined,
   IsInt,
@@ -9,108 +10,106 @@ import {
   Min,
   MinLength,
   ValidateNested,
-} from 'class-validator';
+} from "class-validator"
 
-import { Type } from 'class-transformer';
-
-const CURRENT_YEAR: number = new Date().getUTCFullYear();
+const CURRENT_YEAR: number = new Date().getUTCFullYear()
 
 class HighestRaceFinishDto {
   @IsInt()
   @IsNotEmpty()
   @Min(1)
   @Max(40)
-  position: number;
+  position: number
 
   @IsInt()
   @IsNotEmpty()
   @Min(1)
   @Max(999)
-  number: number;
+  number: number
 }
 
 export class CreateTeamDto {
   @IsInt()
   @IsNotEmpty()
-  id: number;
+  id: number
 
   @IsString()
   @IsNotEmpty()
   @MinLength(3)
   @MaxLength(180)
-  name: string;
+  name: string
 
   @IsString()
   @IsNotEmpty()
   @MinLength(3)
   @MaxLength(180)
-  base: string;
+  base: string
 
   @IsInt()
   @IsNotEmpty()
   @Min(1900)
   @Max(CURRENT_YEAR)
-  firstTeamEntry: number;
+  firstTeamEntry: number
 
   @IsInt()
   @IsNotEmpty()
   @Min(0)
   @Max(100)
-  worldChampionships: number;
+  worldChampionships: number
 
   @IsInt()
   @IsNotEmpty()
   @Min(0)
   @Max(999)
-  polePositions: number;
+  polePositions: number
 
   @IsInt()
   @IsNotEmpty()
   @Min(0)
   @Max(999)
-  fastestLaps: number;
+  fastestLaps: number
 
   @IsString()
   @Matches(new RegExp(/[\p{Letter}\p{Mark}-]+/gu))
   @IsNotEmpty()
   @MinLength(3)
   @MaxLength(180)
-  president: string;
+  president: string
 
   @IsString()
   @Matches(new RegExp(/[\p{Letter}\p{Mark}-]+/gu))
   @IsNotEmpty()
   @MinLength(3)
   @MaxLength(180)
-  director: string;
+  director: string
 
   @IsString()
   @Matches(new RegExp(/[\p{Letter}\p{Mark}-]+/gu))
   @IsNotEmpty()
   @MinLength(3)
   @MaxLength(180)
-  technicalManager: string;
+  technicalManager: string
 
   @IsString()
   @IsNotEmpty()
   @MinLength(3)
   @MaxLength(180)
-  chassis: string;
+  chassis: string
 
   @IsString()
   @IsNotEmpty()
   @MinLength(3)
   @MaxLength(180)
-  engine: string;
+  engine: string
 
   @IsString()
   @IsNotEmpty()
   @MinLength(3)
   @MaxLength(180)
-  tyres: string = 'Pirelli';
+  tyres: string = "Pirelli"
 
   @IsDefined()
   @ValidateNested()
   @Type(() => HighestRaceFinishDto)
-  highestRaceFinish: object;
+  highestRaceFinish: object
 }

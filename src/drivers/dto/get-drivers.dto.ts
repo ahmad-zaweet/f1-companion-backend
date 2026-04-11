@@ -1,4 +1,4 @@
-import { Prisma } from '@prisma/client';
+import { Prisma } from "@prisma/client"
 import {
   IsBoolean,
   IsIn,
@@ -11,12 +11,13 @@ import {
   Max,
   MaxLength,
   Min,
-} from 'class-validator';
-import { BaseGetEntitiesDto } from '../../base-dto/base-get-entities.dto';
+} from "class-validator"
+import { BaseGetEntitiesDto } from "../../base-dto/base-get-entities.dto"
 
-const columnsNames: string[] = Prisma.dmmf.datamodel.models
-  .find((model) => model.name === 'Driver')!
-  .fields.map((field) => field.name);
+const columnsNames: string[] =
+  Prisma.dmmf.datamodel.models
+    .find((model) => model.name === "Driver")
+    ?.fields.map((field) => field.name) ?? []
 
 export class GetDriversDto extends BaseGetEntitiesDto {
   @IsOptional()
@@ -24,104 +25,104 @@ export class GetDriversDto extends BaseGetEntitiesDto {
   @IsNotEmpty()
   @Matches(new RegExp(/[\p{Letter}\p{Mark}-]+/gu))
   @MaxLength(180)
-  name?: string;
+  name?: string
 
   @IsOptional()
   @IsInt()
   @Min(1)
   @Max(99_999)
-  grandsPrixEntered?: number;
+  grandsPrixEntered?: number
 
   @IsOptional()
   @IsInt()
   @Min(1)
   @Max(99_999)
-  grandsPrixEnteredLessThan?: number;
+  grandsPrixEnteredLessThan?: number
 
   @IsOptional()
   @IsInt()
   @Min(0)
   @Max(99_998)
-  grandsPrixEnteredMoreThan?: number;
+  grandsPrixEnteredMoreThan?: number
 
   @IsOptional()
   @IsInt()
   @Min(0)
   @Max(100)
-  worldChampionships?: number;
+  worldChampionships?: number
 
   @IsOptional()
   @IsInt()
   @IsPositive()
   @Min(1)
   @Max(100)
-  worldChampionshipsLessThan?: number;
+  worldChampionshipsLessThan?: number
 
   @IsOptional()
   @IsInt()
   @Min(0)
   @Max(100)
-  worldChampionshipsMoreThan?: number;
+  worldChampionshipsMoreThan?: number
 
   @IsOptional()
   @IsInt()
   @IsPositive()
   @Min(0)
   @Max(999)
-  podiums?: number;
+  podiums?: number
 
   @IsOptional()
   @IsInt()
   @IsPositive()
   @Min(1)
   @Max(999)
-  podiumsLessThan?: number;
+  podiumsLessThan?: number
 
   @IsOptional()
   @IsInt()
   @Min(0)
   @Max(999)
-  podiumsMoreThan?: number;
+  podiumsMoreThan?: number
 
   @IsOptional()
   @IsInt()
   @Min(1)
   @Max(99_999.999)
-  careerPoints?: number;
+  careerPoints?: number
 
   @IsOptional()
   @IsInt()
   @Min(1)
   @Max(99_999.999)
-  careerPointsLessThan?: number;
+  careerPointsLessThan?: number
 
   @IsOptional()
   @IsInt()
   @Min(1)
   @Max(99_999.999)
-  careerPointsMoreThan?: number;
+  careerPointsMoreThan?: number
 
   @IsOptional()
   @IsIn(columnsNames)
-  sortBy?: string;
+  sortBy?: string
 
   @IsOptional()
   @IsBoolean()
-  includeCountry?: boolean = true;
+  includeCountry?: boolean = true
 
   @IsOptional()
   @IsBoolean()
-  includeNationality?: boolean = true;
+  includeNationality?: boolean = true
 
   @IsOptional()
   @IsBoolean()
-  includeTeams?: boolean = false;
+  includeTeams?: boolean = false
 
   @IsOptional()
   @IsBoolean()
-  includeRaceFastestLaps?: boolean = false;
+  includeRaceFastestLaps?: boolean = false
 
   @IsOptional()
   @IsBoolean()
-  includeDriverStandings?: boolean = false;
+  includeDriverStandings?: boolean = false
 }

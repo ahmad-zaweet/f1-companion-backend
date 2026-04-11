@@ -1,8 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { User } from '@prisma/client';
-import * as argon2 from 'argon2';
+import { Injectable, NotFoundException } from "@nestjs/common"
+import { User } from "@prisma/client"
+import * as argon2 from "argon2"
 
-import { UsersService } from '../users/users.service';
+import { UsersService } from "../users/users.service"
 
 /**
  * The AuthService class is responsible for handling user authentication and validation.
@@ -26,19 +26,19 @@ export class AuthService {
   async validateUser(
     username: string,
     pass: string,
-  ): Promise<Omit<User, 'password'> | null> {
-    const user = await this.usersService.findOne({ username: username });
+  ): Promise<Omit<User, "password"> | null> {
+    const user = await this.usersService.findOne({ username: username })
     if (!user) {
       throw new NotFoundException(
         `No user was found with the specified username '${username}'.`,
-      );
+      )
     }
-    const isPasswordValid = await argon2.verify(user.password, pass);
+    const isPasswordValid = await argon2.verify(user.password, pass)
     if (user && isPasswordValid) {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { password, ...result } = user;
-      return result;
+      const { password, ...result } = user
+      return result
     }
-    return null;
+    return null
   }
 }

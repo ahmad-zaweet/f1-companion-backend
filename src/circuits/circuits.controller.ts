@@ -22,7 +22,9 @@ import {
   ApiParam,
   ApiTags,
 } from "@nestjs/swagger"
-import { Circuit, Competition, Prisma, Role } from "@prisma/client"
+
+import { Circuit, Competition, Prisma, Role } from "@/generated/prisma/client"
+
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,

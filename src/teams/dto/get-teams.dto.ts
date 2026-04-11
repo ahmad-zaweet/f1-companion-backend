@@ -1,4 +1,3 @@
-import { Prisma } from "@prisma/client"
 import {
   IsAlpha,
   IsIn,
@@ -14,10 +13,23 @@ import { BaseGetEntitiesDto } from "../../base-dto/base-get-entities.dto"
 
 const CURRENT_YEAR: number = new Date().getUTCFullYear()
 
-const columnsNames =
-  Prisma.dmmf.datamodel.models
-    .find((model) => model.name === "Team")
-    ?.fields.map((field) => field.name) ?? []
+const columnsNames: string[] = [
+  "id",
+  "name",
+  "logo",
+  "base",
+  "firstTeamEntry",
+  "worldChampionships",
+  "highestRaceFinish",
+  "polePositions",
+  "fastestLaps",
+  "president",
+  "director",
+  "technicalManager",
+  "chassis",
+  "engine",
+  "tyres",
+]
 
 export class GetTeamsDto extends BaseGetEntitiesDto {
   @IsOptional()

@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
-import { Team } from "@prisma/client"
 import { Transform } from "class-transformer"
+import { Team } from "@/generated/prisma/client"
 
 interface HighestRaceFinish {
   position: number

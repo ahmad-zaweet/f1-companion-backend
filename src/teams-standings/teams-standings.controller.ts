@@ -23,7 +23,7 @@ import {
   ApiParam,
   ApiTags,
 } from "@nestjs/swagger"
-import { Role, Team, TeamStandings } from "@prisma/client"
+import { Role, Team, TeamStandings } from "@/generated/prisma/client"
 
 import { CURRENT_YEAR } from "../_consts/constants"
 import {

@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from "@nestjs/common"
-import { User } from "@prisma/client"
 import * as argon2 from "argon2"
+import { User } from "@/generated/prisma/client"
 
 import { UsersService } from "../users/users.service"
 

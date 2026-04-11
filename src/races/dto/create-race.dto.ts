@@ -1,4 +1,3 @@
-import { Status, Type } from "@prisma/client"
 import { Type as typeTransformer } from "class-transformer"
 import {
   IsAlpha,
@@ -16,6 +15,7 @@ import {
   ValidateIf,
   ValidateNested,
 } from "class-validator"
+import { Status, Type } from "@/generated/prisma/client"
 
 const CURRENT_YEAR = new Date().getFullYear()
 

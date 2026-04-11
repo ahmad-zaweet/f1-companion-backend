@@ -1,4 +1,3 @@
-import { Prisma, Status, Type } from "@prisma/client"
 import {
   IsBoolean,
   IsDate,
@@ -11,12 +10,21 @@ import {
   Max,
   Min,
 } from "class-validator"
+import { Status, Type } from "@/generated/prisma/client"
 import { BaseGetEntitiesDto } from "../../base-dto/base-get-entities.dto"
 
-const columnsNames: string[] =
-  Prisma.dmmf.datamodel.models
-    .find((model) => model.name === "Race")
-    ?.fields.map((field) => field.name) ?? []
+const columnsNames: string[] = [
+  "id",
+  "competitionID",
+  "circuitID",
+  "season",
+  "type",
+  "laps",
+  "distance",
+  "date",
+  "weather",
+  "status",
+]
 
 const CURRENT_YEAR: number = new Date().getUTCFullYear()
 

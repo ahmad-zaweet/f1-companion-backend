@@ -1,13 +1,14 @@
-import { Global, HttpStatus, Logger, Module } from "@nestjs/common"
+import { Global, Logger, Module } from "@nestjs/common"
 import { ConfigModule } from "@nestjs/config"
-import { APP_GUARD } from "@nestjs/core"
+import { APP_FILTER, APP_GUARD } from "@nestjs/core"
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler"
-import { PrismaModule, providePrismaClientExceptionFilter } from "nestjs-prisma"
 import swaggerConfig from "../config/swagger.config"
 import { AppController } from "./app.controller"
 import { AppService } from "./app.service"
 import { AuthModule } from "./auth/auth.module"
 import { CircuitsModule } from "./circuits/circuits.module"
+import { PrismaService } from "./common/prisma.service"
+import { PrismaExceptionFilter } from "./common/prisma-exception.filter"
 import { CompetitionsModule } from "./competitions/competitions.module"
 import { DriversModule } from "./drivers/drivers.module"
 import { DriversStandingsModule } from "./drivers-standings/drivers-standings.module"
@@ -20,17 +21,15 @@ import { UsersModule } from "./users/users.module"
 @Global()
 @Module({
   providers: [
-    providePrismaClientExceptionFilter({
-      // Prisma Error Code: HTTP Status Response
-      P2000: HttpStatus.BAD_REQUEST,
-      P2002: HttpStatus.CONFLICT,
-      P2025: HttpStatus.NOT_FOUND,
-      P2014: HttpStatus.CONFLICT,
-    }),
+    {
+      provide: APP_FILTER,
+      useClass: PrismaExceptionFilter,
+    },
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
     },
+    PrismaService,
     AppService,
     Logger,
   ],
@@ -55,14 +54,6 @@ import { UsersModule } from "./users/users.module"
     ConfigModule.forRoot({
       load: [swaggerConfig],
     }),
-    PrismaModule.forRoot({
-      prismaServiceOptions: {
-        explicitConnect: true,
-        prismaOptions: {
-          errorFormat: "minimal",
-        },
-      },
-    }),
     UsersModule,
     AuthModule,
     CompetitionsModule,
@@ -75,5 +66,6 @@ import { UsersModule } from "./users/users.module"
     TeamsDriversLineupsModule,
   ],
   controllers: [AppController],
+  exports: [PrismaService],
 })
 export class AppModule {}

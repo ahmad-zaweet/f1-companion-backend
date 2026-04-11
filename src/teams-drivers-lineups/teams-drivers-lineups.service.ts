@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common"
-import { Prisma, TeamDriversLineup } from "@prisma/client"
-import { PrismaService } from "nestjs-prisma"
+import { Prisma, TeamDriversLineup } from "@/generated/prisma/client"
+import { PrismaService } from "../common/prisma.service"
 
 @Injectable()
 export class TeamsDriversLineupsService {
@@ -22,7 +22,7 @@ export class TeamsDriversLineupsService {
      * @returns A promise that resolves to the created TeamDriversLineup record.
      */
 
-    return await this.prismaService.teamDriversLineup.create({
+    return await this.prismaService.client.teamDriversLineup.create({
       data: { ...createTeamDriversLineupData },
     })
   }
@@ -49,7 +49,7 @@ export class TeamsDriversLineupsService {
      * @returns A promise that resolves to an array of TeamDriversLineup records.
      */
 
-    return await this.prismaService.teamDriversLineup.findMany(params)
+    return await this.prismaService.client.teamDriversLineup.findMany(params)
   }
 
   async findOne(params: {
@@ -66,7 +66,7 @@ export class TeamsDriversLineupsService {
      * @returns A promise that resolves to the retrieved TeamDriversLineup record, or null if no record was found.
      */
 
-    return await this.prismaService.teamDriversLineup.findUnique(params)
+    return await this.prismaService.client.teamDriversLineup.findUnique(params)
   }
 
   async update(params: {
@@ -83,7 +83,7 @@ export class TeamsDriversLineupsService {
      * @returns A promise that resolves to the updated TeamDriversLineup record, or null if no record was found.
      */
 
-    return await this.prismaService.teamDriversLineup.update(params)
+    return await this.prismaService.client.teamDriversLineup.update(params)
   }
 
   async remove(
@@ -97,6 +97,6 @@ export class TeamsDriversLineupsService {
      * @returns A promise that resolves to the removed TeamDriversLineup record, or null if no record was found.
      */
 
-    return await this.prismaService.teamDriversLineup.delete({ where })
+    return await this.prismaService.client.teamDriversLineup.delete({ where })
   }
 }

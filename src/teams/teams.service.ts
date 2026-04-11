@@ -1,6 +1,6 @@
 import { Inject, Injectable, Logger, LoggerService } from "@nestjs/common"
-import { Prisma, Team } from "@prisma/client"
-import { PrismaService } from "nestjs-prisma"
+import { Prisma, Team } from "@/generated/prisma/client"
+import { PrismaService } from "../common/prisma.service"
 
 /**
  * Service responsible for handling CRUD operations related to teams.
@@ -27,7 +27,7 @@ export class TeamsService {
         `Creating a new team with name: ${createTeamData.name}`,
         TeamsService.name,
       )
-      const newTeam = await this.prismaService.team.create({
+      const newTeam = await this.prismaService.client.team.create({
         data: createTeamData,
       })
       this.loggerService.log(
@@ -73,7 +73,7 @@ export class TeamsService {
     orderBy?: Prisma.TeamOrderByWithAggregationInput
   }): Promise<Team[]> {
     try {
-      return await this.prismaService.team.findMany(params)
+      return await this.prismaService.client.team.findMany(params)
     } catch (error) {
       this.loggerService.error(
         "An error occurred in fetching multiple teams with the provided filters.",
@@ -93,7 +93,7 @@ export class TeamsService {
     teamWhereUniqueInput: Prisma.TeamWhereUniqueInput,
   ): Promise<Team | null> {
     try {
-      return await this.prismaService.team.findUnique({
+      return await this.prismaService.client.team.findUnique({
         where: teamWhereUniqueInput,
       })
     } catch (error) {
@@ -119,7 +119,7 @@ export class TeamsService {
     where: Prisma.TeamWhereUniqueInput
   }): Promise<Team | null> {
     try {
-      return await this.prismaService.team.update(params)
+      return await this.prismaService.client.team.update(params)
     } catch (error) {
       this.loggerService.error(
         "An error occurred when attempting to update the specified team.",
@@ -137,6 +137,6 @@ export class TeamsService {
    * @throws {any} Throws an error if there is an issue while removing the team.
    */
   async remove(where: Prisma.TeamWhereUniqueInput): Promise<Team | null> {
-    return await this.prismaService.team.delete({ where })
+    return await this.prismaService.client.team.delete({ where })
   }
 }

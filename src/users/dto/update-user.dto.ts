@@ -1,5 +1,4 @@
 import { ApiProperty } from "@nestjs/swagger"
-import { Role } from "@prisma/client"
 import {
   IsEnum,
   IsNotEmpty,
@@ -8,6 +7,7 @@ import {
   MaxLength,
   MinLength,
 } from "class-validator"
+import { Role } from "@/generated/prisma/client"
 
 export class UpdateUserDto {
   @ApiProperty({

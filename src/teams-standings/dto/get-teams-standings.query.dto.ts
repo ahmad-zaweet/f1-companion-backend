@@ -1,5 +1,5 @@
 import { ApiPropertyOptional } from "@nestjs/swagger"
-import { Prisma } from "@prisma/client"
+
 import {
   IsBoolean,
   IsIn,
@@ -14,11 +14,7 @@ import {
 import { CURRENT_YEAR } from "../../_consts/constants"
 import { BaseGetEntitiesDto } from "../../base-dto/base-get-entities.dto"
 
-const columnsNames: string[] =
-  Prisma.dmmf.datamodel.models
-    .find((model) => model.name === "TeamStandings")
-    ?.fields.map((field) => field.name)
-    .filter((columnName) => columnName !== "team") ?? []
+const columnsNames: string[] = ["teamID", "points", "season"]
 
 export class GetTeamsStandingsQueryDto extends BaseGetEntitiesDto {
   @ApiPropertyOptional({

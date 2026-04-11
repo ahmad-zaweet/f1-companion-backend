@@ -2,7 +2,7 @@ import { ClassSerializerInterceptor, ValidationPipe } from "@nestjs/common"
 import { ConfigService } from "@nestjs/config"
 import { NestFactory, Reflector } from "@nestjs/core"
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger"
-import { PrismaClient } from "@prisma/client"
+import { PrismaMariaDb } from "@prisma/adapter-mariadb"
 import { PrismaSessionStore } from "@quixo3/prisma-session-store"
 import * as session from "express-session"
 import helmet from "helmet"
@@ -13,8 +13,21 @@ import {
 import * as passport from "passport"
 import { SwaggerTheme, SwaggerThemeName } from "swagger-themes"
 import * as winston from "winston"
+import { PrismaClient } from "@/generated/prisma/client"
 
 import { AppModule } from "./app.module"
+
+function createSessionPrismaClient() {
+  const adapter = new PrismaMariaDb({
+    host: process.env.DATABASE_HOST,
+    user: process.env.DATABASE_USER,
+    password: process.env.DATABASE_PASSWORD,
+    database: process.env.DATABASE_NAME,
+    connectionLimit: 5,
+  })
+
+  return new PrismaClient({ adapter })
+}
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -80,16 +93,11 @@ async function bootstrap() {
       cookie: {
         httpOnly: true,
       },
-      store: new PrismaSessionStore(
-        new PrismaClient({
-          errorFormat: "minimal",
-        }),
-        {
-          checkPeriod: 2 * 60 * 1000, //ms
-          dbRecordIdIsSessionId: true,
-          dbRecordIdFunction: undefined,
-        },
-      ),
+      store: new PrismaSessionStore(createSessionPrismaClient(), {
+        checkPeriod: 2 * 60 * 1000, //ms
+        dbRecordIdIsSessionId: true,
+        dbRecordIdFunction: undefined,
+      }),
     }),
   )
 

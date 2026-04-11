@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
-import { Race, Status, Type } from "@prisma/client"
 import { Transform } from "class-transformer"
 import Decimal from "decimal.js"
+import { Race, Status, Type } from "@/generated/prisma/client"
 import { CircuitEntity } from "../../circuits/entities/circuit.entity"
 import { CompetitionEntity } from "../../competitions/entities/competition.entity"
 import { FastestLapEntity } from "./fastestLap.entity"

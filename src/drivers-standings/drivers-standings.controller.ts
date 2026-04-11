@@ -26,9 +26,9 @@ import {
   ApiQuery,
   ApiTags,
 } from "@nestjs/swagger"
-import { Role } from "@prisma/client"
 import { DriversService } from "src/drivers/drivers.service"
 import { TeamsService } from "src/teams/teams.service"
+import { Role } from "@/generated/prisma/enums"
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,

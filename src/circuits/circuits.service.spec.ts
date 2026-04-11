@@ -1,6 +1,6 @@
 import { Test, TestingModule } from "@nestjs/testing"
 import { when } from "jest-when"
-import { PrismaService } from "nestjs-prisma"
+import { PrismaService } from "../common/prisma.service"
 import { CircuitsService } from "./circuits.service"
 
 const testCircuitWithoutCompetition = {

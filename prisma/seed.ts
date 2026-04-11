@@ -2,15 +2,31 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 
+import "dotenv/config"
 import { faker } from "@faker-js/faker"
-import type { RaceFastestLap } from "@prisma/client"
-import { Prisma, PrismaClient, Role, Status, Type } from "@prisma/client"
+import { PrismaMariaDb } from "@prisma/adapter-mariadb"
 import * as argon2 from "argon2"
 import * as fs from "fs"
 import * as path from "path"
 import * as process from "process"
+import {
+  Prisma,
+  PrismaClient,
+  RaceFastestLap,
+  Role,
+  Status,
+  Type,
+} from "@/generated/prisma/client"
 
-const prisma = new PrismaClient()
+const adapter = new PrismaMariaDb({
+  host: process.env.DATABASE_HOST,
+  user: process.env.DATABASE_USER,
+  password: process.env.DATABASE_PASSWORD,
+  database: process.env.DATABASE_NAME,
+  connectionLimit: 5,
+})
+
+const prisma = new PrismaClient({ adapter })
 
 const readJsonFile = <T>(filePath: string): T => {
   const absolutePath = path.resolve(filePath)

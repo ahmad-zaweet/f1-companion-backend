@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
-import { Driver, DriverStandings, Team } from "@prisma/client"
-import { Decimal } from "@prisma/client/runtime/library"
+import { Decimal } from "decimal.js"
+import { Driver, DriverStandings, Team } from "@/generated/prisma/client"
 
 /**
  * Represents a driver's standing in the championship.

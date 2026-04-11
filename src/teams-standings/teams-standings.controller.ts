@@ -23,8 +23,10 @@ import {
   ApiParam,
   ApiTags,
 } from "@nestjs/swagger"
+import { ApiPaginatedResponse } from "@/common/decorators/api-paginated-response.decorator"
+import { PaginatedResponseDto } from "@/common/dto/paginated-response.dto"
+import { paginate } from "@/common/utils/paginate"
 import { Role, Team, TeamStandings } from "@/generated/prisma/client"
-
 import { CURRENT_YEAR } from "../_consts/constants"
 import {
   ForbiddenResponse,
@@ -66,11 +68,7 @@ export class TeamsStandingsController {
     description:
       "Retrieves an array of team standings based on provided filters such as `season`, `points`, `team ID`, and more. It supports pagination through `skip` and `take` parameters and allows sorting by a specified column in ascending or descending order.",
   })
-  @ApiOkResponse({
-    type: [TeamStandingEntity],
-    description:
-      "An array of all Teams Standings or an array of Teams Standings based on the provided filters.",
-  })
+  @ApiPaginatedResponse(TeamStandingEntity)
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
@@ -102,7 +100,7 @@ export class TeamsStandingsController {
       sortBy,
       sortOrder,
     }: GetTeamsStandingsQueryDto,
-  ): Promise<TeamStandingEntity[]> {
+  ): Promise<PaginatedResponseDto<TeamStandingEntity>> {
     /**
      * Retrieves the teams standings based on the provided query parameters.
      *
@@ -120,7 +118,7 @@ export class TeamsStandingsController {
      * @param sortBy {string} - The column to sort the standings.
      * @param sortOrder {string} - The sort order for the standings.
      *
-     * @returns {Promise<TeamStandingEntity[]>} A promise that resolves to an array of TeamStandingsEntity objects.
+     * @returns {Promise<PaginatedResponseDto<TeamStandingEntity>>} A promise that resolves to a paginated response of TeamStandingsEntity objects.
      *
      * @throws {InternalServerErrorException} - If an internal error occurred.
      */
@@ -154,16 +152,22 @@ export class TeamsStandingsController {
         }),
       }
 
-      const teamsStandings = await this.teamsStandingsService.findMany({
-        skip: skip,
-        take: take,
-        where: filters,
-        include: {
-          team: includeTeam,
+      return await paginate<TeamStandings, TeamStandingEntity>(
+        {
+          skip,
+          take,
+          findMany: () =>
+            this.teamsStandingsService.findMany({
+              skip,
+              take,
+              where: filters,
+              include: { team: includeTeam },
+              orderBy: sortBy ? { [sortBy]: sortOrder } : undefined,
+            }),
+          count: () => this.teamsStandingsService.count({ where: filters }),
         },
-        orderBy: sortBy ? { [sortBy]: sortOrder } : undefined,
-      })
-      return teamsStandings.map((standing) => new TeamStandingEntity(standing))
+        (standing) => new TeamStandingEntity(standing),
+      )
     } catch {
       throw new InternalServerErrorException(
         "An error occurred in retrieving Teams Standings.",

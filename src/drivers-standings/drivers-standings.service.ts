@@ -53,6 +53,12 @@ export class DriversStandingsService {
     return await this.prismaService.client.driverStandings.findMany(params)
   }
 
+  async count(params: {
+    where?: Prisma.DriverStandingsWhereInput
+  }): Promise<number> {
+    return await this.prismaService.client.driverStandings.count(params)
+  }
+
   /**
    * Retrieves a single DriverStandings record from the database.
    *

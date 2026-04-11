@@ -10,7 +10,10 @@ import {
   Query,
   UseGuards,
 } from "@nestjs/common"
-import { Prisma, Role } from "@/generated/prisma/client"
+import { ApiPaginatedResponse } from "@/common/decorators/api-paginated-response.decorator"
+import { PaginatedResponseDto } from "@/common/dto/paginated-response.dto"
+import { paginate } from "@/common/utils/paginate"
+import { Prisma, Race, Role } from "@/generated/prisma/client"
 import { AuthenticatedGuard } from "../auth/auth-guards/authenticated.guard"
 import { Roles } from "../auth/roles.decorator"
 import { RolesGuard } from "../auth/roles.guard"
@@ -38,16 +41,12 @@ export class RacesController {
     private readonly circuitsService: CircuitsService,
   ) {}
 
+  @ApiPaginatedResponse(RaceEntity)
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Get()
-  async getRaces(@Query() query: GetRacesDto): Promise<RaceEntity[]> {
-    /**
-     * Retrieves a list of races based on the provided query parameters.
-     *
-     * @param query - The query parameters for filtering and sorting the races.
-     * @returns A promise that resolves to an array of RaceEntity objects representing the races.
-     */
-
+  async getRaces(
+    @Query() query: GetRacesDto,
+  ): Promise<PaginatedResponseDto<RaceEntity>> {
     const {
       includeCompetition,
       includeCircuit,
@@ -109,29 +108,28 @@ export class RacesController {
         }
       : undefined
 
-    const includeLap = includeFastestLap
-      ? {
-          ...(includeFastestLap && {
+    return await paginate<Race, RaceEntity>(
+      {
+        skip,
+        take,
+        findMany: () =>
+          this.racesService.findMany({
+            skip,
+            take,
+            where: filters,
+            orderBy: order,
             include: {
-              driver: true,
+              competition: includeCompetition,
+              circuit: includeCircuit,
+              fastestLap: includeFastestLap
+                ? { include: { driver: true } }
+                : false,
             },
           }),
-        }
-      : includeFastestLap
-
-    const races = await this.racesService.findMany({
-      skip: skip,
-      take: take,
-      where: filters,
-      orderBy: order,
-      include: {
-        competition: includeCompetition,
-        circuit: includeCircuit,
-        fastestLap: includeLap,
+        count: () => this.racesService.count({ where: filters }),
       },
-    })
-
-    return races.map((race) => new RaceEntity(race))
+      (race) => new RaceEntity(race),
+    )
   }
 
   @UseGuards(AuthenticatedGuard, RolesGuard)

@@ -1,9 +1,11 @@
+import { constants } from "node:zlib"
 import { ClassSerializerInterceptor, ValidationPipe } from "@nestjs/common"
 import { ConfigService } from "@nestjs/config"
 import { NestFactory, Reflector } from "@nestjs/core"
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger"
 import { PrismaMariaDb } from "@prisma/adapter-mariadb"
 import { PrismaSessionStore } from "@quixo3/prisma-session-store"
+import * as compression from "compression"
 import * as session from "express-session"
 import helmet from "helmet"
 import {
@@ -16,6 +18,9 @@ import * as winston from "winston"
 import { PrismaClient } from "@/generated/prisma/client"
 
 import { AppModule } from "./app.module"
+import { HttpExceptionFilter } from "./common/filters/http-exception.filter"
+import { LoggingInterceptor } from "./common/interceptors/logging.interceptor"
+import { correlationIdMiddleware } from "./common/middleware/correlation-id.middleware"
 
 function createSessionPrismaClient() {
   const adapter = new PrismaMariaDb({
@@ -51,7 +56,19 @@ async function bootstrap() {
     origin: process.env.ALLOWED_ORIGINS?.split(",") || "http://localhost:3000",
     credentials: true,
   })
+  app.use(
+    compression({
+      brotli: {
+        params: {
+          [constants.BROTLI_PARAM_QUALITY]: 8,
+        },
+      },
+    }),
+  )
   app.setGlobalPrefix("api/v1")
+  app.use(correlationIdMiddleware)
+  app.useGlobalFilters(new HttpExceptionFilter())
+  app.useGlobalInterceptors(new LoggingInterceptor())
   app.useGlobalPipes(
     new ValidationPipe({
       transform: true,

@@ -28,7 +28,10 @@ import {
 } from "@nestjs/swagger"
 import { DriversService } from "src/drivers/drivers.service"
 import { TeamsService } from "src/teams/teams.service"
-import { Role } from "@/generated/prisma/enums"
+import { ApiPaginatedResponse } from "@/common/decorators/api-paginated-response.decorator"
+import { PaginatedResponseDto } from "@/common/dto/paginated-response.dto"
+import { paginate } from "@/common/utils/paginate"
+import { DriverStandings, Role } from "@/generated/prisma/client"
 import {
   ForbiddenResponse,
   InternalServerErrorResponse,
@@ -168,10 +171,7 @@ export class DriversStandingsController {
     summary: "Get all driver standings",
     description: "This endpoint is for retrieving all driver standings.",
   })
-  @ApiOkResponse({
-    description: "The driver standings have been successfully retrieved.",
-    type: [DriversStandingEntity],
-  })
+  @ApiPaginatedResponse(DriversStandingEntity)
   @ApiForbiddenResponse({
     description: "The user is not authorized to perform this action.",
     type: ForbiddenResponse,
@@ -228,7 +228,7 @@ export class DriversStandingsController {
   @Get()
   async getDriversStandings(
     @Query() query: GetDriversStandingsDto,
-  ): Promise<DriversStandingEntity[]> {
+  ): Promise<PaginatedResponseDto<DriversStandingEntity>> {
     try {
       const {
         skip,
@@ -256,17 +256,25 @@ export class DriversStandingsController {
           }
         : undefined
 
-      const driversStandings = await this.driversStandingsService.findMany({
-        skip,
-        take,
-        where: filters,
-        orderBy,
-        include: {
-          driver: includeDriver,
-          team: includeTeam,
+      return await paginate<DriverStandings, DriversStandingEntity>(
+        {
+          skip,
+          take,
+          findMany: () =>
+            this.driversStandingsService.findMany({
+              skip,
+              take,
+              where: filters,
+              orderBy,
+              include: {
+                driver: includeDriver,
+                team: includeTeam,
+              },
+            }),
+          count: () => this.driversStandingsService.count({ where: filters }),
         },
-      })
-      return driversStandings.map((ds) => new DriversStandingEntity(ds))
+        (ds) => new DriversStandingEntity(ds),
+      )
     } catch (error) {
       this.loggerService.error(
         "An error occurred while retrieving driver standings.",

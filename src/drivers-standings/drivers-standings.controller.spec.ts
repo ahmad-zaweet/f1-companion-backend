@@ -15,6 +15,7 @@ describe("DriversStandingsController", () => {
   let controller: DriversStandingsController
   const mockDriversStandingsService = {
     findMany: jest.fn(),
+    count: jest.fn().mockResolvedValue(0),
     findOne: jest.fn(),
     create: jest.fn(),
     update: jest.fn(),
@@ -144,8 +145,8 @@ describe("DriversStandingsController", () => {
     it("should return an array of DriversStandingEntity", async () => {
       mockDriversStandingsService.findMany.mockResolvedValue([testStanding])
       const result = await controller.getDriversStandings({})
-      expect(result).toHaveLength(1)
-      expect(result[0]).toBeInstanceOf(DriversStandingEntity)
+      expect(result.data).toHaveLength(1)
+      expect(result.data[0]).toBeInstanceOf(DriversStandingEntity)
     })
 
     it("should throw InternalServerErrorException on service failure", async () => {

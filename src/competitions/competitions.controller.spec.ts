@@ -11,6 +11,7 @@ describe("CompetitionsController", () => {
   let controller: CompetitionsController
   const mockCompetitionsService = {
     findMany: jest.fn(),
+    count: jest.fn().mockResolvedValue(1),
     findOne: jest.fn(),
     create: jest.fn(),
     update: jest.fn(),
@@ -70,7 +71,7 @@ describe("CompetitionsController", () => {
       mockCompetitionsService.findMany.mockResolvedValue([testCompetition])
       const query: GetCompetitionsDto = {}
       const result = await controller.getCompetitions(query)
-      expect(result).toEqual([new CompetitionEntity(testCompetition)])
+      expect(result.data).toEqual([new CompetitionEntity(testCompetition)])
     })
 
     it("should forward city/country filters with not: null constraint", async () => {

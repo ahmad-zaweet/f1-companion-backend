@@ -13,6 +13,7 @@ describe("TeamsDriversLineupsController", () => {
   let controller: TeamsDriversLineupsController
   const mockTeamsDriversLineupsService = {
     findMany: jest.fn(),
+    count: jest.fn().mockResolvedValue(0),
     findOne: jest.fn(),
     create: jest.fn(),
     update: jest.fn(),
@@ -60,8 +61,8 @@ describe("TeamsDriversLineupsController", () => {
         includeDriver: false,
         includeTeam: false,
       } as GetTeamsDriversLineupQueryDto)
-      expect(result).toHaveLength(1)
-      expect(result[0]).toBeInstanceOf(TeamDriversLineupEntity)
+      expect(result.data).toHaveLength(1)
+      expect(result.data[0]).toBeInstanceOf(TeamDriversLineupEntity)
     })
 
     it("should forward include flags for driver and team", async () => {

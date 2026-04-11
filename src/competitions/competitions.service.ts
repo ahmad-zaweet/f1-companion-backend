@@ -25,6 +25,12 @@ export class CompetitionsService {
     return await this.prismaService.client.competition.findMany(params)
   }
 
+  async count(params: {
+    where?: Prisma.CompetitionWhereInput
+  }): Promise<number> {
+    return await this.prismaService.client.competition.count(params)
+  }
+
   async findOne(params: {
     where: Prisma.CompetitionWhereUniqueInput
     include?: Prisma.CompetitionInclude

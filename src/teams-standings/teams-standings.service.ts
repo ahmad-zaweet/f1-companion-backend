@@ -38,6 +38,12 @@ export class TeamsStandingsService {
     return await this.prismaService.client.teamStandings.findMany(params)
   }
 
+  async count(params: {
+    where?: Prisma.TeamStandingsWhereInput
+  }): Promise<number> {
+    return await this.prismaService.client.teamStandings.count(params)
+  }
+
   async findOne(params: {
     where: Prisma.TeamStandingsWhereUniqueInput
     include?: Prisma.TeamStandingsInclude

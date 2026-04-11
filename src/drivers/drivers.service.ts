@@ -24,6 +24,10 @@ export class DriversService {
     return await this.prismaService.client.driver.findMany(params)
   }
 
+  async count(params: { where?: Prisma.DriverWhereInput }): Promise<number> {
+    return await this.prismaService.client.driver.count(params)
+  }
+
   async findOne(params: {
     where: Prisma.DriverWhereUniqueInput
     include?: Prisma.DriverInclude

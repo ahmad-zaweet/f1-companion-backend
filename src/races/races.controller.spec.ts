@@ -14,6 +14,7 @@ describe("RacesController", () => {
   let controller: RacesController
   const mockRacesService = {
     findMany: jest.fn(),
+    count: jest.fn().mockResolvedValue(1),
     findOne: jest.fn(),
     create: jest.fn(),
     update: jest.fn(),
@@ -60,8 +61,8 @@ describe("RacesController", () => {
       mockRacesService.findMany.mockResolvedValue([testRace])
       const query = {} as GetRacesDto
       const result = await controller.getRaces(query)
-      expect(result).toHaveLength(1)
-      expect(result[0]).toBeInstanceOf(RaceEntity)
+      expect(result.data).toHaveLength(1)
+      expect(result.data[0]).toBeInstanceOf(RaceEntity)
     })
 
     it("should forward include filters when includeFastestLap is true", async () => {

@@ -28,6 +28,9 @@ import {
 import { AuthenticatedGuard } from "@/auth/auth-guards/authenticated.guard"
 import { Roles } from "@/auth/roles.decorator"
 import { RolesGuard } from "@/auth/roles.guard"
+import { ApiPaginatedResponse } from "@/common/decorators/api-paginated-response.decorator"
+import { PaginatedResponseDto } from "@/common/dto/paginated-response.dto"
+import { paginate } from "@/common/utils/paginate"
 import { DriversService } from "@/drivers/drivers.service"
 import { CreateDriverDto } from "@/drivers/dto/create-driver.dto"
 import { GetDriversDto } from "@/drivers/dto/get-drivers.dto"
@@ -35,7 +38,7 @@ import { GetDriverParams } from "@/drivers/dto/params/get-driver.params"
 import { UpdateDriverDto } from "@/drivers/dto/update-driver.dto"
 import { DriverEntity } from "@/drivers/entities/driver.entity"
 import { DriverWithNationalityAndCountry } from "@/drivers/types/driver-with-nationality-and-country"
-import { Prisma, Role } from "@/generated/prisma/client"
+import { Driver, Prisma, Role } from "@/generated/prisma/client"
 import { PrismaService } from "../common/prisma.service"
 
 @ApiTags("Drivers")
@@ -150,10 +153,12 @@ export class DriversController {
    * @returns {Promise<DriverEntity[]>} - An array of driver entities.
    */
   @ApiOperation({ summary: "Get all drivers with optional filtering" })
-  @ApiOkResponse({ type: DriverEntity, isArray: true })
+  @ApiPaginatedResponse(DriverEntity)
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Get()
-  async getDrivers(@Query() query: GetDriversDto): Promise<DriverEntity[]> {
+  async getDrivers(
+    @Query() query: GetDriversDto,
+  ): Promise<PaginatedResponseDto<DriverEntity>> {
     const {
       skip,
       take,
@@ -231,21 +236,30 @@ export class DriversController {
         }
       : undefined
 
-    const drivers = await this.driversService.findMany({
-      skip: skip,
-      take: take,
-      where: filters,
-      orderBy: order,
-      include: {
-        country: includeCountry,
-        nationality: includeNationality,
-        teams: includeTeams,
-        raceFastestLaps: includeRaceFastestLaps,
-        driverStandings: includeDriverStandings,
+    const drivers = await paginate<Driver, DriverEntity>(
+      {
+        skip,
+        take,
+        findMany: () =>
+          this.driversService.findMany({
+            skip,
+            take,
+            where: filters,
+            orderBy: order,
+            include: {
+              country: includeCountry,
+              nationality: includeNationality,
+              teams: includeTeams,
+              raceFastestLaps: includeRaceFastestLaps,
+              driverStandings: includeDriverStandings,
+            },
+          }),
+        count: () => this.driversService.count({ where: filters }),
       },
-    })
+      (driver) => new DriverEntity(driver),
+    )
 
-    return drivers.map((driver) => new DriverEntity(driver))
+    return drivers
   }
 
   /**

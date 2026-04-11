@@ -52,6 +52,12 @@ export class TeamsDriversLineupsService {
     return await this.prismaService.client.teamDriversLineup.findMany(params)
   }
 
+  async count(params: {
+    where?: Prisma.TeamDriversLineupWhereInput
+  }): Promise<number> {
+    return await this.prismaService.client.teamDriversLineup.count(params)
+  }
+
   async findOne(params: {
     where: Prisma.TeamDriversLineupWhereUniqueInput
     include?: Prisma.TeamDriversLineupInclude

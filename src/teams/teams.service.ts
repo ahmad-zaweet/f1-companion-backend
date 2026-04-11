@@ -83,6 +83,10 @@ export class TeamsService {
     }
   }
 
+  async count(params: { where?: Prisma.TeamWhereInput }): Promise<number> {
+    return await this.prismaService.client.team.count(params)
+  }
+
   /**
    * Retrieves a single team based on the unique identifier provided.
    * @param teamWhereUniqueInput {Prisma.UserWhereUniqueInput} The unique identifier of the team retrieve.

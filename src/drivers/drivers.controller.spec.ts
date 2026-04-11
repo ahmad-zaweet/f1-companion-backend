@@ -12,6 +12,7 @@ describe("DriversController", () => {
   let controller: DriversController
   const mockDriversService = {
     findMany: jest.fn(),
+    count: jest.fn().mockResolvedValue(1),
     findOne: jest.fn(),
     create: jest.fn(),
     update: jest.fn(),
@@ -155,8 +156,8 @@ describe("DriversController", () => {
       mockDriversService.findMany.mockResolvedValue([testDriver])
       const query: GetDriversDto = {}
       const result = await controller.getDrivers(query)
-      expect(result).toHaveLength(1)
-      expect(result[0]).toBeInstanceOf(DriverEntity)
+      expect(result.data).toHaveLength(1)
+      expect(result.data[0]).toBeInstanceOf(DriverEntity)
     })
 
     it("should forward include flags to the service", async () => {

@@ -30,6 +30,9 @@ import {
 } from "@nestjs/swagger"
 import { Request } from "express"
 import { v4 as uuidv4 } from "uuid"
+import { ApiPaginatedResponse } from "@/common/decorators/api-paginated-response.decorator"
+import { PaginatedResponseDto } from "@/common/dto/paginated-response.dto"
+import { paginate } from "@/common/utils/paginate"
 import { Role, User } from "@/generated/prisma/client"
 import {
   ForbiddenResponse,
@@ -71,11 +74,7 @@ export class UsersController {
     description:
       "This endpoint allows to query users with various filters. It supports pagination through `skip` and `take` parameters, and sorting via `sortBy` and `sortOrder` parameters. It is protected and requires authentication and `ADMIN` role.",
   })
-  @ApiOkResponse({
-    type: [UserEntity],
-    description:
-      "An array of all Users or an array of Users based on the provided filters.",
-  })
+  @ApiPaginatedResponse(UserEntity)
   @ApiForbiddenResponse({
     type: ForbiddenResponse,
     description:
@@ -91,10 +90,20 @@ export class UsersController {
   @Roles(Role.ADMIN)
   @UseGuards(AuthenticatedGuard, RolesGuard)
   @Get()
-  async getUsers(@Query() query: GetUsersDto): Promise<UserEntity[]> {
+  async getUsers(
+    @Query() query: GetUsersDto,
+  ): Promise<PaginatedResponseDto<UserEntity>> {
     try {
-      const users = await this.usersService.findMany(query)
-      return users.map((user) => new UserEntity(user))
+      const { skip, take } = query
+      return await paginate<User, UserEntity>(
+        {
+          skip,
+          take,
+          findMany: () => this.usersService.findMany(query),
+          count: () => this.usersService.count({}),
+        },
+        (user) => new UserEntity(user),
+      )
     } catch {
       this.loggerService.error(
         "An error occurred when attempting to retrieve multiple users.",

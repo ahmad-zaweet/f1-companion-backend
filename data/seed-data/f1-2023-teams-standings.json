@@ -5,7 +5,7 @@
       "team": {
         "id": 1,
         "name": "Red Bull Racing",
-        "logo": "https://media-4.api-sports.io/formula-1/teams/1.png"
+        "logo": "https://media.api-sports.io/formula-1/teams/1.png"
       },
       "points": 860,
       "season": 2023
@@ -15,7 +15,7 @@
       "team": {
         "id": 5,
         "name": "Mercedes-AMG Petronas",
-        "logo": "https://media-4.api-sports.io/formula-1/teams/5.png"
+        "logo": "https://media.api-sports.io/formula-1/teams/5.png"
       },
       "points": 409,
       "season": 2023
@@ -25,7 +25,7 @@
       "team": {
         "id": 3,
         "name": "Scuderia Ferrari",
-        "logo": "https://media-4.api-sports.io/formula-1/teams/3.png"
+        "logo": "https://media.api-sports.io/formula-1/teams/3.png"
       },
       "points": 406,
       "season": 2023
@@ -35,7 +35,7 @@
       "team": {
         "id": 2,
         "name": "McLaren Racing",
-        "logo": "https://media-4.api-sports.io/formula-1/teams/2.png"
+        "logo": "https://media.api-sports.io/formula-1/teams/2.png"
       },
       "points": 302,
       "season": 2023
@@ -45,7 +45,7 @@
       "team": {
         "id": 17,
         "name": "Aston Martin F1 Team",
-        "logo": "https://media-4.api-sports.io/formula-1/teams/17.png"
+        "logo": "https://media.api-sports.io/formula-1/teams/17.png"
       },
       "points": 280,
       "season": 2023
@@ -55,7 +55,7 @@
       "team": {
         "id": 13,
         "name": "Alpine F1 Team",
-        "logo": "https://media-4.api-sports.io/formula-1/teams/13.png"
+        "logo": "https://media.api-sports.io/formula-1/teams/13.png"
       },
       "points": 120,
       "season": 2023
@@ -65,7 +65,7 @@
       "team": {
         "id": 12,
         "name": "Williams F1 Team",
-        "logo": "https://media-4.api-sports.io/formula-1/teams/12.png"
+        "logo": "https://media.api-sports.io/formula-1/teams/12.png"
       },
       "points": 28,
       "season": 2023
@@ -74,8 +74,8 @@
       "position": 8,
       "team": {
         "id": 7,
-        "name": "Scuderia AlphaTauri Honda",
-        "logo": "https://media-4.api-sports.io/formula-1/teams/7.png"
+        "name": "Racing Bulls",
+        "logo": "https://media.api-sports.io/formula-1/teams/7.png"
       },
       "points": 25,
       "season": 2023
@@ -84,8 +84,8 @@
       "position": 9,
       "team": {
         "id": 18,
-        "name": "Alfa Romeo",
-        "logo": "https://media-4.api-sports.io/formula-1/teams/18.png"
+        "name": "Stake F1 Team Kick Sauber",
+        "logo": "https://media.api-sports.io/formula-1/teams/18.png"
       },
       "points": 16,
       "season": 2023
@@ -95,7 +95,7 @@
       "team": {
         "id": 14,
         "name": "Haas F1 Team",
-        "logo": "https://media-4.api-sports.io/formula-1/teams/14.png"
+        "logo": "https://media.api-sports.io/formula-1/teams/14.png"
       },
       "points": 12,
       "season": 2023

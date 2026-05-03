@@ -39,6 +39,11 @@ export default registerAs("swagger", () => ({
     description:
       "Manage teams drivers lineups, including creating, updating, retrieving, and deleting team standings records. It provides endpoints for various operations related to teams drivers lineups, ensuring that users can interact with teams drivers lineups data effectively.",
   },
+  analyticsTag: {
+    name: "Analytics",
+    description:
+      "Provides complex analytics and data aggregations, including driver career summaries, season overviews, and head-to-head comparisons. It leverages historical data to offer deep insights into Formula 1® performance.",
+  },
   usersTag: {
     name: "Users",
     description:

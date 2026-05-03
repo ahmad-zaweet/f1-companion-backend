@@ -10,6 +10,7 @@ export interface MockedPrismaModel {
   update: jest.Mock
   delete: jest.Mock
   count: jest.Mock
+  aggregate: jest.Mock
   upsert: jest.Mock
   deleteMany: jest.Mock
   updateMany: jest.Mock
@@ -80,6 +81,7 @@ function createMockedModel(): MockedPrismaModel {
     update: jest.fn(),
     delete: jest.fn(),
     count: jest.fn(),
+    aggregate: jest.fn(),
     upsert: jest.fn(),
     deleteMany: jest.fn(),
     updateMany: jest.fn(),

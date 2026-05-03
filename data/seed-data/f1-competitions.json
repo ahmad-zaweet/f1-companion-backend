@@ -22,7 +22,7 @@
       "id": 4,
       "name": "China Grand Prix",
       "country": "China",
-      "city": "Shanghai"
+      "city": "Anting"
     },
     {
       "id": 5,
@@ -32,21 +32,21 @@
     },
     {
       "id": 6,
-      "name": "Spain Grand Prix",
+      "name": "Barcelona-Catalunya Grand Prix",
       "country": "Spain",
-      "city": "Catalunya"
+      "city": "Barcelona"
     },
     {
       "id": 7,
       "name": "Monaco Grand Prix",
       "country": "Monaco",
-      "city": "Monte Carlo"
+      "city": "Monte-Carlo"
     },
     {
       "id": 8,
       "name": "Azerbaijan Grand Prix",
       "country": "Azerbaijan",
-      "city": "Baku"
+      "city": "Bakou"
     },
     {
       "id": 9,
@@ -69,8 +69,8 @@
     {
       "id": 12,
       "name": "Great Britain Grand Prix",
-      "country": "Great Britain",
-      "city": "Silverstone"
+      "country": "United Kingdom",
+      "city": "Silverstone Northamptonshire"
     },
     {
       "id": 13,
@@ -88,7 +88,7 @@
       "id": 15,
       "name": "Belgium Grand Prix",
       "country": "Belgium",
-      "city": "Spa-Francorchamps"
+      "city": "Francorchamps"
     },
     {
       "id": 16,
@@ -100,7 +100,7 @@
       "id": 17,
       "name": "Singapore Grand Prix",
       "country": "Singapore",
-      "city": "Singapore"
+      "city": "Singapour"
     },
     {
       "id": 18,
@@ -118,7 +118,7 @@
       "id": 20,
       "name": "USA Grand Prix",
       "country": "USA",
-      "city": "Austin"
+      "city": "Elroy"
     },
     {
       "id": 21,
@@ -135,8 +135,8 @@
     {
       "id": 23,
       "name": "Abu Dhabi Grand Prix",
-      "country": "Abu Dhabi",
-      "city": "Yas Island"
+      "country": "United Arab Emirates",
+      "city": "Yas Marina, Abou Dabi "
     },
     {
       "id": 24,
@@ -154,7 +154,7 @@
       "id": 26,
       "name": "Formula 1 70th Anniversary Grand Prix",
       "country": "Great Britain",
-      "city": "Silverstone"
+      "city": "Silverstone Northamptonshire"
     },
     {
       "id": 27,
@@ -166,7 +166,7 @@
       "id": 28,
       "name": "Eifel Grand Prix",
       "country": "Germany",
-      "city": ""
+      "city": null
     },
     {
       "id": 29,
@@ -189,7 +189,7 @@
     {
       "id": 32,
       "name": "Saudi Arabia Grand Prix",
-      "country": "Saudi Arabia ",
+      "country": "Saudi Arabia",
       "city": "Djeddah"
     },
     {
@@ -209,6 +209,30 @@
       "name": "Las Vegas Grand Prix",
       "country": "USA",
       "city": "Las Vegas"
+    },
+    {
+      "id": 94,
+      "name": "GP of Malaysia",
+      "country": "Malaysia",
+      "city": "Sepang"
+    },
+    {
+      "id": 214,
+      "name": "Korean GP",
+      "country": "South Korea",
+      "city": "Yeongam"
+    },
+    {
+      "id": 215,
+      "name": "India GP",
+      "country": "India",
+      "city": "New Delhi"
+    },
+    {
+      "id": 216,
+      "name": "Spain Grand Prix",
+      "country": "Spain",
+      "city": "Madrid"
     }
   ]
 }

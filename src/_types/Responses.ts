@@ -1,5 +1,16 @@
 import { ApiProperty } from "@nestjs/swagger"
 
+class BadRequestResponse {
+  @ApiProperty({ example: "Validation failed" })
+  message: string
+
+  @ApiProperty({ example: "Bad Request" })
+  error: string
+
+  @ApiProperty({ example: 400 })
+  statusCode: number = 400
+}
+
 class ForbiddenResponse {
   @ApiProperty({ example: "Forbidden resource" })
   message: string
@@ -36,4 +47,9 @@ class InternalServerErrorResponse {
   statusCode: number = 500
 }
 
-export { ForbiddenResponse, InternalServerErrorResponse, NotFoundResponse }
+export {
+  BadRequestResponse,
+  ForbiddenResponse,
+  InternalServerErrorResponse,
+  NotFoundResponse,
+}

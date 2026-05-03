@@ -1,0 +1,211 @@
+{
+  "driversStandings": [
+    {
+      "position": 1,
+      "points": 437,
+      "wins": 9,
+      "behind": null,
+      "season": 2024,
+      "driverID": 25,
+      "teamID": 1
+    },
+    {
+      "position": 2,
+      "points": 374,
+      "wins": 4,
+      "behind": 63,
+      "season": 2024,
+      "driverID": 49,
+      "teamID": 2
+    },
+    {
+      "position": 3,
+      "points": 356,
+      "wins": 3,
+      "behind": 81,
+      "season": 2024,
+      "driverID": 34,
+      "teamID": 3
+    },
+    {
+      "position": 4,
+      "points": 292,
+      "wins": 2,
+      "behind": 145,
+      "season": 2024,
+      "driverID": 97,
+      "teamID": 2
+    },
+    {
+      "position": 5,
+      "points": 290,
+      "wins": 2,
+      "behind": 147,
+      "season": 2024,
+      "driverID": 24,
+      "teamID": 3
+    },
+    {
+      "position": 6,
+      "points": 245,
+      "wins": 2,
+      "behind": 192,
+      "season": 2024,
+      "driverID": 51,
+      "teamID": 5
+    },
+    {
+      "position": 7,
+      "points": 223,
+      "wins": 2,
+      "behind": 214,
+      "season": 2024,
+      "driverID": 20,
+      "teamID": 5
+    },
+    {
+      "position": 8,
+      "points": 152,
+      "wins": 0,
+      "behind": 285,
+      "season": 2024,
+      "driverID": 10,
+      "teamID": 1
+    },
+    {
+      "position": 9,
+      "points": 70,
+      "wins": 0,
+      "behind": 367,
+      "season": 2024,
+      "driverID": 4,
+      "teamID": 17
+    },
+    {
+      "position": 10,
+      "points": 42,
+      "wins": 0,
+      "behind": 395,
+      "season": 2024,
+      "driverID": 36,
+      "teamID": 13
+    },
+    {
+      "position": 11,
+      "points": 41,
+      "wins": 0,
+      "behind": 396,
+      "season": 2024,
+      "driverID": 6,
+      "teamID": 14
+    },
+    {
+      "position": 12,
+      "points": 30,
+      "wins": 0,
+      "behind": 407,
+      "season": 2024,
+      "driverID": 82,
+      "teamID": 7
+    },
+    {
+      "position": 13,
+      "points": 24,
+      "wins": 0,
+      "behind": 413,
+      "season": 2024,
+      "driverID": 31,
+      "teamID": 17
+    },
+    {
+      "position": 14,
+      "points": 23,
+      "wins": 0,
+      "behind": 414,
+      "season": 2024,
+      "driverID": 28,
+      "teamID": 13
+    },
+    {
+      "position": 15,
+      "points": 16,
+      "wins": 0,
+      "behind": 421,
+      "season": 2024,
+      "driverID": 2,
+      "teamID": 14
+    },
+    {
+      "position": 16,
+      "points": 12,
+      "wins": 0,
+      "behind": 425,
+      "season": 2024,
+      "driverID": 50,
+      "teamID": 12
+    },
+    {
+      "position": 17,
+      "points": 12,
+      "wins": 0,
+      "behind": 425,
+      "season": 2024,
+      "driverID": 14,
+      "teamID": 7
+    },
+    {
+      "position": 18,
+      "points": 7,
+      "wins": 0,
+      "behind": 430,
+      "season": 2024,
+      "driverID": 101,
+      "teamID": 14
+    },
+    {
+      "position": 19,
+      "points": 5,
+      "wins": 0,
+      "behind": 432,
+      "season": 2024,
+      "driverID": 105,
+      "teamID": 12
+    },
+    {
+      "position": 20,
+      "points": 4,
+      "wins": 0,
+      "behind": 433,
+      "season": 2024,
+      "driverID": 83,
+      "teamID": 18
+    },
+    {
+      "position": 22,
+      "points": 0,
+      "wins": 0,
+      "behind": 437,
+      "season": 2024,
+      "driverID": 5,
+      "teamID": 18
+    },
+    {
+      "position": 23,
+      "points": 0,
+      "wins": 0,
+      "behind": 437,
+      "season": 2024,
+      "driverID": 92,
+      "teamID": 12
+    },
+    {
+      "position": 24,
+      "points": 0,
+      "wins": 0,
+      "behind": 437,
+      "season": 2024,
+      "driverID": 94,
+      "teamID": 13
+    }
+  ]
+}

@@ -251,14 +251,32 @@ const seedStaticData = async () => {
   await createCircuits("./data/seed-data/f1-circuits.json")
   await createTeams("./data/seed-data/f1-teams.json")
   await createCompetitions("./data/seed-data/f1-competitions.json")
+  await createDrivers("./data/seed-data/f1-2024-drivers.json")
   await createDrivers("./data/seed-data/f1-2023-drivers.json")
+  await createDrivers("./data/seed-data/f1-2022-drivers.json")
+  await createRaces("./data/seed-data/f1-2022-races.json")
   await createRaces("./data/seed-data/f1-2023-races.json")
+  await createRaces("./data/seed-data/f1-2024-races.json")
+  await createTeamsStandings("./data/seed-data/f1-2022-teams-standings.json")
   await createTeamsStandings("./data/seed-data/f1-2023-teams-standings.json")
+  await createTeamsStandings("./data/seed-data/f1-2024-teams-standings.json")
+  await createDriversStandings(
+    "./data/seed-data/f1-2022-drivers-standings.json",
+  )
   await createDriversStandings(
     "./data/seed-data/f1-2023-drivers-standings.json",
   )
+  await createDriversStandings(
+    "./data/seed-data/f1-2024-drivers-standings.json",
+  )
+  await createTeamsDriverLineups(
+    "./data/seed-data/f1-2022-teams-drivers-lineups.json",
+  )
   await createTeamsDriverLineups(
     "./data/seed-data/f1-2023-teams-drivers-lineups.json",
+  )
+  await createTeamsDriverLineups(
+    "./data/seed-data/f1-2024-teams-drivers-lineups.json",
   )
 }
 

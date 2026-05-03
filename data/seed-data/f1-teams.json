@@ -9,15 +9,15 @@
       "worldChampionships": 6,
       "highestRaceFinish": {
         "position": 1,
-        "number": 113
+        "number": 130
       },
-      "polePositions": 95,
-      "fastestLaps": 95,
-      "president": "Dietrich Mateschitz",
-      "director": "Christian Horner",
+      "polePositions": 111,
+      "fastestLaps": 100,
+      "president": "Laurent Mekies",
+      "director": "Laurent Mekies",
       "technicalManager": "Pierre Waché",
-      "chassis": "RB20",
-      "engine": "Honda RBPT",
+      "chassis": "RB22",
+      "engine": "Red Bull Ford",
       "tyres": "Pirelli"
     },
     {
@@ -26,17 +26,17 @@
       "logo": "https://media.api-sports.io/formula-1/teams/2.png",
       "base": "Woking, United Kingdom",
       "firstTeamEntry": 1966,
-      "worldChampionships": 8,
+      "worldChampionships": 10,
       "highestRaceFinish": {
         "position": 1,
-        "number": 183
+        "number": 203
       },
-      "polePositions": 156,
-      "fastestLaps": 165,
+      "polePositions": 177,
+      "fastestLaps": 179,
       "president": "Zak Brown",
       "director": "Andrea Stella",
-      "technicalManager": "Peter Prodromou / David Sanchez / Rob Marshall",
-      "chassis": "TBC",
+      "technicalManager": "Peter Prodromou / Neil Houldey",
+      "chassis": "MCL40",
       "engine": "Mercedes",
       "tyres": "Pirelli"
     },
@@ -49,14 +49,14 @@
       "worldChampionships": 16,
       "highestRaceFinish": {
         "position": 1,
-        "number": 244
+        "number": 249
       },
-      "polePositions": 249,
-      "fastestLaps": 259,
+      "polePositions": 254,
+      "fastestLaps": 263,
       "president": "John Elkann",
       "director": "Frédéric Vasseur",
-      "technicalManager": "Enrico Cardile / Enrico Gualtieri",
-      "chassis": "SF-24",
+      "technicalManager": "Loic Serra / Enrico Gualtieri",
+      "chassis": "SF-26",
       "engine": "Ferrari",
       "tyres": "Pirelli"
     },
@@ -89,14 +89,14 @@
       "worldChampionships": 8,
       "highestRaceFinish": {
         "position": 1,
-        "number": 116
+        "number": 125
       },
-      "polePositions": 129,
-      "fastestLaps": 96,
+      "polePositions": 138,
+      "fastestLaps": 101,
       "president": "Markus Schäfer",
       "director": "Toto Wolff",
       "technicalManager": "James Allison",
-      "chassis": "TBC",
+      "chassis": "W17",
       "engine": "Mercedes",
       "tyres": "Pirelli"
     },
@@ -122,7 +122,7 @@
     },
     {
       "id": 7,
-      "name": "Visa Cash App RB Formula One Team",
+      "name": "Racing Bulls",
       "logo": "https://media.api-sports.io/formula-1/teams/7.png",
       "base": "Faenza, Italy",
       "firstTeamEntry": 1985,
@@ -132,20 +132,40 @@
         "number": 2
       },
       "polePositions": 1,
-      "fastestLaps": 3,
-      "president": "Dietrich Mateschitz",
-      "director": "Laurent Mekies",
-      "technicalManager": "Jody Egginton",
-      "chassis": "VCARB 01",
-      "engine": "Honda RBPT",
+      "fastestLaps": 4,
+      "president": "Peter Bayer",
+      "director": "Alan Permane",
+      "technicalManager": "Tim Goss",
+      "chassis": "VCARB 03",
+      "engine": "Red Bull Ford",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 8,
+      "name": "Sauber F1 Team",
+      "logo": "https://media.api-sports.io/formula-1/teams/8.png",
+      "base": "Hinwil, Switzerland",
+      "firstTeamEntry": 1993,
+      "worldChampionships": 0,
+      "highestRaceFinish": {
+        "position": 1,
+        "number": 1
+      },
+      "polePositions": 1,
+      "fastestLaps": 5,
+      "president": "Pascal Picci",
+      "director": "Frédéric Vasseur",
+      "technicalManager": "Simone Resta",
+      "chassis": "C45",
+      "engine": "Ferrari V6 turbo Type 062 EVO",
       "tyres": "Pirelli"
     },
     {
       "id": 9,
       "name": "Manor Marussia F1 Team",
       "logo": "https://media.api-sports.io/formula-1/teams/9.png",
-      "base": "Dinnington, South Yorkshire, United Kingdom",
-      "firstTeamEntry": 2012,
+      "base": "Banbury, Oxfordshire, United Kingdom",
+      "firstTeamEntry": 2016,
       "worldChampionships": 0,
       "highestRaceFinish": {
         "position": 9,
@@ -169,7 +189,7 @@
       "worldChampionships": 0,
       "highestRaceFinish": {
         "position": 11,
-        "number": 0
+        "number": 1
       },
       "polePositions": 0,
       "fastestLaps": 0,
@@ -213,10 +233,10 @@
       },
       "polePositions": 128,
       "fastestLaps": 133,
-      "president": "Claire Williams",
+      "president": "Matthew Savage",
       "director": "James Vowles",
       "technicalManager": "Pat Fry",
-      "chassis": "FW46",
+      "chassis": "FW48",
       "engine": "Mercedes",
       "tyres": "Pirelli"
     },
@@ -232,12 +252,12 @@
         "number": 21
       },
       "polePositions": 20,
-      "fastestLaps": 15,
-      "president": "Alain Prost, Jérôme Stoll ",
-      "director": "Bruno Famin",
-      "technicalManager": "Matt Harman",
-      "chassis": "A524",
-      "engine": "Renault",
+      "fastestLaps": 16,
+      "president": "Philippe Krief",
+      "director": "Flavio Briatore",
+      "technicalManager": "David Sanchez",
+      "chassis": "A526",
+      "engine": "Mercedes",
       "tyres": "Pirelli"
     },
     {
@@ -249,26 +269,46 @@
       "worldChampionships": 0,
       "highestRaceFinish": {
         "position": 4,
-        "number": 1
+        "number": 2
       },
       "polePositions": 1,
-      "fastestLaps": 2,
+      "fastestLaps": 3,
       "president": "Gene Haas",
       "director": "Ayao Komatsu",
       "technicalManager": "Andrea De Zordo",
-      "chassis": "VF-24",
+      "chassis": "VF-26",
       "engine": "Ferrari",
       "tyres": "Pirelli"
+    },
+    {
+      "id": 15,
+      "name": "Virgin Racing",
+      "logo": "https://media.api-sports.io/formula-1/teams/15.png",
+      "base": "Dinnington, South Yorkshire, United Kingdom",
+      "firstTeamEntry": 2010,
+      "worldChampionships": 0,
+      "highestRaceFinish": {
+        "position": 14,
+        "number": 1
+      },
+      "polePositions": 0,
+      "fastestLaps": 0,
+      "president": "Richard Branson",
+      "director": "Alex Tai",
+      "technicalManager": "Nick Wirth",
+      "chassis": "MVR-02",
+      "engine": "Spark SRT_01E Renault",
+      "tyres": "Michelin"
     },
     {
       "id": 16,
       "name": "Manor Racing",
       "logo": "https://media.api-sports.io/formula-1/teams/16.png",
-      "base": "Banbury, Oxfordshire, United Kingdom",
-      "firstTeamEntry": 2016,
+      "base": "Oxfordshire, United Kingdom",
+      "firstTeamEntry": 2013,
       "worldChampionships": 0,
       "highestRaceFinish": {
-        "position": 10,
+        "position": 19,
         "number": 1
       },
       "polePositions": 0,
@@ -292,12 +332,12 @@
         "number": 1
       },
       "polePositions": 1,
-      "fastestLaps": 1,
+      "fastestLaps": 3,
       "president": "Lawrence Stroll",
-      "director": "Mike Krack",
-      "technicalManager": "Dan Fallows",
-      "chassis": "AMR24",
-      "engine": "Mercedes",
+      "director": "Adrian Newey",
+      "technicalManager": "Enrico Cardile",
+      "chassis": "AMR26",
+      "engine": "Honda",
       "tyres": "Pirelli"
     },
     {
@@ -314,10 +354,50 @@
       "polePositions": 1,
       "fastestLaps": 7,
       "president": "Pascal Picci",
-      "director": "Alessandro Alunni Bravi",
+      "director": "Jonathan Wheatley",
       "technicalManager": "James Key",
-      "chassis": "C44",
+      "chassis": "C45",
       "engine": "Ferrari",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 19,
+      "name": "Cadillac Formula 1 Team",
+      "logo": "https://media.api-sports.io/formula-1/teams/19.png",
+      "base": "Silverstone, United Kingdom",
+      "firstTeamEntry": 2026,
+      "worldChampionships": 0,
+      "highestRaceFinish": {
+        "position": 13,
+        "number": 1
+      },
+      "polePositions": 0,
+      "fastestLaps": 0,
+      "president": "Dan Towriss",
+      "director": "Graeme Lowdon",
+      "technicalManager": "Nick Chester",
+      "chassis": "MAC-26",
+      "engine": "Ferrari",
+      "tyres": "Pirelli"
+    },
+    {
+      "id": 20,
+      "name": "Audi Revolut F1 Team",
+      "logo": "https://media.api-sports.io/formula-1/teams/20.png",
+      "base": "Hinwil, Switzerland",
+      "firstTeamEntry": 2026,
+      "worldChampionships": 0,
+      "highestRaceFinish": {
+        "position": 9,
+        "number": 1
+      },
+      "polePositions": 0,
+      "fastestLaps": 0,
+      "president": "Mattia Binotto",
+      "director": "Mattia Binotto",
+      "technicalManager": "James Key",
+      "chassis": "R26",
+      "engine": "Audi",
       "tyres": "Pirelli"
     }
   ]

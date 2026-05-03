@@ -1,5 +1,9 @@
 import { constants } from "node:zlib"
-import { ClassSerializerInterceptor, ValidationPipe } from "@nestjs/common"
+import {
+  ClassSerializerInterceptor,
+  ValidationPipe,
+  VersioningType,
+} from "@nestjs/common"
 import { ConfigService } from "@nestjs/config"
 import { NestFactory, Reflector } from "@nestjs/core"
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger"
@@ -15,12 +19,11 @@ import {
 import * as passport from "passport"
 import { SwaggerTheme, SwaggerThemeName } from "swagger-themes"
 import * as winston from "winston"
+import { AppModule } from "@/app.module"
+import { HttpExceptionFilter } from "@/common/filters/http-exception.filter"
+import { LoggingInterceptor } from "@/common/interceptors/logging.interceptor"
+import { correlationIdMiddleware } from "@/common/middleware/correlation-id.middleware"
 import { PrismaClient } from "@/generated/prisma/client"
-
-import { AppModule } from "./app.module"
-import { HttpExceptionFilter } from "./common/filters/http-exception.filter"
-import { LoggingInterceptor } from "./common/interceptors/logging.interceptor"
-import { correlationIdMiddleware } from "./common/middleware/correlation-id.middleware"
 
 function createSessionPrismaClient() {
   const adapter = new PrismaMariaDb({
@@ -65,7 +68,11 @@ async function bootstrap() {
       },
     }),
   )
-  app.setGlobalPrefix("api/v1")
+  app.setGlobalPrefix("api")
+  app.enableVersioning({
+    type: VersioningType.URI,
+    defaultVersion: "1",
+  })
   app.use(correlationIdMiddleware)
   app.useGlobalFilters(new HttpExceptionFilter())
   app.useGlobalInterceptors(new LoggingInterceptor())
@@ -145,6 +152,10 @@ async function bootstrap() {
     .addTag(
       configService.get("swagger.teamsDriversLineupsTag.name") as string,
       configService.get("swagger.teamsDriversLineupsTag.description"),
+    )
+    .addTag(
+      configService.get("swagger.analyticsTag.name") as string,
+      configService.get("swagger.analyticsTag.description") as string,
     )
     .addTag(
       configService.get("swagger.usersTag.name") as string,

@@ -13,7 +13,7 @@
       "circuit": {
         "id": 2,
         "name": "Bahrain International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/2.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/2.png"
       },
       "season": 2023,
       "type": "Race",
@@ -27,7 +27,7 @@
         },
         "time": "1:33.996"
       },
-      "distance": "307.6 Kms",
+      "distance": "308.5 Kms",
       "timezone": "utc",
       "date": "2023-03-05T15:00:00+00:00",
       "weather": null,
@@ -46,7 +46,7 @@
       "circuit": {
         "id": 2,
         "name": "Bahrain International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/2.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/2.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -79,7 +79,7 @@
       "circuit": {
         "id": 2,
         "name": "Bahrain International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/2.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/2.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -112,7 +112,7 @@
       "circuit": {
         "id": 2,
         "name": "Bahrain International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/2.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/2.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -145,7 +145,7 @@
       "circuit": {
         "id": 2,
         "name": "Bahrain International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/2.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/2.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -171,20 +171,20 @@
         "id": 32,
         "name": "Saudi Arabia Grand Prix",
         "location": {
-          "country": "Saudi Arabia ",
+          "country": "Saudi Arabia",
           "city": "Djeddah"
         }
       },
       "circuit": {
         "id": 29,
         "name": "Jeddah Corniche Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/29.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/29.png"
       },
       "season": 2023,
       "type": "Race",
       "laps": {
         "current": null,
-        "total": 57
+        "total": 50
       },
       "fastest_lap": {
         "driver": {
@@ -192,7 +192,7 @@
         },
         "time": "1:31.906"
       },
-      "distance": "307.6 Kms",
+      "distance": "308.8 Kms",
       "timezone": "utc",
       "date": "2023-03-19T17:00:00+00:00",
       "weather": null,
@@ -204,14 +204,14 @@
         "id": 32,
         "name": "Saudi Arabia Grand Prix",
         "location": {
-          "country": "Saudi Arabia ",
+          "country": "Saudi Arabia",
           "city": "Djeddah"
         }
       },
       "circuit": {
         "id": 29,
         "name": "Jeddah Corniche Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/29.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/29.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -237,14 +237,14 @@
         "id": 32,
         "name": "Saudi Arabia Grand Prix",
         "location": {
-          "country": "Saudi Arabia ",
+          "country": "Saudi Arabia",
           "city": "Djeddah"
         }
       },
       "circuit": {
         "id": 29,
         "name": "Jeddah Corniche Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/29.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/29.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -270,14 +270,14 @@
         "id": 32,
         "name": "Saudi Arabia Grand Prix",
         "location": {
-          "country": "Saudi Arabia ",
+          "country": "Saudi Arabia",
           "city": "Djeddah"
         }
       },
       "circuit": {
         "id": 29,
         "name": "Jeddah Corniche Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/29.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/29.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -303,14 +303,14 @@
         "id": 32,
         "name": "Saudi Arabia Grand Prix",
         "location": {
-          "country": "Saudi Arabia ",
+          "country": "Saudi Arabia",
           "city": "Djeddah"
         }
       },
       "circuit": {
         "id": 29,
         "name": "Jeddah Corniche Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/29.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/29.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -343,7 +343,7 @@
       "circuit": {
         "id": 1,
         "name": "Albert Park Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/1.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/1.png"
       },
       "season": 2023,
       "type": "Race",
@@ -376,7 +376,7 @@
       "circuit": {
         "id": 1,
         "name": "Albert Park Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/1.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/1.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -409,7 +409,7 @@
       "circuit": {
         "id": 1,
         "name": "Albert Park Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/1.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/1.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -442,7 +442,7 @@
       "circuit": {
         "id": 1,
         "name": "Albert Park Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/1.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/1.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -475,7 +475,7 @@
       "circuit": {
         "id": 1,
         "name": "Albert Park Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/1.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/1.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -508,13 +508,13 @@
       "circuit": {
         "id": 8,
         "name": "Baku City Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/8.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/8.png"
       },
       "season": 2023,
       "type": "Race",
       "laps": {
         "current": null,
-        "total": 58
+        "total": 51
       },
       "fastest_lap": {
         "driver": {
@@ -522,7 +522,7 @@
         },
         "time": "1:43.370"
       },
-      "distance": "307.6 Kms",
+      "distance": "306.2 Kms",
       "timezone": "utc",
       "date": "2023-04-30T11:00:00+00:00",
       "weather": null,
@@ -541,7 +541,7 @@
       "circuit": {
         "id": 8,
         "name": "Baku City Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/8.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/8.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -574,13 +574,13 @@
       "circuit": {
         "id": 8,
         "name": "Baku City Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/8.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/8.png"
       },
       "season": 2023,
       "type": "Sprint",
       "laps": {
         "current": null,
-        "total": 17
+        "total": null
       },
       "fastest_lap": {
         "driver": {
@@ -588,7 +588,7 @@
         },
         "time": null
       },
-      "distance": "307.6 Kms",
+      "distance": null,
       "timezone": "utc",
       "date": "2023-04-29T13:30:00+00:00",
       "weather": null,
@@ -607,7 +607,7 @@
       "circuit": {
         "id": 8,
         "name": "Baku City Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/8.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/8.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -640,7 +640,7 @@
       "circuit": {
         "id": 31,
         "name": "Miami International Autodrome",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/31.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/31.png"
       },
       "season": 2023,
       "type": "Race",
@@ -654,7 +654,7 @@
         },
         "time": "1:29.708"
       },
-      "distance": "307.6 Kms",
+      "distance": "308.4 Kms",
       "timezone": "utc",
       "date": "2023-05-07T19:30:00+00:00",
       "weather": null,
@@ -673,7 +673,7 @@
       "circuit": {
         "id": 31,
         "name": "Miami International Autodrome",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/31.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/31.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -706,7 +706,7 @@
       "circuit": {
         "id": 31,
         "name": "Miami International Autodrome",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/31.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/31.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -739,7 +739,7 @@
       "circuit": {
         "id": 31,
         "name": "Miami International Autodrome",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/31.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/31.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -772,7 +772,7 @@
       "circuit": {
         "id": 31,
         "name": "Miami International Autodrome",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/31.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/31.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -805,13 +805,13 @@
       "circuit": {
         "id": 27,
         "name": "Autodromo Enzo e Dino Ferrari",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/27.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/27.png"
       },
       "season": 2023,
       "type": "Race",
       "laps": {
         "current": null,
-        "total": 78
+        "total": 63
       },
       "fastest_lap": {
         "driver": {
@@ -819,7 +819,7 @@
         },
         "time": null
       },
-      "distance": "307.6 Kms",
+      "distance": "309.3 Kms",
       "timezone": "utc",
       "date": "2023-05-21T13:00:00+00:00",
       "weather": null,
@@ -838,7 +838,7 @@
       "circuit": {
         "id": 27,
         "name": "Autodromo Enzo e Dino Ferrari",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/27.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/27.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -871,7 +871,7 @@
       "circuit": {
         "id": 27,
         "name": "Autodromo Enzo e Dino Ferrari",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/27.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/27.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -904,7 +904,7 @@
       "circuit": {
         "id": 27,
         "name": "Autodromo Enzo e Dino Ferrari",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/27.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/27.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -937,7 +937,7 @@
       "circuit": {
         "id": 27,
         "name": "Autodromo Enzo e Dino Ferrari",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/27.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/27.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -970,7 +970,7 @@
       "circuit": {
         "id": 7,
         "name": "Circuit de Monaco",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/7.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/7.png"
       },
       "season": 2023,
       "type": "Race",
@@ -984,7 +984,7 @@
         },
         "time": "1:15.650"
       },
-      "distance": "307.6 Kms",
+      "distance": "260.3 Kms",
       "timezone": "utc",
       "date": "2023-05-28T13:00:00+00:00",
       "weather": null,
@@ -1003,7 +1003,7 @@
       "circuit": {
         "id": 7,
         "name": "Circuit de Monaco",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/7.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/7.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -1036,7 +1036,7 @@
       "circuit": {
         "id": 7,
         "name": "Circuit de Monaco",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/7.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/7.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -1069,7 +1069,7 @@
       "circuit": {
         "id": 7,
         "name": "Circuit de Monaco",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/7.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/7.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -1102,7 +1102,7 @@
       "circuit": {
         "id": 7,
         "name": "Circuit de Monaco",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/7.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/7.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -1126,16 +1126,16 @@
       "id": 1706,
       "competition": {
         "id": 6,
-        "name": "Spain Grand Prix",
+        "name": "Barcelona-Catalunya Grand Prix",
         "location": {
           "country": "Spain",
-          "city": " Montmel\u00f3"
+          "city": "Barcelona"
         }
       },
       "circuit": {
         "id": 6,
         "name": "Circuit de Barcelona-Catalunya",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/6.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/6.png"
       },
       "season": 2023,
       "type": "Race",
@@ -1149,7 +1149,7 @@
         },
         "time": "1:16.330"
       },
-      "distance": "307.6 Kms",
+      "distance": "308.6 Kms",
       "timezone": "utc",
       "date": "2023-06-04T13:00:00+00:00",
       "weather": null,
@@ -1159,16 +1159,16 @@
       "id": 1707,
       "competition": {
         "id": 6,
-        "name": "Spain Grand Prix",
+        "name": "Barcelona-Catalunya Grand Prix",
         "location": {
           "country": "Spain",
-          "city": " Montmel\u00f3"
+          "city": "Barcelona"
         }
       },
       "circuit": {
         "id": 6,
         "name": "Circuit de Barcelona-Catalunya",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/6.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/6.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -1192,16 +1192,16 @@
       "id": 1708,
       "competition": {
         "id": 6,
-        "name": "Spain Grand Prix",
+        "name": "Barcelona-Catalunya Grand Prix",
         "location": {
           "country": "Spain",
-          "city": " Montmel\u00f3"
+          "city": "Barcelona"
         }
       },
       "circuit": {
         "id": 6,
         "name": "Circuit de Barcelona-Catalunya",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/6.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/6.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -1225,16 +1225,16 @@
       "id": 1709,
       "competition": {
         "id": 6,
-        "name": "Spain Grand Prix",
+        "name": "Barcelona-Catalunya Grand Prix",
         "location": {
           "country": "Spain",
-          "city": " Montmel\u00f3"
+          "city": "Barcelona"
         }
       },
       "circuit": {
         "id": 6,
         "name": "Circuit de Barcelona-Catalunya",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/6.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/6.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -1258,16 +1258,16 @@
       "id": 1710,
       "competition": {
         "id": 6,
-        "name": "Spain Grand Prix",
+        "name": "Barcelona-Catalunya Grand Prix",
         "location": {
           "country": "Spain",
-          "city": " Montmel\u00f3"
+          "city": "Barcelona"
         }
       },
       "circuit": {
         "id": 6,
         "name": "Circuit de Barcelona-Catalunya",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/6.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/6.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -1294,19 +1294,19 @@
         "name": "Canada Grand Prix",
         "location": {
           "country": "Canada",
-          "city": "Montr\u00e9al"
+          "city": "Montréal"
         }
       },
       "circuit": {
         "id": 9,
         "name": "Circuit Gilles-Villeneuve",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/9.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/9.png"
       },
       "season": 2023,
       "type": "Race",
       "laps": {
         "current": null,
-        "total": 68
+        "total": 70
       },
       "fastest_lap": {
         "driver": {
@@ -1314,9 +1314,9 @@
         },
         "time": "1:14.481"
       },
-      "distance": "307.6 Kms",
+      "distance": "305.3 Kms",
       "timezone": "utc",
-      "date": "2023-06-18T18:00:00+00:00",
+      "date": "2023-06-18T18:03:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -1327,13 +1327,13 @@
         "name": "Canada Grand Prix",
         "location": {
           "country": "Canada",
-          "city": "Montr\u00e9al"
+          "city": "Montréal"
         }
       },
       "circuit": {
         "id": 9,
         "name": "Circuit Gilles-Villeneuve",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/9.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/9.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -1360,13 +1360,13 @@
         "name": "Canada Grand Prix",
         "location": {
           "country": "Canada",
-          "city": "Montr\u00e9al"
+          "city": "Montréal"
         }
       },
       "circuit": {
         "id": 9,
         "name": "Circuit Gilles-Villeneuve",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/9.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/9.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -1393,13 +1393,13 @@
         "name": "Canada Grand Prix",
         "location": {
           "country": "Canada",
-          "city": "Montr\u00e9al"
+          "city": "Montréal"
         }
       },
       "circuit": {
         "id": 9,
         "name": "Circuit Gilles-Villeneuve",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/9.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/9.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -1426,13 +1426,13 @@
         "name": "Canada Grand Prix",
         "location": {
           "country": "Canada",
-          "city": "Montr\u00e9al"
+          "city": "Montréal"
         }
       },
       "circuit": {
         "id": 9,
         "name": "Circuit Gilles-Villeneuve",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/9.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/9.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -1465,7 +1465,7 @@
       "circuit": {
         "id": 11,
         "name": "Red Bull Ring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/11.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/11.png"
       },
       "season": 2023,
       "type": "Race",
@@ -1479,7 +1479,7 @@
         },
         "time": "1:07.012"
       },
-      "distance": "307.6 Kms",
+      "distance": "306.6 Kms",
       "timezone": "utc",
       "date": "2023-07-02T13:00:00+00:00",
       "weather": null,
@@ -1498,13 +1498,13 @@
       "circuit": {
         "id": 11,
         "name": "Red Bull Ring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/11.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/11.png"
       },
       "season": 2023,
       "type": "Sprint",
       "laps": {
         "current": null,
-        "total": 17
+        "total": null
       },
       "fastest_lap": {
         "driver": {
@@ -1512,7 +1512,7 @@
         },
         "time": null
       },
-      "distance": "307.6 Kms",
+      "distance": null,
       "timezone": "utc",
       "date": "2023-07-01T14:30:00+00:00",
       "weather": null,
@@ -1531,7 +1531,7 @@
       "circuit": {
         "id": 11,
         "name": "Red Bull Ring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/11.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/11.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -1564,7 +1564,7 @@
       "circuit": {
         "id": 11,
         "name": "Red Bull Ring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/11.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/11.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -1590,20 +1590,20 @@
         "id": 12,
         "name": "Great Britain Grand Prix",
         "location": {
-          "country": "Great Britain",
+          "country": "United Kingdom",
           "city": "Silverstone Northamptonshire"
         }
       },
       "circuit": {
         "id": 12,
         "name": "Silverstone Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/12.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/12.png"
       },
       "season": 2023,
       "type": "Race",
       "laps": {
         "current": null,
-        "total": 71
+        "total": 52
       },
       "fastest_lap": {
         "driver": {
@@ -1611,7 +1611,7 @@
         },
         "time": "1:30.275"
       },
-      "distance": "307.6 Kms",
+      "distance": "306.3 Kms",
       "timezone": "utc",
       "date": "2023-07-09T14:00:00+00:00",
       "weather": null,
@@ -1623,14 +1623,14 @@
         "id": 12,
         "name": "Great Britain Grand Prix",
         "location": {
-          "country": "Great Britain",
+          "country": "United Kingdom",
           "city": "Silverstone Northamptonshire"
         }
       },
       "circuit": {
         "id": 12,
         "name": "Silverstone Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/12.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/12.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -1656,14 +1656,14 @@
         "id": 12,
         "name": "Great Britain Grand Prix",
         "location": {
-          "country": "Great Britain",
+          "country": "United Kingdom",
           "city": "Silverstone Northamptonshire"
         }
       },
       "circuit": {
         "id": 12,
         "name": "Silverstone Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/12.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/12.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -1689,14 +1689,14 @@
         "id": 12,
         "name": "Great Britain Grand Prix",
         "location": {
-          "country": "Great Britain",
+          "country": "United Kingdom",
           "city": "Silverstone Northamptonshire"
         }
       },
       "circuit": {
         "id": 12,
         "name": "Silverstone Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/12.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/12.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -1712,7 +1712,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-07-07T15:00:00+00:00",
+      "date": "2023-07-07T15:05:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -1722,14 +1722,14 @@
         "id": 12,
         "name": "Great Britain Grand Prix",
         "location": {
-          "country": "Great Britain",
+          "country": "United Kingdom",
           "city": "Silverstone Northamptonshire"
         }
       },
       "circuit": {
         "id": 12,
         "name": "Silverstone Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/12.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/12.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -1756,13 +1756,13 @@
         "name": "Hungary Grand Prix",
         "location": {
           "country": "Hungary",
-          "city": "Mogyor\u00f3d"
+          "city": "Mogyoród"
         }
       },
       "circuit": {
         "id": 14,
         "name": "Hungaroring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/14.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/14.png"
       },
       "season": 2023,
       "type": "Race",
@@ -1776,7 +1776,7 @@
         },
         "time": "1:20.504"
       },
-      "distance": "307.6 Kms",
+      "distance": "306.7 Kms",
       "timezone": "utc",
       "date": "2023-07-23T13:00:00+00:00",
       "weather": null,
@@ -1789,13 +1789,13 @@
         "name": "Hungary Grand Prix",
         "location": {
           "country": "Hungary",
-          "city": "Mogyor\u00f3d"
+          "city": "Mogyoród"
         }
       },
       "circuit": {
         "id": 14,
         "name": "Hungaroring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/14.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/14.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -1822,13 +1822,13 @@
         "name": "Hungary Grand Prix",
         "location": {
           "country": "Hungary",
-          "city": "Mogyor\u00f3d"
+          "city": "Mogyoród"
         }
       },
       "circuit": {
         "id": 14,
         "name": "Hungaroring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/14.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/14.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -1855,13 +1855,13 @@
         "name": "Hungary Grand Prix",
         "location": {
           "country": "Hungary",
-          "city": "Mogyor\u00f3d"
+          "city": "Mogyoród"
         }
       },
       "circuit": {
         "id": 14,
         "name": "Hungaroring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/14.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/14.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -1888,13 +1888,13 @@
         "name": "Hungary Grand Prix",
         "location": {
           "country": "Hungary",
-          "city": "Mogyor\u00f3d"
+          "city": "Mogyoród"
         }
       },
       "circuit": {
         "id": 14,
         "name": "Hungaroring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/14.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/14.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -1927,7 +1927,7 @@
       "circuit": {
         "id": 15,
         "name": "Circuit de Spa-Francorchamps",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/15.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/15.png"
       },
       "season": 2023,
       "type": "Race",
@@ -1941,7 +1941,7 @@
         },
         "time": "1:47.305"
       },
-      "distance": "307.6 Kms",
+      "distance": "308.2 Kms",
       "timezone": "utc",
       "date": "2023-07-30T13:00:00+00:00",
       "weather": null,
@@ -1960,7 +1960,7 @@
       "circuit": {
         "id": 15,
         "name": "Circuit de Spa-Francorchamps",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/15.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/15.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -1976,7 +1976,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-07-28T15:00:00+00:00",
+      "date": "2023-07-28T15:10:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -1993,7 +1993,7 @@
       "circuit": {
         "id": 15,
         "name": "Circuit de Spa-Francorchamps",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/15.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/15.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -2026,13 +2026,13 @@
       "circuit": {
         "id": 5,
         "name": "Circuit Zandvoort",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/5.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/5.png"
       },
       "season": 2023,
       "type": "Race",
       "laps": {
         "current": null,
-        "total": 44
+        "total": 72
       },
       "fastest_lap": {
         "driver": {
@@ -2040,7 +2040,7 @@
         },
         "time": "1:13.837"
       },
-      "distance": "307.6 Kms",
+      "distance": "306.1 Kms",
       "timezone": "utc",
       "date": "2023-08-27T13:00:00+00:00",
       "weather": null,
@@ -2059,7 +2059,7 @@
       "circuit": {
         "id": 5,
         "name": "Circuit Zandvoort",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/5.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/5.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -2092,7 +2092,7 @@
       "circuit": {
         "id": 5,
         "name": "Circuit Zandvoort",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/5.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/5.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -2125,7 +2125,7 @@
       "circuit": {
         "id": 5,
         "name": "Circuit Zandvoort",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/5.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/5.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -2158,7 +2158,7 @@
       "circuit": {
         "id": 5,
         "name": "Circuit Zandvoort",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/5.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/5.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -2191,7 +2191,7 @@
       "circuit": {
         "id": 16,
         "name": "Autodromo Nazionale Monza",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/16.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/16.png"
       },
       "season": 2023,
       "type": "Race",
@@ -2205,7 +2205,7 @@
         },
         "time": "1:25.072"
       },
-      "distance": "307.6 Kms",
+      "distance": "307.0 Kms",
       "timezone": "utc",
       "date": "2023-09-03T13:00:00+00:00",
       "weather": null,
@@ -2224,7 +2224,7 @@
       "circuit": {
         "id": 16,
         "name": "Autodromo Nazionale Monza",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/16.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/16.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -2257,7 +2257,7 @@
       "circuit": {
         "id": 16,
         "name": "Autodromo Nazionale Monza",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/16.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/16.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -2290,7 +2290,7 @@
       "circuit": {
         "id": 16,
         "name": "Autodromo Nazionale Monza",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/16.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/16.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -2323,7 +2323,7 @@
       "circuit": {
         "id": 16,
         "name": "Autodromo Nazionale Monza",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/16.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/16.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -2356,13 +2356,13 @@
       "circuit": {
         "id": 17,
         "name": "Marina Bay Street Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/17.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/17.png"
       },
       "season": 2023,
       "type": "Race",
       "laps": {
         "current": null,
-        "total": 53
+        "total": 61
       },
       "fastest_lap": {
         "driver": {
@@ -2370,7 +2370,7 @@
         },
         "time": "1:35.867"
       },
-      "distance": "307.6 Kms",
+      "distance": "301.3 Kms",
       "timezone": "utc",
       "date": "2023-09-17T12:00:00+00:00",
       "weather": null,
@@ -2389,7 +2389,7 @@
       "circuit": {
         "id": 17,
         "name": "Marina Bay Street Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/17.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/17.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -2422,7 +2422,7 @@
       "circuit": {
         "id": 17,
         "name": "Marina Bay Street Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/17.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/17.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -2455,7 +2455,7 @@
       "circuit": {
         "id": 17,
         "name": "Marina Bay Street Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/17.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/17.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -2488,7 +2488,7 @@
       "circuit": {
         "id": 17,
         "name": "Marina Bay Street Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/17.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/17.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -2521,7 +2521,7 @@
       "circuit": {
         "id": 19,
         "name": "Suzuka International Racing Course",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/19.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/19.png"
       },
       "season": 2023,
       "type": "Race",
@@ -2535,7 +2535,7 @@
         },
         "time": "1:34.183"
       },
-      "distance": "307.6 Kms",
+      "distance": "307.8 Kms",
       "timezone": "utc",
       "date": "2023-09-24T05:00:00+00:00",
       "weather": null,
@@ -2554,7 +2554,7 @@
       "circuit": {
         "id": 19,
         "name": "Suzuka International Racing Course",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/19.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/19.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -2587,7 +2587,7 @@
       "circuit": {
         "id": 19,
         "name": "Suzuka International Racing Course",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/19.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/19.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -2620,7 +2620,7 @@
       "circuit": {
         "id": 19,
         "name": "Suzuka International Racing Course",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/19.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/19.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -2653,7 +2653,7 @@
       "circuit": {
         "id": 19,
         "name": "Suzuka International Racing Course",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/19.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/19.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -2686,13 +2686,13 @@
       "circuit": {
         "id": 30,
         "name": "Losail International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/30.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/30.png"
       },
       "season": 2023,
       "type": "Race",
       "laps": {
         "current": null,
-        "total": 56
+        "total": 57
       },
       "fastest_lap": {
         "driver": {
@@ -2700,7 +2700,7 @@
         },
         "time": "1:24.319"
       },
-      "distance": "307.6 Kms",
+      "distance": "307.8 Kms",
       "timezone": "utc",
       "date": "2023-10-08T17:00:00+00:00",
       "weather": null,
@@ -2719,7 +2719,7 @@
       "circuit": {
         "id": 30,
         "name": "Losail International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/30.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/30.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -2752,7 +2752,7 @@
       "circuit": {
         "id": 30,
         "name": "Losail International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/30.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/30.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -2785,7 +2785,7 @@
       "circuit": {
         "id": 20,
         "name": "Circuit of The Americas",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/20.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/20.png"
       },
       "season": 2023,
       "type": "Race",
@@ -2799,7 +2799,7 @@
         },
         "time": "1:38.139"
       },
-      "distance": "307.6 Kms",
+      "distance": "308.7 Kms",
       "timezone": "utc",
       "date": "2023-10-22T19:00:00+00:00",
       "weather": null,
@@ -2818,7 +2818,7 @@
       "circuit": {
         "id": 20,
         "name": "Circuit of The Americas",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/20.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/20.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -2851,7 +2851,7 @@
       "circuit": {
         "id": 20,
         "name": "Circuit of The Americas",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/20.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/20.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -2883,8 +2883,8 @@
       },
       "circuit": {
         "id": 21,
-        "name": "Aut\u00f3dromo Hermanos Rodr\u00edguez",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/21.png"
+        "name": "Autódromo Hermanos Rodríguez",
+        "image": "https://media.api-sports.io/formula-1/circuits/21.png"
       },
       "season": 2023,
       "type": "Race",
@@ -2898,7 +2898,7 @@
         },
         "time": "1:21.334"
       },
-      "distance": "307.6 Kms",
+      "distance": "305.6 Kms",
       "timezone": "utc",
       "date": "2023-10-29T20:00:00+00:00",
       "weather": null,
@@ -2916,8 +2916,8 @@
       },
       "circuit": {
         "id": 21,
-        "name": "Aut\u00f3dromo Hermanos Rodr\u00edguez",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/21.png"
+        "name": "Autódromo Hermanos Rodríguez",
+        "image": "https://media.api-sports.io/formula-1/circuits/21.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -2949,8 +2949,8 @@
       },
       "circuit": {
         "id": 21,
-        "name": "Aut\u00f3dromo Hermanos Rodr\u00edguez",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/21.png"
+        "name": "Autódromo Hermanos Rodríguez",
+        "image": "https://media.api-sports.io/formula-1/circuits/21.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -2982,8 +2982,8 @@
       },
       "circuit": {
         "id": 21,
-        "name": "Aut\u00f3dromo Hermanos Rodr\u00edguez",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/21.png"
+        "name": "Autódromo Hermanos Rodríguez",
+        "image": "https://media.api-sports.io/formula-1/circuits/21.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -3015,8 +3015,8 @@
       },
       "circuit": {
         "id": 21,
-        "name": "Aut\u00f3dromo Hermanos Rodr\u00edguez",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/21.png"
+        "name": "Autódromo Hermanos Rodríguez",
+        "image": "https://media.api-sports.io/formula-1/circuits/21.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -3043,13 +3043,13 @@
         "name": "Brazil Grand Prix",
         "location": {
           "country": "Brazil",
-          "city": "S\u00e3o Paulo"
+          "city": "São Paulo"
         }
       },
       "circuit": {
         "id": 22,
-        "name": "Aut\u00f3dromo Jos\u00e9 Carlos Pace",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/22.png"
+        "name": "Autódromo José Carlos Pace",
+        "image": "https://media.api-sports.io/formula-1/circuits/22.png"
       },
       "season": 2023,
       "type": "Race",
@@ -3063,7 +3063,7 @@
         },
         "time": "1:12.486"
       },
-      "distance": "307.6 Kms",
+      "distance": "305.9 Kms",
       "timezone": "utc",
       "date": "2023-11-05T17:00:00+00:00",
       "weather": null,
@@ -3076,19 +3076,19 @@
         "name": "Brazil Grand Prix",
         "location": {
           "country": "Brazil",
-          "city": "S\u00e3o Paulo"
+          "city": "São Paulo"
         }
       },
       "circuit": {
         "id": 22,
-        "name": "Aut\u00f3dromo Jos\u00e9 Carlos Pace",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/22.png"
+        "name": "Autódromo José Carlos Pace",
+        "image": "https://media.api-sports.io/formula-1/circuits/22.png"
       },
       "season": 2023,
       "type": "Sprint",
       "laps": {
         "current": null,
-        "total": 17
+        "total": null
       },
       "fastest_lap": {
         "driver": {
@@ -3096,7 +3096,7 @@
         },
         "time": null
       },
-      "distance": "307.6 Kms",
+      "distance": null,
       "timezone": "utc",
       "date": "2023-11-04T18:30:00+00:00",
       "weather": null,
@@ -3109,13 +3109,13 @@
         "name": "Brazil Grand Prix",
         "location": {
           "country": "Brazil",
-          "city": "S\u00e3o Paulo"
+          "city": "São Paulo"
         }
       },
       "circuit": {
         "id": 22,
-        "name": "Aut\u00f3dromo Jos\u00e9 Carlos Pace",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/22.png"
+        "name": "Autódromo José Carlos Pace",
+        "image": "https://media.api-sports.io/formula-1/circuits/22.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -3131,7 +3131,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-11-03T18:00:00+00:00",
+      "date": "2023-11-03T18:15:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -3142,13 +3142,13 @@
         "name": "Brazil Grand Prix",
         "location": {
           "country": "Brazil",
-          "city": "S\u00e3o Paulo"
+          "city": "São Paulo"
         }
       },
       "circuit": {
         "id": 22,
-        "name": "Aut\u00f3dromo Jos\u00e9 Carlos Pace",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/22.png"
+        "name": "Autódromo José Carlos Pace",
+        "image": "https://media.api-sports.io/formula-1/circuits/22.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -3180,26 +3180,26 @@
       },
       "circuit": {
         "id": 32,
-        "name": "Las Vegas",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/32.png"
+        "name": "Las Vegas Strip Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/32.png"
       },
       "season": 2023,
       "type": "Race",
       "laps": {
         "current": null,
-        "total": 56
+        "total": 50
       },
       "fastest_lap": {
         "driver": {
-          "id": null
+          "id": 97
         },
-        "time": null
+        "time": "1:35.490"
       },
-      "distance": "308.9 Kms",
+      "distance": "305.8 Kms",
       "timezone": "utc",
-      "date": "2023-11-18T19:00:00+00:00",
+      "date": "2023-11-19T06:00:00+00:00",
       "weather": null,
-      "status": "Scheduled"
+      "status": "Completed"
     },
     {
       "id": 1777,
@@ -3213,8 +3213,8 @@
       },
       "circuit": {
         "id": 32,
-        "name": "Las Vegas",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/32.png"
+        "name": "Las Vegas Strip Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/32.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -3230,9 +3230,9 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-11-17T22:00:00+00:00",
+      "date": "2023-11-18T08:00:00+00:00",
       "weather": null,
-      "status": "Scheduled"
+      "status": "Completed"
     },
     {
       "id": 1778,
@@ -3246,8 +3246,8 @@
       },
       "circuit": {
         "id": 32,
-        "name": "Las Vegas",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/32.png"
+        "name": "Las Vegas Strip Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/32.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -3263,9 +3263,9 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-11-17T19:00:00+00:00",
+      "date": "2023-11-18T04:30:00+00:00",
       "weather": null,
-      "status": "Scheduled"
+      "status": "Completed"
     },
     {
       "id": 1779,
@@ -3279,8 +3279,8 @@
       },
       "circuit": {
         "id": 32,
-        "name": "Las Vegas",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/32.png"
+        "name": "Las Vegas Strip Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/32.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -3296,9 +3296,9 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-11-16T22:00:00+00:00",
+      "date": "2023-11-17T10:30:00+00:00",
       "weather": null,
-      "status": "Scheduled"
+      "status": "Completed"
     },
     {
       "id": 1780,
@@ -3312,8 +3312,8 @@
       },
       "circuit": {
         "id": 32,
-        "name": "Las Vegas",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/32.png"
+        "name": "Las Vegas Strip Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/32.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -3329,9 +3329,9 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-11-16T19:00:00+00:00",
+      "date": "2023-11-17T04:30:00+00:00",
       "weather": null,
-      "status": "Scheduled"
+      "status": "Completed"
     },
     {
       "id": 1781,
@@ -3339,14 +3339,14 @@
         "id": 23,
         "name": "Abu Dhabi Grand Prix",
         "location": {
-          "country": "Abu Dhabi",
+          "country": "United Arab Emirates",
           "city": "Yas Marina, Abou Dabi "
         }
       },
       "circuit": {
         "id": 23,
         "name": "Yas Marina Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/23.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/23.png"
       },
       "season": 2023,
       "type": "Race",
@@ -3356,15 +3356,15 @@
       },
       "fastest_lap": {
         "driver": {
-          "id": null
+          "id": 25
         },
-        "time": null
+        "time": "1:26.993"
       },
-      "distance": "307.6 Kms",
+      "distance": "305.5 Kms",
       "timezone": "utc",
       "date": "2023-11-26T13:00:00+00:00",
       "weather": null,
-      "status": "Scheduled"
+      "status": "Completed"
     },
     {
       "id": 1782,
@@ -3372,14 +3372,14 @@
         "id": 23,
         "name": "Abu Dhabi Grand Prix",
         "location": {
-          "country": "Abu Dhabi",
+          "country": "United Arab Emirates",
           "city": "Yas Marina, Abou Dabi "
         }
       },
       "circuit": {
         "id": 23,
         "name": "Yas Marina Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/23.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/23.png"
       },
       "season": 2023,
       "type": "1st Qualifying",
@@ -3397,7 +3397,7 @@
       "timezone": "utc",
       "date": "2023-11-25T14:00:00+00:00",
       "weather": null,
-      "status": "Scheduled"
+      "status": "Completed"
     },
     {
       "id": 1783,
@@ -3405,14 +3405,14 @@
         "id": 23,
         "name": "Abu Dhabi Grand Prix",
         "location": {
-          "country": "Abu Dhabi",
+          "country": "United Arab Emirates",
           "city": "Yas Marina, Abou Dabi "
         }
       },
       "circuit": {
         "id": 23,
         "name": "Yas Marina Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/23.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/23.png"
       },
       "season": 2023,
       "type": "3rd Practice",
@@ -3428,9 +3428,9 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-11-25T11:00:00+00:00",
+      "date": "2023-11-25T10:30:00+00:00",
       "weather": null,
-      "status": "Scheduled"
+      "status": "Completed"
     },
     {
       "id": 1784,
@@ -3438,14 +3438,14 @@
         "id": 23,
         "name": "Abu Dhabi Grand Prix",
         "location": {
-          "country": "Abu Dhabi",
+          "country": "United Arab Emirates",
           "city": "Yas Marina, Abou Dabi "
         }
       },
       "circuit": {
         "id": 23,
         "name": "Yas Marina Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/23.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/23.png"
       },
       "season": 2023,
       "type": "2nd Practice",
@@ -3463,7 +3463,7 @@
       "timezone": "utc",
       "date": "2023-11-24T13:00:00+00:00",
       "weather": null,
-      "status": "Scheduled"
+      "status": "Completed"
     },
     {
       "id": 1785,
@@ -3471,14 +3471,14 @@
         "id": 23,
         "name": "Abu Dhabi Grand Prix",
         "location": {
-          "country": "Abu Dhabi",
+          "country": "United Arab Emirates",
           "city": "Yas Marina, Abou Dabi "
         }
       },
       "circuit": {
         "id": 23,
         "name": "Yas Marina Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/23.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/23.png"
       },
       "season": 2023,
       "type": "1st Practice",
@@ -3494,9 +3494,9 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-11-24T10:00:00+00:00",
+      "date": "2023-11-24T09:30:00+00:00",
       "weather": null,
-      "status": "Scheduled"
+      "status": "Completed"
     },
     {
       "id": 1786,
@@ -3511,7 +3511,7 @@
       "circuit": {
         "id": 2,
         "name": "Bahrain International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/2.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/2.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -3527,7 +3527,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-03-04T15:42:00+00:00",
+      "date": "2023-03-04T15:40:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -3544,7 +3544,7 @@
       "circuit": {
         "id": 2,
         "name": "Bahrain International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/2.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/2.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -3560,7 +3560,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-03-04T15:21:00+00:00",
+      "date": "2023-03-04T15:20:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -3570,14 +3570,14 @@
         "id": 32,
         "name": "Saudi Arabia Grand Prix",
         "location": {
-          "country": "Saudi Arabia ",
+          "country": "Saudi Arabia",
           "city": "Djeddah"
         }
       },
       "circuit": {
         "id": 29,
         "name": "Jeddah Corniche Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/29.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/29.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -3593,7 +3593,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-03-18T17:42:00+00:00",
+      "date": "2023-03-18T17:40:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -3603,14 +3603,14 @@
         "id": 32,
         "name": "Saudi Arabia Grand Prix",
         "location": {
-          "country": "Saudi Arabia ",
+          "country": "Saudi Arabia",
           "city": "Djeddah"
         }
       },
       "circuit": {
         "id": 29,
         "name": "Jeddah Corniche Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/29.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/29.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -3626,7 +3626,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-03-18T17:21:00+00:00",
+      "date": "2023-03-18T17:20:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -3643,7 +3643,7 @@
       "circuit": {
         "id": 1,
         "name": "Albert Park Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/1.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/1.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -3659,7 +3659,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-04-01T05:42:00+00:00",
+      "date": "2023-04-01T05:40:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -3676,7 +3676,7 @@
       "circuit": {
         "id": 1,
         "name": "Albert Park Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/1.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/1.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -3692,7 +3692,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-04-01T05:21:00+00:00",
+      "date": "2023-04-01T05:20:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -3709,7 +3709,7 @@
       "circuit": {
         "id": 8,
         "name": "Baku City Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/8.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/8.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -3725,7 +3725,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-04-28T13:42:00+00:00",
+      "date": "2023-04-28T14:15:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -3742,7 +3742,7 @@
       "circuit": {
         "id": 8,
         "name": "Baku City Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/8.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/8.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -3758,7 +3758,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-04-28T13:21:00+00:00",
+      "date": "2023-04-28T13:52:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -3775,7 +3775,7 @@
       "circuit": {
         "id": 8,
         "name": "Baku City Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/8.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/8.png"
       },
       "season": 2023,
       "type": "3rd Sprint Shootout",
@@ -3791,7 +3791,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-04-29T09:02:00+00:00",
+      "date": "2023-04-29T09:10:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -3808,7 +3808,7 @@
       "circuit": {
         "id": 8,
         "name": "Baku City Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/8.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/8.png"
       },
       "season": 2023,
       "type": "2nd Sprint Shootout",
@@ -3824,7 +3824,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-04-29T08:47:00+00:00",
+      "date": "2023-04-29T08:53:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -3841,7 +3841,7 @@
       "circuit": {
         "id": 8,
         "name": "Baku City Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/8.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/8.png"
       },
       "season": 2023,
       "type": "1st Sprint Shootout",
@@ -3874,7 +3874,7 @@
       "circuit": {
         "id": 31,
         "name": "Miami International Autodrome",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/31.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/31.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -3890,7 +3890,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-05-06T20:42:00+00:00",
+      "date": "2023-05-06T20:48:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -3907,7 +3907,7 @@
       "circuit": {
         "id": 31,
         "name": "Miami International Autodrome",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/31.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/31.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -3923,7 +3923,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-05-06T20:21:00+00:00",
+      "date": "2023-05-06T20:25:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -3940,7 +3940,7 @@
       "circuit": {
         "id": 27,
         "name": "Autodromo Enzo e Dino Ferrari",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/27.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/27.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -3956,7 +3956,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-05-20T14:42:00+00:00",
+      "date": "2023-05-20T14:48:00+00:00",
       "weather": null,
       "status": "Cancelled"
     },
@@ -3973,7 +3973,7 @@
       "circuit": {
         "id": 27,
         "name": "Autodromo Enzo e Dino Ferrari",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/27.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/27.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -3989,7 +3989,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-05-20T14:21:00+00:00",
+      "date": "2023-05-20T14:25:00+00:00",
       "weather": null,
       "status": "Cancelled"
     },
@@ -4006,7 +4006,7 @@
       "circuit": {
         "id": 7,
         "name": "Circuit de Monaco",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/7.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/7.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -4022,7 +4022,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-05-27T14:42:00+00:00",
+      "date": "2023-05-27T14:59:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4039,7 +4039,7 @@
       "circuit": {
         "id": 7,
         "name": "Circuit de Monaco",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/7.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/7.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -4055,7 +4055,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-05-27T14:21:00+00:00",
+      "date": "2023-05-27T14:36:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4063,16 +4063,16 @@
       "id": 1803,
       "competition": {
         "id": 6,
-        "name": "Spain Grand Prix",
+        "name": "Barcelona-Catalunya Grand Prix",
         "location": {
           "country": "Spain",
-          "city": " Montmel\u00f3"
+          "city": "Barcelona"
         }
       },
       "circuit": {
         "id": 6,
         "name": "Circuit de Barcelona-Catalunya",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/6.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/6.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -4088,7 +4088,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-06-03T14:42:00+00:00",
+      "date": "2023-06-03T14:57:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4096,16 +4096,16 @@
       "id": 1804,
       "competition": {
         "id": 6,
-        "name": "Spain Grand Prix",
+        "name": "Barcelona-Catalunya Grand Prix",
         "location": {
           "country": "Spain",
-          "city": " Montmel\u00f3"
+          "city": "Barcelona"
         }
       },
       "circuit": {
         "id": 6,
         "name": "Circuit de Barcelona-Catalunya",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/6.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/6.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -4121,7 +4121,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-06-03T14:21:00+00:00",
+      "date": "2023-06-03T14:34:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4132,13 +4132,13 @@
         "name": "Canada Grand Prix",
         "location": {
           "country": "Canada",
-          "city": "Montr\u00e9al"
+          "city": "Montréal"
         }
       },
       "circuit": {
         "id": 9,
         "name": "Circuit Gilles-Villeneuve",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/9.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/9.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -4154,7 +4154,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-06-17T20:42:00+00:00",
+      "date": "2023-06-17T20:55:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4165,13 +4165,13 @@
         "name": "Canada Grand Prix",
         "location": {
           "country": "Canada",
-          "city": "Montr\u00e9al"
+          "city": "Montréal"
         }
       },
       "circuit": {
         "id": 9,
         "name": "Circuit Gilles-Villeneuve",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/9.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/9.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -4187,7 +4187,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-06-17T20:21:00+00:00",
+      "date": "2023-06-17T20:32:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4204,7 +4204,7 @@
       "circuit": {
         "id": 11,
         "name": "Red Bull Ring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/11.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/11.png"
       },
       "season": 2023,
       "type": "3rd Sprint Shootout",
@@ -4220,7 +4220,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-07-01T10:33:00+00:00",
+      "date": "2023-07-01T10:36:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4237,7 +4237,7 @@
       "circuit": {
         "id": 11,
         "name": "Red Bull Ring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/11.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/11.png"
       },
       "season": 2023,
       "type": "2nd Sprint Shootout",
@@ -4253,7 +4253,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-07-01T10:18:00+00:00",
+      "date": "2023-07-01T10:19:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4270,7 +4270,7 @@
       "circuit": {
         "id": 11,
         "name": "Red Bull Ring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/11.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/11.png"
       },
       "season": 2023,
       "type": "1st Sprint Shootout",
@@ -4303,7 +4303,7 @@
       "circuit": {
         "id": 11,
         "name": "Red Bull Ring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/11.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/11.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -4319,7 +4319,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-06-30T15:42:00+00:00",
+      "date": "2023-06-30T15:54:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4336,7 +4336,7 @@
       "circuit": {
         "id": 11,
         "name": "Red Bull Ring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/11.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/11.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -4352,7 +4352,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-06-30T15:21:00+00:00",
+      "date": "2023-06-30T15:31:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4362,14 +4362,14 @@
         "id": 12,
         "name": "Great Britain Grand Prix",
         "location": {
-          "country": "Great Britain",
+          "country": "United Kingdom",
           "city": "Silverstone Northamptonshire"
         }
       },
       "circuit": {
         "id": 12,
         "name": "Silverstone Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/12.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/12.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -4385,7 +4385,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-07-08T14:42:00+00:00",
+      "date": "2023-07-08T15:03:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4395,14 +4395,14 @@
         "id": 12,
         "name": "Great Britain Grand Prix",
         "location": {
-          "country": "Great Britain",
+          "country": "United Kingdom",
           "city": "Silverstone Northamptonshire"
         }
       },
       "circuit": {
         "id": 12,
         "name": "Silverstone Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/12.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/12.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -4418,7 +4418,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-07-08T14:21:00+00:00",
+      "date": "2023-07-08T14:40:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4429,13 +4429,13 @@
         "name": "Hungary Grand Prix",
         "location": {
           "country": "Hungary",
-          "city": "Mogyor\u00f3d"
+          "city": "Mogyoród"
         }
       },
       "circuit": {
         "id": 14,
         "name": "Hungaroring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/14.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/14.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -4451,7 +4451,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-07-22T14:42:00+00:00",
+      "date": "2023-07-22T14:48:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4462,13 +4462,13 @@
         "name": "Hungary Grand Prix",
         "location": {
           "country": "Hungary",
-          "city": "Mogyor\u00f3d"
+          "city": "Mogyoród"
         }
       },
       "circuit": {
         "id": 14,
         "name": "Hungaroring",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/14.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/14.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -4484,7 +4484,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-07-22T14:21:00+00:00",
+      "date": "2023-07-22T14:25:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4501,13 +4501,13 @@
       "circuit": {
         "id": 15,
         "name": "Circuit de Spa-Francorchamps",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/15.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/15.png"
       },
       "season": 2023,
       "type": "Sprint",
       "laps": {
         "current": null,
-        "total": 17
+        "total": null
       },
       "fastest_lap": {
         "driver": {
@@ -4515,9 +4515,9 @@
         },
         "time": null
       },
-      "distance": "307.6 Kms",
+      "distance": null,
       "timezone": "utc",
-      "date": "2023-07-29T15:05:00+00:00",
+      "date": "2023-07-29T15:35:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4534,7 +4534,7 @@
       "circuit": {
         "id": 15,
         "name": "Circuit de Spa-Francorchamps",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/15.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/15.png"
       },
       "season": 2023,
       "type": "3rd Sprint Shootout",
@@ -4550,7 +4550,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-07-29T10:33:00+00:00",
+      "date": "2023-07-29T11:15:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4567,7 +4567,7 @@
       "circuit": {
         "id": 15,
         "name": "Circuit de Spa-Francorchamps",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/15.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/15.png"
       },
       "season": 2023,
       "type": "2nd Sprint Shootout",
@@ -4583,7 +4583,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-07-29T10:18:00+00:00",
+      "date": "2023-07-29T10:54:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4600,7 +4600,7 @@
       "circuit": {
         "id": 15,
         "name": "Circuit de Spa-Francorchamps",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/15.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/15.png"
       },
       "season": 2023,
       "type": "1st Sprint Shootout",
@@ -4616,7 +4616,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-07-29T10:00:00+00:00",
+      "date": "2023-07-29T10:35:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4633,7 +4633,7 @@
       "circuit": {
         "id": 15,
         "name": "Circuit de Spa-Francorchamps",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/15.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/15.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -4649,7 +4649,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-07-28T15:42:00+00:00",
+      "date": "2023-07-28T16:03:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4666,7 +4666,7 @@
       "circuit": {
         "id": 15,
         "name": "Circuit de Spa-Francorchamps",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/15.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/15.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -4682,7 +4682,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-07-28T15:21:00+00:00",
+      "date": "2023-07-28T15:35:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4699,7 +4699,7 @@
       "circuit": {
         "id": 5,
         "name": "Circuit Zandvoort",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/5.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/5.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -4715,7 +4715,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-08-26T13:42:00+00:00",
+      "date": "2023-08-26T13:48:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4732,7 +4732,7 @@
       "circuit": {
         "id": 5,
         "name": "Circuit Zandvoort",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/5.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/5.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -4748,7 +4748,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-08-26T13:21:00+00:00",
+      "date": "2023-08-26T13:25:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4765,7 +4765,7 @@
       "circuit": {
         "id": 16,
         "name": "Autodromo Nazionale Monza",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/16.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/16.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -4781,7 +4781,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-09-02T14:42:00+00:00",
+      "date": "2023-09-02T14:48:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4798,7 +4798,7 @@
       "circuit": {
         "id": 16,
         "name": "Autodromo Nazionale Monza",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/16.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/16.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -4814,7 +4814,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-09-02T14:21:00+00:00",
+      "date": "2023-09-02T14:25:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4831,7 +4831,7 @@
       "circuit": {
         "id": 17,
         "name": "Marina Bay Street Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/17.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/17.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -4847,7 +4847,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-09-16T13:42:00+00:00",
+      "date": "2023-09-16T14:16:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4864,7 +4864,7 @@
       "circuit": {
         "id": 17,
         "name": "Marina Bay Street Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/17.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/17.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -4880,7 +4880,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-09-16T13:21:00+00:00",
+      "date": "2023-09-16T13:53:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4897,7 +4897,7 @@
       "circuit": {
         "id": 19,
         "name": "Suzuka International Racing Course",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/19.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/19.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -4913,7 +4913,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-09-23T06:42:00+00:00",
+      "date": "2023-09-23T07:02:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4930,7 +4930,7 @@
       "circuit": {
         "id": 19,
         "name": "Suzuka International Racing Course",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/19.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/19.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -4946,7 +4946,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-09-23T06:21:00+00:00",
+      "date": "2023-09-23T06:39:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -4963,13 +4963,13 @@
       "circuit": {
         "id": 30,
         "name": "Losail International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/30.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/30.png"
       },
       "season": 2023,
       "type": "Sprint",
       "laps": {
         "current": null,
-        "total": 17
+        "total": null
       },
       "fastest_lap": {
         "driver": {
@@ -4977,7 +4977,7 @@
         },
         "time": null
       },
-      "distance": "307.6 Kms",
+      "distance": null,
       "timezone": "utc",
       "date": "2023-10-07T17:30:00+00:00",
       "weather": null,
@@ -4996,7 +4996,7 @@
       "circuit": {
         "id": 30,
         "name": "Losail International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/30.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/30.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -5012,7 +5012,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-10-06T17:42:00+00:00",
+      "date": "2023-10-06T17:48:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -5029,7 +5029,7 @@
       "circuit": {
         "id": 30,
         "name": "Losail International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/30.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/30.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -5045,7 +5045,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-10-06T17:21:00+00:00",
+      "date": "2023-10-06T17:25:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -5062,7 +5062,7 @@
       "circuit": {
         "id": 30,
         "name": "Losail International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/30.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/30.png"
       },
       "season": 2023,
       "type": "3rd Sprint Shootout",
@@ -5078,7 +5078,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-10-07T13:33:00+00:00",
+      "date": "2023-10-07T13:56:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -5095,7 +5095,7 @@
       "circuit": {
         "id": 30,
         "name": "Losail International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/30.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/30.png"
       },
       "season": 2023,
       "type": "2nd Sprint Shootout",
@@ -5111,7 +5111,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-10-07T13:18:00+00:00",
+      "date": "2023-10-07T13:39:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -5128,7 +5128,7 @@
       "circuit": {
         "id": 30,
         "name": "Losail International Circuit",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/30.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/30.png"
       },
       "season": 2023,
       "type": "1st Sprint Shootout",
@@ -5144,7 +5144,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-10-07T13:00:00+00:00",
+      "date": "2023-10-07T13:20:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -5161,13 +5161,13 @@
       "circuit": {
         "id": 20,
         "name": "Circuit of The Americas",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/20.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/20.png"
       },
       "season": 2023,
       "type": "Sprint",
       "laps": {
         "current": null,
-        "total": 17
+        "total": null
       },
       "fastest_lap": {
         "driver": {
@@ -5175,7 +5175,7 @@
         },
         "time": null
       },
-      "distance": "307.6 Kms",
+      "distance": null,
       "timezone": "utc",
       "date": "2023-10-21T22:00:00+00:00",
       "weather": null,
@@ -5194,7 +5194,7 @@
       "circuit": {
         "id": 20,
         "name": "Circuit of The Americas",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/20.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/20.png"
       },
       "season": 2023,
       "type": "3rd Sprint Shootout",
@@ -5210,7 +5210,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-10-21T18:03:00+00:00",
+      "date": "2023-10-21T18:06:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -5227,7 +5227,7 @@
       "circuit": {
         "id": 20,
         "name": "Circuit of The Americas",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/20.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/20.png"
       },
       "season": 2023,
       "type": "2nd Sprint Shootout",
@@ -5243,7 +5243,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-10-21T17:48:00+00:00",
+      "date": "2023-10-21T17:49:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -5260,7 +5260,7 @@
       "circuit": {
         "id": 20,
         "name": "Circuit of The Americas",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/20.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/20.png"
       },
       "season": 2023,
       "type": "1st Sprint Shootout",
@@ -5293,7 +5293,7 @@
       "circuit": {
         "id": 20,
         "name": "Circuit of The Americas",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/20.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/20.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -5309,7 +5309,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-10-20T21:42:00+00:00",
+      "date": "2023-10-20T21:48:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -5326,7 +5326,7 @@
       "circuit": {
         "id": 20,
         "name": "Circuit of The Americas",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/20.png"
+        "image": "https://media.api-sports.io/formula-1/circuits/20.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -5342,7 +5342,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-10-20T21:21:00+00:00",
+      "date": "2023-10-20T21:25:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -5358,8 +5358,8 @@
       },
       "circuit": {
         "id": 21,
-        "name": "Aut\u00f3dromo Hermanos Rodr\u00edguez",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/21.png"
+        "name": "Autódromo Hermanos Rodríguez",
+        "image": "https://media.api-sports.io/formula-1/circuits/21.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -5375,7 +5375,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-10-28T21:42:00+00:00",
+      "date": "2023-10-28T21:48:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -5391,8 +5391,8 @@
       },
       "circuit": {
         "id": 21,
-        "name": "Aut\u00f3dromo Hermanos Rodr\u00edguez",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/21.png"
+        "name": "Autódromo Hermanos Rodríguez",
+        "image": "https://media.api-sports.io/formula-1/circuits/21.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -5408,7 +5408,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-10-28T21:21:00+00:00",
+      "date": "2023-10-28T21:25:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -5419,13 +5419,13 @@
         "name": "Brazil Grand Prix",
         "location": {
           "country": "Brazil",
-          "city": "S\u00e3o Paulo"
+          "city": "São Paulo"
         }
       },
       "circuit": {
         "id": 22,
-        "name": "Aut\u00f3dromo Jos\u00e9 Carlos Pace",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/22.png"
+        "name": "Autódromo José Carlos Pace",
+        "image": "https://media.api-sports.io/formula-1/circuits/22.png"
       },
       "season": 2023,
       "type": "3rd Sprint Shootout",
@@ -5441,7 +5441,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-11-04T14:34:00+00:00",
+      "date": "2023-11-04T14:57:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -5452,13 +5452,13 @@
         "name": "Brazil Grand Prix",
         "location": {
           "country": "Brazil",
-          "city": "S\u00e3o Paulo"
+          "city": "São Paulo"
         }
       },
       "circuit": {
         "id": 22,
-        "name": "Aut\u00f3dromo Jos\u00e9 Carlos Pace",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/22.png"
+        "name": "Autódromo José Carlos Pace",
+        "image": "https://media.api-sports.io/formula-1/circuits/22.png"
       },
       "season": 2023,
       "type": "2nd Sprint Shootout",
@@ -5474,7 +5474,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-11-04T14:18:00+00:00",
+      "date": "2023-11-04T14:40:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -5485,13 +5485,13 @@
         "name": "Brazil Grand Prix",
         "location": {
           "country": "Brazil",
-          "city": "S\u00e3o Paulo"
+          "city": "São Paulo"
         }
       },
       "circuit": {
         "id": 22,
-        "name": "Aut\u00f3dromo Jos\u00e9 Carlos Pace",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/22.png"
+        "name": "Autódromo José Carlos Pace",
+        "image": "https://media.api-sports.io/formula-1/circuits/22.png"
       },
       "season": 2023,
       "type": "1st Sprint Shootout",
@@ -5518,13 +5518,13 @@
         "name": "Brazil Grand Prix",
         "location": {
           "country": "Brazil",
-          "city": "S\u00e3o Paulo"
+          "city": "São Paulo"
         }
       },
       "circuit": {
         "id": 22,
-        "name": "Aut\u00f3dromo Jos\u00e9 Carlos Pace",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/22.png"
+        "name": "Autódromo José Carlos Pace",
+        "image": "https://media.api-sports.io/formula-1/circuits/22.png"
       },
       "season": 2023,
       "type": "3rd Qualifying",
@@ -5540,7 +5540,7 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-11-03T18:42:00+00:00",
+      "date": "2023-11-03T19:03:00+00:00",
       "weather": null,
       "status": "Completed"
     },
@@ -5551,13 +5551,13 @@
         "name": "Brazil Grand Prix",
         "location": {
           "country": "Brazil",
-          "city": "S\u00e3o Paulo"
+          "city": "São Paulo"
         }
       },
       "circuit": {
         "id": 22,
-        "name": "Aut\u00f3dromo Jos\u00e9 Carlos Pace",
-        "image": "https:\/\/media-4.api-sports.io\/formula-1\/circuits\/22.png"
+        "name": "Autódromo José Carlos Pace",
+        "image": "https://media.api-sports.io/formula-1/circuits/22.png"
       },
       "season": 2023,
       "type": "2nd Qualifying",
@@ -5573,9 +5573,372 @@
       },
       "distance": null,
       "timezone": "utc",
-      "date": "2023-11-03T18:21:00+00:00",
+      "date": "2023-11-03T18:40:00+00:00",
       "weather": null,
       "status": "Completed"
+    },
+    {
+      "id": 1853,
+      "competition": {
+        "id": 35,
+        "name": "Las Vegas Grand Prix",
+        "location": {
+          "country": "USA",
+          "city": "Las Vegas"
+        }
+      },
+      "circuit": {
+        "id": 32,
+        "name": "Las Vegas Strip Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/32.png"
+      },
+      "season": 2023,
+      "type": "3rd Qualifying",
+      "laps": {
+        "current": null,
+        "total": null
+      },
+      "fastest_lap": {
+        "driver": {
+          "id": null
+        },
+        "time": null
+      },
+      "distance": null,
+      "timezone": "utc",
+      "date": "2023-11-18T08:48:00+00:00",
+      "weather": null,
+      "status": "Completed"
+    },
+    {
+      "id": 1854,
+      "competition": {
+        "id": 35,
+        "name": "Las Vegas Grand Prix",
+        "location": {
+          "country": "USA",
+          "city": "Las Vegas"
+        }
+      },
+      "circuit": {
+        "id": 32,
+        "name": "Las Vegas Strip Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/32.png"
+      },
+      "season": 2023,
+      "type": "2nd Qualifying",
+      "laps": {
+        "current": null,
+        "total": null
+      },
+      "fastest_lap": {
+        "driver": {
+          "id": null
+        },
+        "time": null
+      },
+      "distance": null,
+      "timezone": "utc",
+      "date": "2023-11-18T08:25:00+00:00",
+      "weather": null,
+      "status": "Completed"
+    },
+    {
+      "id": 1855,
+      "competition": {
+        "id": 23,
+        "name": "Abu Dhabi Grand Prix",
+        "location": {
+          "country": "United Arab Emirates",
+          "city": "Yas Marina, Abou Dabi "
+        }
+      },
+      "circuit": {
+        "id": 23,
+        "name": "Yas Marina Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/23.png"
+      },
+      "season": 2023,
+      "type": "3rd Qualifying",
+      "laps": {
+        "current": null,
+        "total": null
+      },
+      "fastest_lap": {
+        "driver": {
+          "id": null
+        },
+        "time": null
+      },
+      "distance": null,
+      "timezone": "utc",
+      "date": "2023-11-25T14:48:00+00:00",
+      "weather": null,
+      "status": "Completed"
+    },
+    {
+      "id": 1856,
+      "competition": {
+        "id": 23,
+        "name": "Abu Dhabi Grand Prix",
+        "location": {
+          "country": "United Arab Emirates",
+          "city": "Yas Marina, Abou Dabi "
+        }
+      },
+      "circuit": {
+        "id": 23,
+        "name": "Yas Marina Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/23.png"
+      },
+      "season": 2023,
+      "type": "2nd Qualifying",
+      "laps": {
+        "current": null,
+        "total": null
+      },
+      "fastest_lap": {
+        "driver": {
+          "id": null
+        },
+        "time": null
+      },
+      "distance": null,
+      "timezone": "utc",
+      "date": "2023-11-25T14:25:00+00:00",
+      "weather": null,
+      "status": "Completed"
+    },
+    {
+      "id": 2037,
+      "competition": {
+        "id": 4,
+        "name": "China Grand Prix",
+        "location": {
+          "country": "China",
+          "city": "Anting"
+        }
+      },
+      "circuit": {
+        "id": 4,
+        "name": "Shanghai International Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/4.png"
+      },
+      "season": 2023,
+      "type": "1st Practice",
+      "laps": {
+        "current": null,
+        "total": null
+      },
+      "fastest_lap": {
+        "driver": {
+          "id": null
+        },
+        "time": null
+      },
+      "distance": null,
+      "timezone": "utc",
+      "date": "2023-04-14T10:00:00+00:00",
+      "weather": null,
+      "status": "Cancelled"
+    },
+    {
+      "id": 2038,
+      "competition": {
+        "id": 4,
+        "name": "China Grand Prix",
+        "location": {
+          "country": "China",
+          "city": "Anting"
+        }
+      },
+      "circuit": {
+        "id": 4,
+        "name": "Shanghai International Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/4.png"
+      },
+      "season": 2023,
+      "type": "2nd Practice",
+      "laps": {
+        "current": null,
+        "total": null
+      },
+      "fastest_lap": {
+        "driver": {
+          "id": null
+        },
+        "time": null
+      },
+      "distance": null,
+      "timezone": "utc",
+      "date": "2023-04-14T13:00:00+00:00",
+      "weather": null,
+      "status": "Cancelled"
+    },
+    {
+      "id": 2039,
+      "competition": {
+        "id": 4,
+        "name": "China Grand Prix",
+        "location": {
+          "country": "China",
+          "city": "Anting"
+        }
+      },
+      "circuit": {
+        "id": 4,
+        "name": "Shanghai International Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/4.png"
+      },
+      "season": 2023,
+      "type": "3rd Practice",
+      "laps": {
+        "current": null,
+        "total": null
+      },
+      "fastest_lap": {
+        "driver": {
+          "id": null
+        },
+        "time": null
+      },
+      "distance": null,
+      "timezone": "utc",
+      "date": "2023-04-15T10:00:00+00:00",
+      "weather": null,
+      "status": "Cancelled"
+    },
+    {
+      "id": 2040,
+      "competition": {
+        "id": 4,
+        "name": "China Grand Prix",
+        "location": {
+          "country": "China",
+          "city": "Anting"
+        }
+      },
+      "circuit": {
+        "id": 4,
+        "name": "Shanghai International Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/4.png"
+      },
+      "season": 2023,
+      "type": "1st Qualifying",
+      "laps": {
+        "current": null,
+        "total": null
+      },
+      "fastest_lap": {
+        "driver": {
+          "id": null
+        },
+        "time": null
+      },
+      "distance": null,
+      "timezone": "utc",
+      "date": "2023-04-15T13:00:00+00:00",
+      "weather": null,
+      "status": "Cancelled"
+    },
+    {
+      "id": 2041,
+      "competition": {
+        "id": 4,
+        "name": "China Grand Prix",
+        "location": {
+          "country": "China",
+          "city": "Anting"
+        }
+      },
+      "circuit": {
+        "id": 4,
+        "name": "Shanghai International Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/4.png"
+      },
+      "season": 2023,
+      "type": "2nd Qualifying",
+      "laps": {
+        "current": null,
+        "total": null
+      },
+      "fastest_lap": {
+        "driver": {
+          "id": null
+        },
+        "time": null
+      },
+      "distance": null,
+      "timezone": "utc",
+      "date": "2023-04-15T13:20:00+00:00",
+      "weather": null,
+      "status": "Cancelled"
+    },
+    {
+      "id": 2042,
+      "competition": {
+        "id": 4,
+        "name": "China Grand Prix",
+        "location": {
+          "country": "China",
+          "city": "Anting"
+        }
+      },
+      "circuit": {
+        "id": 4,
+        "name": "Shanghai International Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/4.png"
+      },
+      "season": 2023,
+      "type": "3rd Qualifying",
+      "laps": {
+        "current": null,
+        "total": null
+      },
+      "fastest_lap": {
+        "driver": {
+          "id": null
+        },
+        "time": null
+      },
+      "distance": null,
+      "timezone": "utc",
+      "date": "2023-04-15T13:40:00+00:00",
+      "weather": null,
+      "status": "Cancelled"
+    },
+    {
+      "id": 2043,
+      "competition": {
+        "id": 4,
+        "name": "China Grand Prix",
+        "location": {
+          "country": "China",
+          "city": "Anting"
+        }
+      },
+      "circuit": {
+        "id": 4,
+        "name": "Shanghai International Circuit",
+        "image": "https://media.api-sports.io/formula-1/circuits/4.png"
+      },
+      "season": 2023,
+      "type": "Race",
+      "laps": {
+        "current": null,
+        "total": 56
+      },
+      "fastest_lap": {
+        "driver": {
+          "id": null
+        },
+        "time": null
+      },
+      "distance": "305.3 Kms",
+      "timezone": "utc",
+      "date": "2023-04-16T12:00:00+00:00",
+      "weather": null,
+      "status": "Cancelled"
     }
   ]
 }

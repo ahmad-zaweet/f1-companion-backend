@@ -39,15 +39,22 @@
 
 ## 📖 Overview
 
-The **F1® Companion Backend API** is a versioned, production-shaped REST API serving Formula 1® data — races, drivers, teams, circuits, competitions, standings, and lineups.
+The **F1® Companion Backend API** is a versioned, production-shaped REST API
+serving Formula 1® data — races, drivers, teams, circuits, competitions,
+standings, and lineups.
 
-It is built on NestJS with Prisma over MariaDB, and the engineering focus is less on the domain than on the layers around it: role-based authorization enforced at the route level, centralised exception translation so database errors never leak as 500s, tiered rate limiting, security headers, health probes, and a CI pipeline that fails on coverage regression.
+It is built on NestJS with Prisma over MariaDB, and the engineering focus is
+less on the domain than on the layers around it: role-based authorization
+enforced at the route level, centralised exception translation so database
+errors never leak as 500s, tiered rate limiting, security headers, health
+probes, and a CI pipeline that fails on coverage regression.
 
-Every module follows the same controller → service → repository shape, so adding a resource is mechanical rather than architectural.
+Every module follows the same controller → service → repository shape, so adding
+a resource is mechanical rather than architectural.
 
 ## ✨ Key Features
 
-- **Role-Based Access Control** — a custom `@Roles()` decorator paired with a `RolesGuard` resolves required roles via NestJS's `Reflector` and authorizes per-handler or per-controller.
+- **Role-Based Access Control** — a custom `@Roles()` decorator paired with a `RolesGuard` resolves required roles via NestJS's `Reflector` and authorizes per-handler or per-controller. <!-- rumdl-disable-line MD013 -->
 - **Session-Based Authentication** — Passport local strategy with a session serializer, backed by guards for authenticated and login flows.
 - **Defensive Request Validation** — a global `ValidationPipe` with `forbidUnknownValues: true`, rejecting payloads carrying unexpected fields rather than silently ignoring them, plus implicit type conversion for query and param coercion.
 - **Centralised Error Translation** — an `HttpExceptionFilter` for application errors and a dedicated **Prisma exception filter** mapping ORM-level failures (unique constraint violations, missing records) onto correct HTTP semantics.
@@ -63,18 +70,36 @@ Every module follows the same controller → service → repository shape, so ad
 
 ### Request Lifecycle
 
-```text
-Request
-  → Helmet (security headers)
-  → ThrottlerGuard (tiered rate limits)
-  → AuthenticatedGuard / RolesGuard (authn + authz)
-  → ValidationPipe (validate + transform, reject unknown fields)
-  → LoggingInterceptor (structured request logging)
-  → Controller → Service → PrismaService
-  → ClassSerializerInterceptor (response shaping)
-  → HttpExceptionFilter / PrismaExceptionFilter (error translation)
-Response
+```mermaid
+flowchart LR
+    REQ([Request]) --> H[Helmet<br/>security headers]
+    H --> T[ThrottlerGuard<br/>tiered rate limits]
+    T --> A[AuthenticatedGuard /<br/>RolesGuard<br/>authn + authz]
+    A --> V[ValidationPipe<br/>validate + transform,<br/>reject unknown fields]
+    V --> L[LoggingInterceptor<br/>structured request logging]
+    L --> C[Controller]
+    C --> S[Service]
+    S --> P[PrismaService]
+    P --> CS[ClassSerializerInterceptor<br/>response shaping]
+    CS --> RES([Response])
+
+    T -.throws.-> EF
+    A -.throws.-> EF
+    V -.throws.-> EF
+    C -.throws.-> EF
+    S -.throws.-> EF
+    P -.throws.-> EF
+    EF[HttpExceptionFilter /<br/>PrismaExceptionFilter<br/>error translation] -.-> RES
+
+    style EF fill:#4a1a1a,stroke:#c0392b,color:#fff
+    style RES fill:#1a3a1a,stroke:#27ae60,color:#fff
+    style REQ fill:#1a2a3a,stroke:#2980b9,color:#fff
 ```
+
+Solid arrows are the happy path. Dashed arrows show that any stage — a guard
+rejecting a request, a pipe failing validation, or the controller/service/Prisma
+layer throwing — is caught by the exception filters and translated into a
+response, rather than surfacing as an unhandled error.
 
 ### Authorization Model
 
@@ -224,7 +249,11 @@ docker compose down
 
 ## 🧪 Testing
 
-Jest covers both unit and end-to-end layers, with shared helpers in `src/test-utils/` and module mocks in `src/__mocks__/`. Guards, filters, and interceptors have their own specs — `roles.guard.spec.ts`, `http-exception.filter.spec.ts`, and `logging.interceptor.spec.ts` — so the cross-cutting layers are tested independently of the resource modules they wrap.
+Jest covers both unit and end-to-end layers, with shared helpers in
+`src/test-utils/` and module mocks in `src/__mocks__/`. Guards, filters, and
+interceptors have their own specs — `roles.guard.spec.ts`,
+`http-exception.filter.spec.ts`, and `logging.interceptor.spec.ts` — so the
+cross-cutting layers are tested independently of the resource modules they wrap.
 
 ```bash
 npm run test          # unit
@@ -232,7 +261,9 @@ npm run test:e2e      # e2e (requires a running database)
 npm run test:cov      # coverage report
 ```
 
-The CI pipeline enforces a **minimum coverage threshold** across statements, branches, functions, and lines. Merge requests dropping below it fail the pipeline.
+The CI pipeline enforces a **minimum coverage threshold** across statements,
+branches, functions, and lines. Merge requests dropping below it fail the
+pipeline.
 
 ## 📄 API Documentation
 
@@ -240,7 +271,9 @@ With the application running, interactive Swagger UI is available at:
 
 **<http://localhost:3000/docs>**
 
-The spec is generated from decorators, so endpoint documentation, request schemas, and auth requirements stay in sync with the code rather than drifting from it.
+The spec is generated from decorators, so endpoint documentation, request
+schemas, and auth requirements stay in sync with the code rather than drifting
+from it.
 
 ## 🤝 Contributing
 

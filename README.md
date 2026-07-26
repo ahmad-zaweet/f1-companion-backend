@@ -16,14 +16,19 @@
 ## Table of Contents
 
 - [Overview](#-overview)
-- [Key Objectives](#-key-objectives)
+- [Key Features](#-key-features)
+- [Architecture](#-architecture)
+  - [Request Lifecycle](#request-lifecycle)
+  - [Authorization Model](#authorization-model)
+  - [Rate Limiting Tiers](#rate-limiting-tiers)
+- [API Surface](#-api-surface)
 - [Project Structure](#-project-structure)
 - [Getting Started](#-getting-started)
   - [Prerequisites](#-prerequisites)
   - [Local Development Setup](#-local-development-setup)
   - [Running with Docker](#-running-with-docker)
 - [Environment Variables](#-environment-variables)
-- [Available Scripts](#️-available-scripts)
+- [Available Scripts](#-available-scripts)
 - [Testing](#-testing)
 - [API Documentation](#-api-documentation)
 - [Contributing](#-contributing)
@@ -34,244 +39,227 @@
 
 ## 📖 Overview
 
-This repository contains the source code for the **F1® Companion Backend API**, a robust and scalable server-side application designed to power a comprehensive Formula 1® data platform. Built with modern technologies like NestJS and Prisma, this API serves as the backbone for any F1-related frontend application, providing detailed and structured data about the exhilarating world of Formula 1.
+The **F1® Companion Backend API** is a versioned, production-shaped REST API serving Formula 1® data — races, drivers, teams, circuits, competitions, standings, and lineups.
 
-The project is architected in a modular fashion, ensuring a clean separation of concerns and making it easy to extend and maintain. From historical race data to real-time standings, this API is the perfect starting point for building a rich and engaging experience for F1 enthusiasts.
+It is built on NestJS with Prisma over MariaDB, and the engineering focus is less on the domain than on the layers around it: role-based authorization enforced at the route level, centralised exception translation so database errors never leak as 500s, tiered rate limiting, security headers, health probes, and a CI pipeline that fails on coverage regression.
 
-## 🎯 Key Objectives
+Every module follows the same controller → service → repository shape, so adding a resource is mechanical rather than architectural.
 
-- **Provide a Robust API**: Deliver a high-performance, reliable, and scalable RESTful API for F1 data.
-- **Ensure Data Integrity**: Utilize Prisma and a well-defined schema to maintain data consistency and accuracy.
-- **Implement Secure Authentication**: Secure endpoints with a robust authentication and authorization system using Passport.js.
-- **Promote Code Quality**: Adhere to best practices with TypeScript, ESLint, and Prettier to ensure maintainable and readable code.
-- **Deliver Clear Documentation**: Automatically generate interactive API documentation using Swagger (OpenAPI) for ease of use.
+## ✨ Key Features
+
+- **Role-Based Access Control** — a custom `@Roles()` decorator paired with a `RolesGuard` resolves required roles via NestJS's `Reflector` and authorizes per-handler or per-controller.
+- **Session-Based Authentication** — Passport local strategy with a session serializer, backed by guards for authenticated and login flows.
+- **Defensive Request Validation** — a global `ValidationPipe` with `forbidUnknownValues: true`, rejecting payloads carrying unexpected fields rather than silently ignoring them, plus implicit type conversion for query and param coercion.
+- **Centralised Error Translation** — an `HttpExceptionFilter` for application errors and a dedicated **Prisma exception filter** mapping ORM-level failures (unique constraint violations, missing records) onto correct HTTP semantics.
+- **Structured Request Logging** — a `LoggingInterceptor` applied globally, alongside `ClassSerializerInterceptor` for response shaping and field exclusion.
+- **Tiered Rate Limiting** — three independent throttle windows (burst, sustained, and long-window) rather than a single blanket limit.
+- **Security Headers** — Helmet middleware configured at bootstrap.
+- **Health Probes** — a Terminus-backed `/health` endpoint for container orchestration and uptime checks.
+- **URI Versioning** — all routes namespaced under a global `api` prefix with explicit URI-based versioning, so breaking changes ship as a new version rather than a mutation.
+- **Interactive Documentation** — Swagger/OpenAPI generated from decorators, served with a themed UI.
+- **Coverage-Gated CI** — the pipeline enforces a minimum coverage threshold across statements, branches, functions, and lines; merge requests that regress below it fail.
+
+## 🏗 Architecture
+
+### Request Lifecycle
+
+```text
+Request
+  → Helmet (security headers)
+  → ThrottlerGuard (tiered rate limits)
+  → AuthenticatedGuard / RolesGuard (authn + authz)
+  → ValidationPipe (validate + transform, reject unknown fields)
+  → LoggingInterceptor (structured request logging)
+  → Controller → Service → PrismaService
+  → ClassSerializerInterceptor (response shaping)
+  → HttpExceptionFilter / PrismaExceptionFilter (error translation)
+Response
+```
+
+### Authorization Model
+
+Roles are defined as a Prisma enum and attached to routes declaratively:
+
+```ts
+@Roles(Role.ADMIN)
+@UseGuards(AuthenticatedGuard, RolesGuard)
+@Post()
+create(@Body() dto: CreateTeamDto) { ... }
+```
+
+`RolesGuard` reads the metadata set by `@Roles()` using `Reflector.getAllAndOverride`, checking handler-level metadata first and falling back to the controller. Routes without the decorator are unrestricted by design — authorization is opt-in and explicit, never implied.
+
+### Rate Limiting Tiers
+
+| Tier     | Window | Limit        | Purpose           |
+| -------- | ------ | ------------ | ----------------- |
+| `short`  | 2s     | 3 requests   | Burst suppression |
+| `medium` | 10s    | 20 requests  | Sustained abuse   |
+| `long`   | 60s    | 100 requests | Overall quota     |
+
+## 🔌 API Surface
+
+| Resource            | Path                     |
+| ------------------- | ------------------------ |
+| Authentication      | `/auth`                  |
+| Users               | `/users`                 |
+| Teams               | `/teams`                 |
+| Drivers             | `/drivers`               |
+| Circuits            | `/circuits`              |
+| Races               | `/races`                 |
+| Competitions        | `/competitions`          |
+| Driver Standings    | `/drivers-standings`     |
+| Team Standings      | `/teams-standings`       |
+| Team–Driver Lineups | `/teams-drivers-lineups` |
+| Analytics           | `/analytics`             |
+| Health              | `/health`                |
+
+All resources sit behind the global `api` prefix with URI versioning.
 
 ## 📂 Project Structure
-
-The project follows a standard NestJS convention, with a clear separation of modules for different API resources.
 
 ```text
 f1-companion-backend/
 ├── data/
-│   └── seed-data/            # JSON files for database seeding
+│   └── seed-data/            # JSON fixtures for database seeding
 ├── prisma/
-│   ├── schema/               # Prisma schema files for each model
-│   ├── migrations/           # Database migration history
-│   └── seed.ts               # Database seeding script
+│   ├── schema/               # Schema split per model
+│   ├── migrations/           # Migration history
+│   └── seed.ts               # Seeding script
 ├── src/
-│   ├── main.ts               # Application entry point
-│   ├── app.module.ts         # Root application module
-│   ├── auth/                 # Authentication module (login, roles, guards)
-│   ├── circuits/             # Circuits API module
-│   ├── drivers/              # Drivers API module
-│   ├── races/                # Races API module
-│   ├── teams/                # Teams API module
-│   └── ...                   # Other modules (competitions, standings, etc.)
+│   ├── main.ts               # Bootstrap: pipes, filters, interceptors, helmet, swagger
+│   ├── app.module.ts         # Root module, throttler configuration
+│   ├── auth/                 # Strategies, guards, roles decorator, session serializer
+│   ├── common/
+│   │   ├── filters/          # HTTP + Prisma exception filters
+│   │   ├── interceptors/     # Logging interceptor
+│   │   └── prisma.service.ts # Prisma client lifecycle
+│   ├── health/               # Terminus health checks
+│   ├── analytics/            # Aggregate query endpoints
+│   ├── base-dto/             # Shared DTO primitives
+│   ├── circuits/ drivers/ races/ teams/ competitions/
+│   ├── drivers-standings/ teams-standings/ teams-drivers-lineups/
+│   ├── users/
+│   ├── test-utils/           # Shared test helpers
+│   └── __mocks__/            # Module mocks
 ├── test/
-│   └── app.e2e-spec.ts       # End-to-end tests for the API
-├── .env.local.example        # Example environment file
-├── docker-compose.yml        # Docker Compose configuration
-├── Dockerfile                # Docker build definition
-├── run-with-docker-compose.sh # Docker helper script for Linux/macOS
-├── run-with-docker-compose.ps1# Docker helper script for Windows
-├── package.json              # Project dependencies and scripts
-└── tsconfig.json             # TypeScript configuration
+│   └── app.e2e-spec.ts       # End-to-end suite
+├── .gitlab/ci/               # Pipeline job definitions
+├── .husky/                   # Pre-commit hooks
+├── biome.json                # Lint + format configuration
+├── docker-compose.yml
+└── Dockerfile
 ```
 
 ## 🚀 Getting Started
 
-You can run this project locally for development or use Docker for a more isolated and production-like environment.
-
 ### 📦 Prerequisites
 
-Ensure you have the following tools installed on your system.
-
-| Tool      | Purpose                              | Recommended Version |
-| --------- | ------------------------------------ | ------------------- |
-| `Node.js` | JavaScript runtime                   | `20.x` (LTS)        |
-| `npm`     | Node package manager                 | `10.x` or later     |
-| `git`     | Version control                      | latest              |
-| `Docker`  | Containerization platform (optional) | latest              |
-| `MariaDB` | Relational database (for local dev)  | `lts` or later      |
+| Tool      | Purpose                     | Recommended  |
+| --------- | --------------------------- | ------------ |
+| `Node.js` | Runtime                     | `20.x` (LTS) |
+| `npm`     | Package manager             | `10.x`+      |
+| `git`     | Version control             | latest       |
+| `Docker`  | Containerisation (optional) | latest       |
+| `MariaDB` | Database (local dev)        | `lts`+       |
 
 ### 🖥️ Local Development Setup
 
-Follow these steps to get the application running on your local machine.
+```bash
+git clone https://github.com/ahmad-zaweet/f1-companion-backend.git
+cd f1-companion-backend
+npm install
+cp .env.local.example .env       # then fill in values
+npx prisma migrate dev
+npm run prisma:seed
+npm run start:dev
+```
 
-1. **Clone the Repository**
-
-   ```bash
-   git clone https://github.com/your-github-username/f1-companion-backend.git
-   cd f1-companion-backend
-   ```
-
-2. **Install Dependencies**
-
-   ```bash
-   npm install
-   ```
-
-3. **Set Up Environment Variables**
-   Create a `.env` file in the project root by copying the example file. Then, fill in your specific configuration.
-
-   ```bash
-   cp .env.local.example .env
-   ```
-
-   See the [Environment Variables](#-environment-variables) section for details on what to configure.
-
-4. **Run Database Migrations**
-   Apply the database schema to your local database instance.
-
-   ```bash
-   npx prisma migrate dev
-   ```
-
-5. **Seed the Database**
-   Populate the database with the initial F1 data.
-
-   ```bash
-   npm run prisma:seed
-   ```
-
-6. **Run the Application**
-   Start the application in development mode with file watching enabled.
-   ```bash
-   npm run start:dev
-   ```
-   The application will be available at `http://localhost:3000`.
+The API will be available at `http://localhost:3000`.
 
 ### 🐳 Running with Docker
 
-The recommended way to run the application is with Docker Compose, using the provided helper scripts for a better logging experience.
+```bash
+cp .env.local.example .env.local
+# Point DATABASE_URL at the compose service:
+# DATABASE_URL="mysql://f1-companion:password@db:3306/f1-companion"
 
-1.  **Set Up Environment Variables**
-    Create a `.env.local` file in the project root. This file is loaded by Docker Compose.
+./run-with-docker-compose.sh          # Linux/macOS
+.\run-with-docker-compose.ps1         # Windows (PowerShell)
+```
 
-    ```bash
-    cp .env.local.example .env.local
-    ```
+The helper scripts wrap `docker compose up` with timestamped logs. To run it directly:
 
-    Update `.env.local` with your desired configuration, ensuring the `DATABASE_URL` points to the Docker database service.
-
-    ```ini
-    DATABASE_URL="mysql://f1-companion:password@db:3306/f1-companion"
-    ```
-
-2.  **Run with Helper Scripts (Recommended)**
-    These scripts wrap `docker compose up` and provide timestamped logs.
-
-    **For Linux/macOS:**
-
-    ```bash
-    chmod +x run-with-docker-compose.sh
-    ./run-with-docker-compose.sh
-    ```
-
-    **For Windows (PowerShell):**
-
-    ```powershell
-    # You may need to bypass the execution policy for the current process
-    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-    .\run-with-docker-compose.ps1
-    ```
-
-3.  **Run Manually**
-    If you prefer, you can run Docker Compose directly.
-
-    ```bash
-    # Build and run in detached mode
-    docker compose up --build -d
-    ```
-
-4.  **Viewing Logs**
-    If you used the manual command, you can view logs with:
-
-    ```bash
-    docker compose logs -f
-    ```
-
-5.  **Stopping the Application**
-    To stop and remove the containers:
-    ```bash
-    docker compose down
-    ```
+```bash
+docker compose up --build -d
+docker compose logs -f
+docker compose down
+```
 
 ## ⚙️ Environment Variables
 
-The application requires the following environment variables to be set in a `.env` file (for local development) or `.env.local` (for Docker).
-
-| Variable         | Description                                                                 | Example                          |
-| ---------------- | --------------------------------------------------------------------------- | -------------------------------- |
-| `DATABASE_URL`   | The connection string for the MariaDB/MySQL database.                       | `mysql://USER:PASS@HOST:PORT/DB` |
-| `API_SECRET`     | A secret key used for signing session IDs and other security-related tasks. | `a-very-long-and-random-secret`  |
-| `ADMIN_USERNAME` | The username for the initial admin account created during seeding.          | `admin`                          |
-| `ADMIN_PASSWORD` | The password for the initial admin account.                                 | `supersecret`                    |
-| `ADMIN_ROLE`     | The role for the initial admin account (must be `ADMIN` or `USER`).         | `ADMIN`                          |
+| Variable         | Description                            | Example                          |
+| ---------------- | -------------------------------------- | -------------------------------- |
+| `DATABASE_URL`   | MariaDB/MySQL connection string        | `mysql://USER:PASS@HOST:PORT/DB` |
+| `API_SECRET`     | Secret for signing session IDs         | `a-very-long-and-random-secret`  |
+| `ADMIN_USERNAME` | Initial admin account username         | `admin`                          |
+| `ADMIN_PASSWORD` | Initial admin account password         | `supersecret`                    |
+| `ADMIN_ROLE`     | Initial admin role (`ADMIN` or `USER`) | `ADMIN`                          |
 
 ## ✔️ Available Scripts
 
-This project includes a variety of scripts to help with development, testing, and deployment.
-
-| Command               | Description                                     |
-| --------------------- | ----------------------------------------------- |
-| `npm run build`       | Build the application for production.           |
-| `npm run format`      | Format the codebase using Biome.             |
-| `npm run start:dev`   | Start in development mode with hot-reloading.   |
-| `npm run start:prod`  | Start the built application in production mode. |
-| `npm run lint`        | Lint the codebase using Biome.                 |
-| `npm run test`        | Run all unit tests.                             |
-| `npm run test:e2e`    | Run all end-to-end tests.                       |
-| `npm run test:cov`    | Generate a test coverage report.                |
-| `npm run prisma:seed` | Seed the database with initial F1 data.         |
-| `npx prisma migrate`  | Create and apply database schema migrations.    |
-| `npx prisma studio`   | Open the Prisma Studio GUI to view/edit data.   |
+| Command               | Description                 |
+| --------------------- | --------------------------- |
+| `npm run build`       | Build for production        |
+| `npm run start:dev`   | Start with hot-reloading    |
+| `npm run start:prod`  | Start the built application |
+| `npm run lint`        | Lint with Biome             |
+| `npm run format`      | Format with Biome           |
+| `npm run test`        | Run unit tests              |
+| `npm run test:e2e`    | Run end-to-end tests        |
+| `npm run test:cov`    | Generate a coverage report  |
+| `npm run prisma:seed` | Seed the database           |
+| `npx prisma migrate`  | Create and apply migrations |
+| `npx prisma studio`   | Open the Prisma Studio GUI  |
 
 ## 🧪 Testing
 
-This project uses Jest for both unit and end-to-end (e2e) tests.
+Jest covers both unit and end-to-end layers, with shared helpers in `src/test-utils/` and module mocks in `src/__mocks__/`. Guards, filters, and interceptors have their own specs — `roles.guard.spec.ts`, `http-exception.filter.spec.ts`, and `logging.interceptor.spec.ts` — so the cross-cutting layers are tested independently of the resource modules they wrap.
 
 ```bash
-# Run unit tests
-npm run test
-
-# Run e2e tests (requires a running database)
-npm run test:e2e
-
-# Get a test coverage report
-npm run test:cov
+npm run test          # unit
+npm run test:e2e      # e2e (requires a running database)
+npm run test:cov      # coverage report
 ```
 
-The CI pipeline enforces a minimum **50% coverage threshold** across statements, branches, functions, and lines. Pull requests that drop coverage below this threshold will fail the pipeline.
+The CI pipeline enforces a **minimum coverage threshold** across statements, branches, functions, and lines. Merge requests dropping below it fail the pipeline.
 
 ## 📄 API Documentation
 
-Once the application is running, you can access the interactive Swagger UI documentation at:
+With the application running, interactive Swagger UI is available at:
 
-**[http://localhost:3000/docs](http://localhost:3000/docs)**
+**<http://localhost:3000/docs>**
 
-This documentation provides detailed information about all available endpoints, including request parameters, response schemas, and authentication requirements.
+The spec is generated from decorators, so endpoint documentation, request schemas, and auth requirements stay in sync with the code rather than drifting from it.
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please follow these steps to contribute:
+1. Fork the repository.
+2. Create a feature branch: `git checkout -b feature/your-feature-name`
+3. Make your changes, keeping tests and coverage intact.
+4. Commit: `git commit -m 'Add some feature'`
+5. Push: `git push origin feature/your-feature-name`
+6. Open a merge request.
 
-1. **Fork the repository.**
-2. **Create a new feature branch:** `git checkout -b feature/your-feature-name`
-3. **Make your changes.**
-4. **Commit your changes:** `git commit -m 'Add some feature'`
-5. **Push to the branch:** `git push origin feature/your-feature-name`
-6. **Submit a merge request.**
-
-Please make sure to update tests as appropriate and follow the existing code style.
+Pre-commit hooks run linting and formatting via Husky and Biome.
 
 ## 📜 License
 
-This project is licensed under the **LGPL-3.0-or-later**. See the [LICENSE](LICENSE) file for the full license text.
+Licensed under **LGPL-3.0-or-later**. See [LICENSE](LICENSE) for the full text.
 
 ## 🙌 Acknowledgments
 
-- [NestJS](https://nestjs.com/) - A progressive Node.js framework.
-- [Prisma](https://www.prisma.io/) - Next-generation ORM for Node.js and TypeScript.
-- [Passport.js](http://www.passportjs.org/) - Simple, unobtrusive authentication for Node.js.
-- **Formula 1®**: All F1 trademarks and copyrights belong to Formula One Licensing BV. This project is for educational purposes and is not affiliated with the official Formula 1 organization.
+- [NestJS](https://nestjs.com/) — progressive Node.js framework
+- [Prisma](https://www.prisma.io/) — next-generation TypeScript ORM
+- [Passport.js](http://www.passportjs.org/) — authentication middleware
+- **Formula 1®** — all F1 trademarks and copyrights belong to Formula One Licensing BV. This project is educational and unaffiliated with the official Formula 1 organisation.

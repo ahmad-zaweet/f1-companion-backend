@@ -45,7 +45,7 @@ container_scan:
   script:
     - docker build -t f1-backend:$CI_COMMIT_SHA .
     - ./trivy image --exit-code 0 --severity HIGH,CRITICAL --format json --output trivy-report.json f1-backend:$CI_COMMIT_SHA
-    - ./trivy image --exit-code 1 --severity CRITICAL f1-backend:$CI_COMMIT_SHA
+    - ./trivy image --exit-code 1 --severity CRITICAL --ignorefile .trivyignore f1-backend:$CI_COMMIT_SHA
   artifacts:
     reports:
       container_scanning: trivy-report.json

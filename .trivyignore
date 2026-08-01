@@ -1,0 +1,6 @@
+# CVE-2026-59873: node-tar DoS via crafted gzip bomb.
+# Bundled inside npm itself (node:lts-alpine base image), not a project dependency.
+# npm only invokes tar on trusted, self-fetched registry archives at build time -
+# no untrusted input reaches it, and it's not present at runtime. Remove once
+# upstream node:lts-alpine ships a patched npm/tar.
+CVE-2026-59873
